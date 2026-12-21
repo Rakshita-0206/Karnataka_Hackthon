@@ -671,65 +671,65 @@ code{font:13px ui-monospace,Consolas,monospace;background:var(--panel2);padding:
 <!-- ================= BENCHMARK + HOTSPOTS ================= -->
 <section id="v-bench" class="view">
   <details class="guide"><summary data-i18n="gBmS">How to use this page</summary><ul>
-    <li data-i18n="gBm1">This page answers <b>"how often is the camera right?"</b>, separately for day, night, rain and heavy traffic, including where it is weak.</li>
-    <li data-i18n="gBm2"><b>Try it:</b> press <b>Run benchmark</b>, then move the slider and watch the numbers change.</li>
-    <li data-i18n="gBm3">Lower down, the <b>hotspot map</b> shows which junctions and hours have the most violations, and whether police enforcement or better signal timing would help more.</li>
+    <li data-i18n="gBm1">Shows how often the camera is right, by condition.</li>
+    <li data-i18n="gBm2"><b>Try it:</b> press <b>Run benchmark</b>, then move the slider.</li>
+    <li data-i18n="gBm3">The hotspot map shows where enforcement or signal fixes help most.</li>
   </ul></details>
-  <div class="banner"><b data-i18n="bmB">Read this first:</b> <span data-i18n="bmBT">these figures are measured on the simulated camera scene against the simulator's own ground truth. They show how the benchmark will be reported, per condition and including weak spots. They are not real-world accuracy. Real figures will come from our own labelled Indian-road footage, and we will not present other papers' figures as our own.</span></div>
+  <div class="banner"><b data-i18n="bmB">Read this first:</b> <span data-i18n="bmBT">Simulator figures, not real-world accuracy. Real figures will come from our own labelled Indian-road footage.</span></div>
   <div class="card stress" id="stressCard">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:end">
       <div><h2 data-i18n="stH">Night &amp; rain stress test</h2>
-        <p class="muted" style="margin:6px 0 0" data-i18n="stP">Why the camera hands more cases to people in bad weather. <b>Figures from published studies, not measured by this prototype.</b></p></div>
+        <p class="muted" style="margin:6px 0 0" data-i18n="stP">Why bad weather sends more cases to people. <b>Published figures, not measured here.</b></p></div>
       <div class="tabs" style="margin:0"><button id="stPlate" class="on" data-i18n="stBP">Plate detection</button><button id="stOcr" data-i18n="stBO">Plate reading (OCR)</button></div>
     </div>
     <div id="stChart"></div>
     <div class="cards3">
-      <div><h3 data-i18n="sn1h">Majority vote</h3><p class="muted" data-i18n="sn1p">A plate is accepted only after 3 matching reads of the same tracked vehicle (one ByteTrack ID). One blurry frame cannot fine anyone.</p></div>
-      <div><h3 data-i18n="sn2h">Lower confidence, a person checks</h3><p class="muted" data-i18n="sn2p">At night and in rain scores drop, so more cases are marked uncertain and an officer reviews them.</p></div>
-      <div><h3 data-i18n="sn3h">Unreadable, manual queue</h3><p class="muted" data-i18n="sn3p">If no plate wins the vote, the case waits for an officer to type the plate. It is never guessed.</p></div>
+      <div><h3 data-i18n="sn1h">Majority vote</h3><p class="muted" data-i18n="sn1p">3 matching reads needed to accept a plate.</p></div>
+      <div><h3 data-i18n="sn2h">More human checks</h3><p class="muted" data-i18n="sn2p">Lower scores in bad weather mean more “uncertain” cases for officers.</p></div>
+      <div><h3 data-i18n="sn3h">Manual queue</h3><p class="muted" data-i18n="sn3p">No clear plate: an officer types it. Never guessed.</p></div>
     </div>
-    <p class="muted" style="margin:12px 0 0" data-i18n="stSim">See the same effect in our own simulator: run the benchmark below and compare Day with Night and Rain.</p>
   </div>
 
   <div class="card" style="margin-top:18px">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:end">
-      <div><h2 data-i18n="bmH">Accuracy report by condition (simulated scene)</h2>
-        <p class="muted" style="margin:6px 0 0" data-i18n="bmP">How often the camera is right in day, night, rain and heavy traffic, and how many alerts reach an officer.</p></div>
-      <div class="ctrls" style="margin:0"><button id="bmRun" class="hot" data-i18n="bmRun">Run benchmark (30 simulated min per condition)</button><button id="bmReset" data-i18n="reset">Reset</button></div>
+      <div><h2 data-i18n="bmH">Accuracy by condition (simulated scene)</h2>
+        <p class="muted" style="margin:6px 0 0" data-i18n="bmP">Accuracy per condition and alerts reaching an officer.</p></div>
+      <div class="ctrls" style="margin:0"><button id="bmRun" class="hot" data-i18n="bmRun">Run benchmark</button><button id="bmReset" data-i18n="reset">Reset</button></div>
     </div>
     <div class="prog" id="bmProg" hidden><i></i></div>
     <div class="ctrls">
-      <label for="thr" style="flex:1 1 320px"><span data-i18n="thrL">Drop events with confidence below</span> <b id="thrV">0.50</b> <input id="thr" type="range" min="0.2" max="0.9" step="0.05" value="0.5"></label>
+      <label for="thr" style="flex:1 1 320px"><span data-i18n="thrL">Drop events below confidence</span> <b id="thrV">0.50</b> <input id="thr" type="range" min="0.2" max="0.9" step="0.05" value="0.5"></label>
     </div>
-    <p class="muted" style="margin:0" data-i18n="thrP">Higher = fewer false alarms for officers, but more real violations missed.</p>
+    <p class="muted" style="margin:0" data-i18n="thrP">Higher = fewer false alarms, more missed violations.</p>
+    <details class="more"><summary data-i18n="glT">What do these terms mean?</summary>
     <div class="gl">
-      <div data-i18n="glP"><b>Precision</b>: of the alerts the camera raised, how many were real. Low precision = officers waste time rejecting false alarms.</div>
-      <div data-i18n="glR"><b>Recall</b>: of the real rule-breakers, how many the camera caught. Low recall = violators slip through.</div>
-      <div data-i18n="glS"><b>Sent to officer</b>: share of alerts confident enough to reach a person. <b>Alerts / hr</b>: how busy one officer would be.</div>
-      <div data-i18n="glC"><b>Confidence</b>: how sure the computer is, from 0 to 1. Below the slider value, an alert is thrown away instead of bothering an officer.</div>
-    </div>
-    <h3 style="margin-top:16px" data-i18n="bmV">Violations: simulated scene (no helmet, triple riding)</h3>
+      <div data-i18n="glP"><b>Precision</b>: share of alerts that were real.</div>
+      <div data-i18n="glR"><b>Recall</b>: share of real violations caught.</div>
+      <div data-i18n="glS"><b>Sent to officer</b> and <b>Alerts / hr</b>: how much work reaches one officer.</div>
+      <div data-i18n="glC"><b>Confidence</b>: how sure the computer is, 0 to 1.</div>
+    </div></details>
+    <h3 style="margin-top:16px" data-i18n="bmV">Violations (simulated scene)</h3>
     <div class="scroll"><table class="t" id="bmT1"></table></div>
-    <h3 style="margin-top:16px" data-i18n="bmPS">Plate state: simulated scene (missing plate)</h3>
+    <h3 style="margin-top:16px" data-i18n="bmPS">Missing plate (simulated scene)</h3>
     <div class="scroll"><table class="t" id="bmT2"></table></div>
     <div class="lower" style="margin-top:14px">
-      <div><h3 data-i18n="bmOcr">OCR accuracy: simulated scene</h3><div id="bmOcr"></div></div>
-      <div><h3 data-i18n="bmWeak">Weak spots and failure cases (simulated)</h3><ul id="bmWeak" class="clist"></ul></div>
+      <div><h3 data-i18n="bmOcr">Plate reading (simulated)</h3><div id="bmOcr"></div></div>
+      <div><h3 data-i18n="bmWeak">Weak spots (simulated)</h3><ul id="bmWeak" class="clist"></ul></div>
     </div>
-    <h3 style="margin-top:16px" data-i18n="bmSplit">Confidence split (live simulated camera)</h3>
+    <h3 style="margin-top:16px" data-i18n="bmSplit">Confidence split (simulated)</h3>
     <div id="bmSplitB"></div>
   </div>
   <div class="card" style="margin-top:18px">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:end">
       <div><h2 data-i18n="hsH">Hotspots by junction and hour</h2>
-        <p class="muted" style="margin:6px 0 0" data-i18n="hsP">Violations by junction and hour: where enforcement helps, and where signal timing needs fixing first.</p></div>
+        <p class="muted" style="margin:6px 0 0" data-i18n="hsP">Violations by junction and hour.</p></div>
       <label class="muted" for="hsMetric"><span data-i18n="show">Show</span> <select id="hsMetric"><option value="v" data-i18n="hsV">Violations</option><option value="c" data-i18n="hsC">Congestion (avg wait)</option></select></label>
     </div>
     <div id="heat" class="heat"></div>
     <p class="muted" id="heatSel" style="margin:8px 0 0"></p>
-    <h3 style="margin-top:14px" data-i18n="hsIns">What to do at each junction</h3>
+    <h3 style="margin-top:14px" data-i18n="hsIns">Suggested action</h3>
     <table class="t" id="hsT"></table>
-    <p class="note" data-i18n="hsNote">Sample data for five Bengaluru junctions; the Silk Board row also adds the cases flagged by the live camera in this session. A deployment fills this from the audit log.</p>
+    <p class="note" data-i18n="hsNote">Sample data for five Bengaluru junctions (Silk Board also counts live cases).</p>
   </div>
 </section>
 
@@ -940,13 +940,13 @@ const KN={hSub:'ಸಾಕ್ಷ್ಯ-ಮೊದಲು ಸಂಚಾರ ಜಾರ�
   gSig1:'ಒಂದೇ <b>ಜಂಕ್ಷನ್, ಒಂದೇ ಸಂಚಾರ</b>ದ ಎರಡು ಪ್ರತಿಗಳು. ಎಡ: ಪ್ರತಿ ರಸ್ತೆಗೂ 30 ಸೆಕೆಂಡ್ ಕೊಡುವ ಸಾಮಾನ್ಯ ಸಿಗ್ನಲ್. ಬಲ: ಅತಿ ಉದ್ದದ ಸಾಲಿಗೆ ಹೆಚ್ಚು ಹಸಿರು ಕೊಡುವ ಸ್ಮಾರ್ಟ್ ಸಿಗ್ನಲ್.',
   gSig2:'ಸಣ್ಣ ಬಣ್ಣದ ಚೌಕಗಳು ಕಾಯುತ್ತಿರುವ ವಾಹನಗಳು. ದೊಡ್ಡ ಹಸಿರು ಸಂಖ್ಯೆ ನೋಡಿ: ಸ್ಮಾರ್ಟ್ ಸಿಗ್ನಲ್‌ನಿಂದ <b>ಎಷ್ಟು ಕಡಿಮೆ ಕಾಯುವಿಕೆ</b>.',
   gSig3:'<b>ಪ್ರಯತ್ನಿಸಿ:</b> <b>ಬೆಳಗಿನ ದಟ್ಟಣೆ</b>, <b>ಆಂಬ್ಯುಲೆನ್ಸ್ ಕಳುಹಿಸಿ</b> ಅಥವಾ <b>ಇಡೀ ದಿನ ಓಡಿಸಿ</b> ಒತ್ತಿ.',
-  gBm1:'ಈ ಪುಟ <b>“ಕ್ಯಾಮೆರಾ ಎಷ್ಟು ಬಾರಿ ಸರಿ?”</b> ಎಂಬುದಕ್ಕೆ ಉತ್ತರಿಸುತ್ತದೆ: ಹಗಲು, ರಾತ್ರಿ, ಮಳೆ ಮತ್ತು ದಟ್ಟ ಸಂಚಾರಕ್ಕೆ ಪ್ರತ್ಯೇಕವಾಗಿ, ದುರ್ಬಲ ಅಂಶಗಳನ್ನೂ ಒಳಗೊಂಡು.',
-  gBm2:'<b>ಪ್ರಯತ್ನಿಸಿ:</b> <b>ಬೆಂಚ್‌ಮಾರ್ಕ್ ಓಡಿಸಿ</b> ಒತ್ತಿ, ನಂತರ ಸ್ಲೈಡರ್ ಚಲಿಸಿ ಸಂಖ್ಯೆಗಳು ಬದಲಾಗುವುದನ್ನು ನೋಡಿ.',
-  gBm3:'ಕೆಳಗೆ, <b>ಹಾಟ್‌ಸ್ಪಾಟ್ ನಕ್ಷೆ</b> ಯಾವ ಜಂಕ್ಷನ್ ಮತ್ತು ಯಾವ ಗಂಟೆಗಳಲ್ಲಿ ಹೆಚ್ಚು ಉಲ್ಲಂಘನೆಗಳಿವೆ, ಮತ್ತು ಪೊಲೀಸ್ ಜಾರಿ ಅಥವಾ ಉತ್ತಮ ಸಿಗ್ನಲ್ ಸಮಯದಲ್ಲಿ ಯಾವುದು ಹೆಚ್ಚು ಸಹಾಯ ಮಾಡುತ್ತದೆ ಎಂದು ತೋರಿಸುತ್ತದೆ.',
-  glP:'<b>ಪ್ರಿಸಿಷನ್</b>: ಕ್ಯಾಮೆರಾ ಎತ್ತಿದ ಎಚ್ಚರಿಕೆಗಳಲ್ಲಿ ಎಷ್ಟು ನಿಜವಾದವು. ಕಡಿಮೆ ಪ್ರಿಸಿಷನ್ = ಅಧಿಕಾರಿಗಳು ತಪ್ಪು ಎಚ್ಚರಿಕೆಗಳನ್ನು ತಿರಸ್ಕರಿಸಲು ಸಮಯ ವ್ಯರ್ಥ ಮಾಡುತ್ತಾರೆ.',
-  glR:'<b>ರಿಕಾಲ್</b>: ನಿಜವಾಗಿ ನಿಯಮ ಮುರಿದವರಲ್ಲಿ ಎಷ್ಟು ಮಂದಿಯನ್ನು ಕ್ಯಾಮೆರಾ ಹಿಡಿಯಿತು. ಕಡಿಮೆ ರಿಕಾಲ್ = ಉಲ್ಲಂಘಿಸುವವರು ತಪ್ಪಿಸಿಕೊಳ್ಳುತ್ತಾರೆ.',
-  glS:'<b>ಅಧಿಕಾರಿಗೆ ಕಳುಹಿಸಿದ್ದು</b>: ವ್ಯಕ್ತಿಯನ್ನು ತಲುಪುವಷ್ಟು ವಿಶ್ವಾಸವಿರುವ ಎಚ್ಚರಿಕೆಗಳ ಪಾಲು. <b>ಎಚ್ಚರಿಕೆ / ಗಂಟೆ</b>: ಒಬ್ಬ ಅಧಿಕಾರಿ ಎಷ್ಟು ಬ್ಯುಸಿ ಆಗುತ್ತಾರೆ.',
-  glC:'<b>ವಿಶ್ವಾಸ</b>: ಕಂಪ್ಯೂಟರ್ ಎಷ್ಟು ಖಚಿತವಾಗಿದೆ, 0 ರಿಂದ 1. ಸ್ಲೈಡರ್ ಮೌಲ್ಯಕ್ಕಿಂತ ಕಡಿಮೆ ಇದ್ದರೆ, ಅಧಿಕಾರಿಗೆ ತೊಂದರೆ ಕೊಡದೆ ಎಚ್ಚರಿಕೆಯನ್ನು ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.',
+  gBm1:'ಪರಿಸ್ಥಿತಿಯ ಪ್ರಕಾರ ಕ್ಯಾಮೆರಾ ಎಷ್ಟು ಬಾರಿ ಸರಿ ಎಂದು ತೋರಿಸುತ್ತದೆ.',
+  gBm2:'<b>ಪ್ರಯತ್ನಿಸಿ:</b> <b>ಬೆಂಚ್‌ಮಾರ್ಕ್ ಓಡಿಸಿ</b> ಒತ್ತಿ, ನಂತರ ಸ್ಲೈಡರ್ ಚಲಿಸಿ.',
+  gBm3:'ಜಾರಿ ಅಥವಾ ಸಿಗ್ನಲ್ ಸುಧಾರಣೆ ಎಲ್ಲಿ ಹೆಚ್ಚು ಸಹಾಯ ಮಾಡುತ್ತದೆ ಎಂದು ಹಾಟ್‌ಸ್ಪಾಟ್ ನಕ್ಷೆ ತೋರಿಸುತ್ತದೆ.',
+  glP:'<b>ಪ್ರಿಸಿಷನ್</b>: ಎಚ್ಚರಿಕೆಗಳಲ್ಲಿ ನಿಜವಾದವುಗಳ ಪಾಲು.',
+  glR:'<b>ರಿಕಾಲ್</b>: ನಿಜ ಉಲ್ಲಂಘನೆಗಳಲ್ಲಿ ಹಿಡಿದವುಗಳ ಪಾಲು.',
+  glS:'<b>ಅಧಿಕಾರಿಗೆ ಕಳುಹಿಸಿದ್ದು</b> ಮತ್ತು <b>ಎಚ್ಚರಿಕೆ / ಗಂಟೆ</b>: ಒಬ್ಬ ಅಧಿಕಾರಿಗೆ ಎಷ್ಟು ಕೆಲಸ ತಲುಪುತ್ತದೆ.',
+  glC:'<b>ವಿಶ್ವಾಸ</b>: ಕಂಪ್ಯೂಟರ್ ಎಷ್ಟು ಖಚಿತ, 0 ರಿಂದ 1.',
   camNb:'ಉತ್ತರಾಭಿಮುಖ ದಾರಿ',cvAl:'ಮೇಲಿನಿಂದ ಸಂಚಾರ ಕ್ಯಾಮೆರಾದ ಸಿಮ್ಯುಲೇಶನ್, ಪತ್ತೆ ಪೆಟ್ಟಿಗೆಗಳೊಂದಿಗೆ',speedAl:'ವೇಗ',speed1:'1× ವೇಗ',traffic:'ಸಂಚಾರ',forceRed:'ಕೆಂಪು ದೀಪ ಹಾಕಿ',condL:'ಪರಿಸ್ಥಿತಿ',cDay:'ಹಗಲು',cNight:'ರಾತ್ರಿ',cRain:'ಮಳೆ',cDense:'ದಟ್ಟ ಸಂಚಾರ',
   sendIn:'ಕಳುಹಿಸಿ:',injHelmet:'ಹೆಲ್ಮೆಟ್ ಇಲ್ಲದ ಸವಾರ',injWrong:'ತಪ್ಪು ದಿಕ್ಕಿನ ಬೈಕ್',injRunner:'ಕೆಂಪು ದೀಪ ದಾಟುವವರು',injDirty:'ಕೆಸರಾದ ಪ್ಲೇಟ್',injTriple:'ಮೂವರ ಸವಾರಿ',injNoplate:'ಪ್ಲೇಟ್ ಇಲ್ಲದ ಬೈಕ್',
   kTracked:'ಹಿಂಬಾಲಿಸಿದ ವಾಹನಗಳು',kReview:'ಪರಿಶೀಲನೆಗೆ ಬಾಕಿ',challans:'ಪ್ರಕರಣಗಳು (ಸಾಕ್ಷ್ಯ ಪ್ಯಾಕೇಜ್)',feedEmpty:'ಪ್ರಕರಣಗಳು ಇಲ್ಲಿ ಕಾಣುತ್ತವೆ. ಅಧಿಕಾರಿ ಅನುಮೋದಿಸುವವರೆಗೆ ಏನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.',
@@ -979,12 +979,12 @@ const KN={hSub:'ಸಾಕ್ಷ್ಯ-ಮೊದಲು ಸಂಚಾರ ಜಾರ�
   regH:'ಮಾದರಿ ನೋಂದಣಿ ದಾಖಲೆ',regP:'ಕೇವಲ ಮಾದರಿ ದಾಖಲೆಗಳು, ಕಳವಾದ ಮತ್ತು ಹೋಲುವ ಪ್ರಕರಣಗಳೂ ಸೇರಿ. ನಿಜವಾದ ಅಳವಡಿಕೆ ಅನುಮೋದಿತ ಸಂಯೋಜನೆಯ ಮೂಲಕ ಅಧಿಕೃತ ನೋಂದಣಿ ದಾಖಲೆಗೆ ಸಂಪರ್ಕಗೊಳ್ಳುತ್ತದೆ.',regDown:'ನೋಂದಣಿ ದಾಖಲೆ ಲಭ್ಯವಿಲ್ಲದ ಸ್ಥಿತಿಯನ್ನು ಅನುಕರಿಸಿ',
   clH:'ಪ್ಲೇಟ್ ನಕಲು ಪರಿಶೀಲನೆ',clP:'ನಕಲಿ ಪ್ಲೇಟ್ ಹಿಡಿಯಲು, ಪ್ಲೇಟ್ ಅನ್ನು ಕ್ಯಾಮೆರಾ ಕಂಡ ವಾಹನದೊಂದಿಗೆ ಹೋಲಿಸುತ್ತದೆ.',clBtn:'ಪ್ಲೇಟ್ ಪರಿಶೀಲಿಸಿ',
   npNote:'ಸಿಮ್ಯುಲೇಶನ್: ಎಚ್ಚರಿಕೆಗಳು, ಚಾಸಿಸ್ ಫೋಟೋಗಳು ಮತ್ತು ನೋಂದಣಿ ದಾಖಲೆಗಳು ಮಾದರಿ ಡೇಟಾ. ತಾತ್ಕಾಲಿಕ ಡೇಟಾ (ಚಾಸಿಸ್ ಫೋಟೋಗಳು) ಎಚ್ಚರಿಕೆ ಮುಚ್ಚಿದಾಗ ಅಳಿಸಲಾಗುತ್ತದೆ; ಫಲಿತಾಂಶ ಆಡಿಟ್ ಲಾಗ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.',
-  bmB:'ಮೊದಲು ಇದನ್ನು ಓದಿ:',bmBT:'ಈ ಅಂಕಿಗಳನ್ನು ಸಿಮ್ಯುಲೇಟ್ ಮಾಡಿದ ಕ್ಯಾಮೆರಾ ದೃಶ್ಯದಲ್ಲಿ, ಸಿಮ್ಯುಲೇಟರ್‌ನ ಸ್ವಂತ ನಿಜಸ್ಥಿತಿಯೊಂದಿಗೆ ಹೋಲಿಸಿ ಅಳೆಯಲಾಗಿದೆ. ಬೆಂಚ್‌ಮಾರ್ಕ್ ಅನ್ನು ಪ್ರತಿ ಪರಿಸ್ಥಿತಿಗೆ ಮತ್ತು ದುರ್ಬಲ ಅಂಶಗಳನ್ನೂ ಒಳಗೊಂಡು ಹೇಗೆ ವರದಿ ಮಾಡಲಾಗುವುದು ಎಂಬುದನ್ನು ಅವು ತೋರಿಸುತ್ತವೆ. ಇವು ನಿಜ ಪ್ರಪಂಚದ ನಿಖರತೆ ಅಲ್ಲ. ನಿಜವಾದ ಅಂಕಿಅಂಶಗಳು ನಮ್ಮದೇ ಲೇಬಲ್ ಮಾಡಿದ ಭಾರತೀಯ ರಸ್ತೆ ವೀಡಿಯೊದಿಂದ ಬರುತ್ತವೆ, ಮತ್ತು ಇತರ ಪ್ರಬಂಧಗಳ ಅಂಕಿಗಳನ್ನು ನಮ್ಮದೆಂದು ತೋರಿಸುವುದಿಲ್ಲ.',
-  bmH:'ಪರಿಸ್ಥಿತಿಯ ಪ್ರಕಾರ ನಿಖರತೆ ವರದಿ (ಸಿಮ್ಯುಲೇಟೆಡ್ ದೃಶ್ಯ)',bmP:'ಹಗಲು, ರಾತ್ರಿ, ಮಳೆ ಮತ್ತು ದಟ್ಟ ಸಂಚಾರದಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಎಷ್ಟು ಸರಿ, ಮತ್ತು ಎಷ್ಟು ಎಚ್ಚರಿಕೆಗಳು ಅಧಿಕಾರಿಯನ್ನು ತಲುಪುತ್ತವೆ.',
-  bmRun:'ಬೆಂಚ್‌ಮಾರ್ಕ್ ಓಡಿಸಿ (ಪ್ರತಿ ಪರಿಸ್ಥಿತಿಗೆ 30 ಸಿಮ್ಯುಲೇಟೆಡ್ ನಿಮಿಷ)',thrL:'ಇದಕ್ಕಿಂತ ಕಡಿಮೆ ವಿಶ್ವಾಸದ ಘಟನೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ',thrP:'ಹೆಚ್ಚಿಸಿದರೆ = ಅಧಿಕಾರಿಗಳಿಗೆ ಕಡಿಮೆ ತಪ್ಪು ಎಚ್ಚರಿಕೆ, ಆದರೆ ಹೆಚ್ಚು ನಿಜ ಉಲ್ಲಂಘನೆಗಳು ತಪ್ಪುತ್ತವೆ.',
-  bmV:'ಉಲ್ಲಂಘನೆಗಳು: ಸಿಮ್ಯುಲೇಟೆಡ್ ದೃಶ್ಯ (ಹೆಲ್ಮೆಟ್ ಇಲ್ಲ, ಮೂವರ ಸವಾರಿ)',bmPS:'ಪ್ಲೇಟ್ ಸ್ಥಿತಿ: ಸಿಮ್ಯುಲೇಟೆಡ್ ದೃಶ್ಯ (ಪ್ಲೇಟ್ ಇಲ್ಲ)',bmOcr:'OCR ನಿಖರತೆ: ಸಿಮ್ಯುಲೇಟೆಡ್ ದೃಶ್ಯ',bmWeak:'ದುರ್ಬಲ ಅಂಶಗಳು ಮತ್ತು ವೈಫಲ್ಯ ಪ್ರಕರಣಗಳು (ಸಿಮ್ಯುಲೇಟೆಡ್)',bmSplit:'ವಿಶ್ವಾಸದ ವಿಭಜನೆ (ಲೈವ್ ಸಿಮ್ಯುಲೇಟೆಡ್ ಕ್ಯಾಮೆರಾ)',
-  hsH:'ಜಂಕ್ಷನ್ ಮತ್ತು ಗಂಟೆಯ ಪ್ರಕಾರ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು',hsP:'ಜಂಕ್ಷನ್ ಮತ್ತು ಗಂಟೆಯ ಪ್ರಕಾರ ಉಲ್ಲಂಘನೆಗಳು: ಜಾರಿ ಎಲ್ಲಿ ಸಹಾಯ ಮಾಡುತ್ತದೆ, ಸಿಗ್ನಲ್ ಸಮಯ ಎಲ್ಲಿ ಮೊದಲು ಸರಿಪಡಿಸಬೇಕು.',show:'ತೋರಿಸಿ',hsV:'ಉಲ್ಲಂಘನೆಗಳು',hsC:'ದಟ್ಟಣೆ (ಸರಾಸರಿ ಕಾಯುವಿಕೆ)',hsIns:'ಪ್ರತಿ ಜಂಕ್ಷನ್‌ನಲ್ಲಿ ಏನು ಮಾಡಬೇಕು',
-  hsNote:'ಐದು ಬೆಂಗಳೂರು ಜಂಕ್ಷನ್‌ಗಳ ಮಾದರಿ ಡೇಟಾ; ಸಿಲ್ಕ್ ಬೋರ್ಡ್ ಸಾಲಿನಲ್ಲಿ ಈ ಅಧಿವೇಶನದಲ್ಲಿ ಲೈವ್ ಕ್ಯಾಮೆರಾ ಗುರುತಿಸಿದ ಪ್ರಕರಣಗಳೂ ಸೇರುತ್ತವೆ. ನಿಜವಾದ ಅಳವಡಿಕೆ ಇದನ್ನು ಆಡಿಟ್ ಲಾಗ್‌ನಿಂದ ತುಂಬುತ್ತದೆ.',
+  bmB:'ಮೊದಲು ಇದನ್ನು ಓದಿ:',bmBT:'ಸಿಮ್ಯುಲೇಟರ್ ಅಂಕಿಗಳು, ನಿಜ ಪ್ರಪಂಚದ ನಿಖರತೆ ಅಲ್ಲ. ನಿಜವಾದ ಅಂಕಿಗಳು ನಮ್ಮದೇ ಲೇಬಲ್ ಮಾಡಿದ ಭಾರತೀಯ ರಸ್ತೆ ವೀಡಿಯೊದಿಂದ ಬರುತ್ತವೆ.',
+  bmH:'ಪರಿಸ್ಥಿತಿಯ ಪ್ರಕಾರ ನಿಖರತೆ (ಸಿಮ್ಯುಲೇಟೆಡ್ ದೃಶ್ಯ)',bmP:'ಪರಿಸ್ಥಿತಿಯ ಪ್ರಕಾರ ನಿಖರತೆ ಮತ್ತು ಅಧಿಕಾರಿಯನ್ನು ತಲುಪುವ ಎಚ್ಚರಿಕೆಗಳು.',
+  bmRun:'ಬೆಂಚ್‌ಮಾರ್ಕ್ ಓಡಿಸಿ',thrL:'ಈ ವಿಶ್ವಾಸಕ್ಕಿಂತ ಕಡಿಮೆ ಘಟನೆ ತೆಗೆಯಿರಿ',thrP:'ಹೆಚ್ಚು = ಕಡಿಮೆ ತಪ್ಪು ಎಚ್ಚರಿಕೆ, ಹೆಚ್ಚು ತಪ್ಪಿದ ಉಲ್ಲಂಘನೆ.',
+  bmV:'ಉಲ್ಲಂಘನೆಗಳು (ಸಿಮ್ಯುಲೇಟೆಡ್ ದೃಶ್ಯ)',bmPS:'ಪ್ಲೇಟ್ ಇಲ್ಲ (ಸಿಮ್ಯುಲೇಟೆಡ್ ದೃಶ್ಯ)',bmOcr:'ಪ್ಲೇಟ್ ಓದು (ಸಿಮ್ಯುಲೇಟೆಡ್)',bmWeak:'ದುರ್ಬಲ ಅಂಶಗಳು (ಸಿಮ್ಯುಲೇಟೆಡ್)',bmSplit:'ವಿಶ್ವಾಸದ ವಿಭಜನೆ (ಸಿಮ್ಯುಲೇಟೆಡ್)',
+  hsH:'ಜಂಕ್ಷನ್ ಮತ್ತು ಗಂಟೆಯ ಪ್ರಕಾರ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು',hsP:'ಜಂಕ್ಷನ್ ಮತ್ತು ಗಂಟೆಯ ಪ್ರಕಾರ ಉಲ್ಲಂಘನೆಗಳು.',show:'ತೋರಿಸಿ',hsV:'ಉಲ್ಲಂಘನೆಗಳು',hsC:'ದಟ್ಟಣೆ (ಸರಾಸರಿ ಕಾಯುವಿಕೆ)',hsIns:'ಸೂಚಿತ ಕ್ರಮ',
+  hsNote:'ಐದು ಬೆಂಗಳೂರು ಜಂಕ್ಷನ್‌ಗಳ ಮಾದರಿ ಡೇಟಾ (ಸಿಲ್ಕ್ ಬೋರ್ಡ್ ಲೈವ್ ಪ್ರಕರಣಗಳನ್ನೂ ಎಣಿಸುತ್ತದೆ).',
   abH:'ಸಾಕ್ಷ್ಯ ಮೊದಲು ಸಂಚಾರ: ಒಂದು ಕ್ಯಾಮೆರಾ, ಮೂರು ಕೆಲಸಗಳು',abP:'<b>ಟಯರ್-2 ಮತ್ತು ಟಯರ್-3 ನಗರಗಳಿಗೆ:</b> ನಗರದಲ್ಲಿ ಈಗಾಗಲೇ ಇರುವ CCTV ಮೇಲೆ ಓಡುತ್ತದೆ, ಪ್ರತಿ ನಿರ್ಧಾರ ಆಡಿಟ್ ಆಗುತ್ತದೆ, ನಿಖರತೆಯನ್ನು ಪ್ರಾಮಾಣಿಕವಾಗಿ ವರದಿ ಮಾಡಲಾಗುತ್ತದೆ.',
   abNot:'<b>ನಾವು ಹೇಳಿಕೊಳ್ಳುವುದಿಲ್ಲ</b> ಇದು ವಾಹನ ಕಳ್ಳತನವನ್ನು ತಡೆಯುತ್ತದೆ ಎಂದು, ಇದು ನೇರ ಸಿಗ್ನಲ್‌ಗಳನ್ನು ನಿಯಂತ್ರಿಸುತ್ತದೆ ಎಂದು, ಅಥವಾ ನಮ್ಮದೇ ಪರೀಕ್ಷಾ ಸೆಟ್‌ನಲ್ಲಿ ಅಳೆಯದ ಯಾವುದೇ ನಿಖರತೆಯನ್ನು.',
   mA:'ಉಲ್ಲಂಘನೆ ಪತ್ತೆ + ಪರಿಶೀಲನೆ',mAp:'ಹೆಲ್ಮೆಟ್ ಇಲ್ಲ, ಮೂವರ ಸವಾರಿ, ತಪ್ಪು ದಿಕ್ಕು, ಕೆಂಪು ದೀಪ. ಸಾಕ್ಷ್ಯ, ಅಧಿಕಾರಿ ಅನುಮೋದನೆ, ಮೇಲ್ಮನವಿ, ಆಡಿಟ್ ಲಾಗ್.',
@@ -1038,15 +1038,15 @@ const KN={hSub:'ಸಾಕ್ಷ್ಯ-ಮೊದಲು ಸಂಚಾರ ಜಾರ�
   anH:'ಪರಿಶೀಲಕರ ವಿಶ್ಲೇಷಣೆ',
   anP:'ಈ ಅಧಿವೇಶನದ ಅಧಿಕಾರಿ ತೀರ್ಮಾನಗಳಿಂದ, ಕ್ಯಾಮೆರಾ ಎಲ್ಲಿ ತಪ್ಪುತ್ತದೆ (MIRS ಮಾದರಿಯ ನಿಗಾ).',
   stH:'ರಾತ್ರಿ &amp; ಮಳೆ ಒತ್ತಡ ಪರೀಕ್ಷೆ',
-  stP:'ಕೆಟ್ಟ ಹವಾಮಾನದಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಹೆಚ್ಚು ಪ್ರಕರಣಗಳನ್ನು ಜನರಿಗೆ ಏಕೆ ಒಪ್ಪಿಸುತ್ತದೆ. <b>ಅಂಕಿಗಳು ಪ್ರಕಟಿತ ಅಧ್ಯಯನಗಳಿಂದ, ಈ ಮಾದರಿ ಅಳೆದದ್ದಲ್ಲ.</b>',
+  stP:'ಕೆಟ್ಟ ಹವಾಮಾನದಲ್ಲಿ ಹೆಚ್ಚು ಪ್ರಕರಣಗಳು ಜನರಿಗೆ ಏಕೆ ಹೋಗುತ್ತವೆ. <b>ಪ್ರಕಟಿತ ಅಂಕಿಗಳು, ಇಲ್ಲಿ ಅಳೆದದ್ದಲ್ಲ.</b>',
   stBP:'ಪ್ಲೇಟ್ ಪತ್ತೆ',
   stBO:'ಪ್ಲೇಟ್ ಓದು (OCR)',
   sn1h:'ಬಹುಮತದ ಮತ',
-  sn1p:'ಒಂದೇ ಹಿಂಬಾಲಿಸಿದ ವಾಹನದ (ಒಂದು ByteTrack ಐಡಿ) 3 ಸಮಾನ ಓದುಗಳ ನಂತರವೇ ಪ್ಲೇಟ್ ಸ್ವೀಕಾರ. ಒಂದು ಮಸುಕಾದ ಫ್ರೇಮ್ ಯಾರಿಗೂ ದಂಡ ಹಾಕಲಾರದು.',
-  sn2h:'ಕಡಿಮೆ ವಿಶ್ವಾಸ, ವ್ಯಕ್ತಿ ಪರಿಶೀಲನೆ',
-  sn2p:'ರಾತ್ರಿ ಮತ್ತು ಮಳೆಯಲ್ಲಿ ಅಂಕ ಇಳಿಯುತ್ತದೆ, ಆದ್ದರಿಂದ ಹೆಚ್ಚು ಪ್ರಕರಣಗಳನ್ನು ಅನಿಶ್ಚಿತ ಎಂದು ಗುರುತಿಸಿ ಅಧಿಕಾರಿ ಪರಿಶೀಲಿಸುತ್ತಾರೆ.',
-  sn3h:'ಓದಲಾಗದ್ದು, ಕೈಪಿಡಿ ಸಾಲು',
-  sn3p:'ಯಾವ ಪ್ಲೇಟ್ ಕೂಡ ಮತ ಗೆಲ್ಲದಿದ್ದರೆ, ಅಧಿಕಾರಿ ಪ್ಲೇಟ್ ಟೈಪ್ ಮಾಡುವವರೆಗೆ ಪ್ರಕರಣ ಕಾಯುತ್ತದೆ. ಎಂದಿಗೂ ಊಹಿಸಲಾಗುವುದಿಲ್ಲ.',
+  sn1p:'ಪ್ಲೇಟ್ ಸ್ವೀಕರಿಸಲು 3 ಸಮಾನ ಓದು ಬೇಕು.',
+  sn2h:'ಹೆಚ್ಚು ವ್ಯಕ್ತಿ ಪರಿಶೀಲನೆ',
+  sn2p:'ಕೆಟ್ಟ ಹವಾಮಾನದಲ್ಲಿ ಕಡಿಮೆ ಅಂಕ ಎಂದರೆ ಅಧಿಕಾರಿಗೆ ಹೆಚ್ಚು “ಅನಿಶ್ಚಿತ” ಪ್ರಕರಣ.',
+  sn3h:'ಕೈಪಿಡಿ ಸಾಲು',
+  sn3p:'ಸ್ಪಷ್ಟ ಪ್ಲೇಟ್ ಇಲ್ಲ: ಅಧಿಕಾರಿ ಟೈಪ್ ಮಾಡುತ್ತಾರೆ. ಎಂದಿಗೂ ಊಹಿಸುವುದಿಲ್ಲ.',
   stSim:'ನಮ್ಮದೇ ಸಿಮ್ಯುಲೇಟರ್‌ನಲ್ಲಿ ಇದೇ ಪರಿಣಾಮ ನೋಡಿ: ಕೆಳಗಿನ ಬೆಂಚ್‌ಮಾರ್ಕ್ ಓಡಿಸಿ ಹಗಲನ್ನು ರಾತ್ರಿ ಮತ್ತು ಮಳೆಯೊಂದಿಗೆ ಹೋಲಿಸಿ.',
   frH:'ನಿಜ ಹಾರ್ಡ್‌ವೇರ್ ಪ್ರಯೋಗಗಳ ಫಲಿತಾಂಶ (ಪ್ರಕಟಿತ)',
   frP:'ನಿಜ ಹಾರ್ಡ್‌ವೇರ್‌ನಲ್ಲಿ ಪರೀಕ್ಷಿಸಿದ IoT + ಎಡ್ಜ್-AI ಹೊಂದಿಕೊಳ್ಳುವ ಸಿಗ್ನಲ್‌ಗಳು ಈ ಲಾಭಗಳನ್ನು ವರದಿ ಮಾಡಿವೆ. ಇವು ಪ್ರಕಟಿತ ಫಲಿತಾಂಶಗಳು, ಈ ಪುಟದ ಸಿಮ್ಯುಲೇಟರ್‌ನದಲ್ಲ.',
@@ -1091,7 +1091,8 @@ const KN={hSub:'ಸಾಕ್ಷ್ಯ-ಮೊದಲು ಸಂಚಾರ ಜಾರ�
   gv4:'<b>ಪಾತ್ರಾಧಾರಿತ ಪ್ರವೇಶ:</b> ಅಧಿಕಾರಿಗಳು ತೀರ್ಮಾನಿಸುತ್ತಾರೆ, ಮೇಲ್ವಿಚಾರಕರು ನೋಡುತ್ತಾರೆ, ನಗರ ಯೋಜಕರು ಒಟ್ಟು ಅಂಕಿಗಳನ್ನು ಮಾತ್ರ ನೋಡುತ್ತಾರೆ.',
   gv5:'<b>ನಿಗದಿತ ಉಳಿಕೆ:</b> ಗುರುತಿಸಿದ ತುಣುಕುಗಳು 90 ದಿನ; ತಾತ್ಕಾಲಿಕ ಚಾಸಿಸ್ ಫೋಟೋಗಳು ಎಚ್ಚರಿಕೆ ಮುಚ್ಚಿದಾಗ ಅಳಿಸಲಾಗುತ್ತವೆ.',
   gv6:'<b>ಆಫ್‌ಲೈನ್-ಸುರಕ್ಷಿತ ಸಾಕ್ಷ್ಯ ಸಾಲು:</b> ನೆಟ್‌ವರ್ಕ್ ಕಡಿತವಾದರೆ ಪ್ರಕರಣಗಳು ಎಡ್ಜ್ ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಕಾಯುತ್ತವೆ ಮತ್ತು ಪ್ರಕರಣ ಐಡಿಯೊಂದಿಗೆ ಮತ್ತೆ ಕಳುಹಿಸಲ್ಪಡುತ್ತವೆ, ಏನೂ ಕಳೆದುಹೋಗುವುದಿಲ್ಲ ಅಥವಾ ನಕಲಾಗುವುದಿಲ್ಲ. ‘ಉಲ್ಲಂಘನೆ ಪತ್ತೆ’ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಪ್ರಯತ್ನಿಸಿ.',
-  dm6:'ನಿಗದಿತ ಮತ್ತು ಸ್ಮಾರ್ಟ್ ಸಿಗ್ನಲ್ ಹೋಲಿಕೆಯೊಂದಿಗೆ ಮುಗಿಸಿ (ಸಿಮ್ಯುಲೇಶನ್ ಲೇಬಲ್ ಕಾಣುತ್ತದೆ).'};
+  dm6:'ನಿಗದಿತ ಮತ್ತು ಸ್ಮಾರ್ಟ್ ಸಿಗ್ನಲ್ ಹೋಲಿಕೆಯೊಂದಿಗೆ ಮುಗಿಸಿ (ಸಿಮ್ಯುಲೇಶನ್ ಲೇಬಲ್ ಕಾಣುತ್ತದೆ).',
+  glT:'ಈ ಪದಗಳ ಅರ್ಥವೇನು?'};
 const VT={'No Helmet':'ಹೆಲ್ಮೆಟ್ ಇಲ್ಲ','Wrong Side':'ತಪ್ಪು ದಿಕ್ಕು','Signal Jump':'ಕೆಂಪು ದೀಪ ದಾಟಿದ್ದು','Triple Riding':'ಮೂವರ ಸವಾರಿ','No Plate':'ಪ್ಲೇಟ್ ಇಲ್ಲ'};
 const RSN={'plate not readable':'ಪ್ಲೇಟ್ ಓದಲಾಗಲಿಲ್ಲ','plate not in vehicle database':'ಪ್ಲೇಟ್ ವಾಹನ ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿ ಇಲ್ಲ','no plate on vehicle':'ವಾಹನದಲ್ಲಿ ಪ್ಲೇಟ್ ಇಲ್ಲ'};
 const REPT={'Poor street lighting':'ಬೀದಿ ದೀಪ ಕಡಿಮೆ','Harassment':'ಕಿರುಕುಳ','Someone following':'ಯಾರೋ ಹಿಂಬಾಲಿಸುತ್ತಿದ್ದಾರೆ','Deserted stretch':'ನಿರ್ಜನ ರಸ್ತೆ','Unsafe bus or auto stand':'ಅಸುರಕ್ಷಿತ ಬಸ್ ಅಥವಾ ಆಟೋ ನಿಲ್ದಾಣ'};
@@ -2268,11 +2269,11 @@ function renderBench(){
   const W2=[],ks=Object.keys(COND),V=['No Helmet','Triple Riding'];
   const ms=ks.map(k=>[k,metrics(k,V)]).filter(([k,m])=>m.truths>=5);
   if(ms.length){const lr=ms.reduce((a,b)=>(b[1].rec??1)<(a[1].rec??1)?b:a),lp=ms.reduce((a,b)=>(b[1].prec??1)<(a[1].prec??1)?b:a);
-    W2.push(tr(`Lowest recall: <b>${CONDN[lr[0]][0]}</b> ${pct(lr[1].rec)}. ${lr[1].fn} real violations never flagged, ${lr[1].dtp} dropped by the confidence threshold.`,`ಅತಿ ಕಡಿಮೆ ರಿಕಾಲ್: <b>${CONDN[lr[0]][1]}</b> ${pct(lr[1].rec)}. ${lr[1].fn} ನಿಜವಾದ ಉಲ್ಲಂಘನೆಗಳು ಗುರುತಿಸಲಾಗಲಿಲ್ಲ, ${lr[1].dtp} ಮಿತಿಯಿಂದ ಕೈಬಿಟ್ಟಿವೆ.`));
-    W2.push(tr(`Lowest precision: <b>${CONDN[lp[0]][0]}</b> ${pct(lp[1].prec)}. ${lp[1].fp} false alarms reached officers, who must reject them.`,`ಅತಿ ಕಡಿಮೆ ಪ್ರಿಸಿಷನ್: <b>${CONDN[lp[0]][1]}</b> ${pct(lp[1].prec)}. ${lp[1].fp} ತಪ್ಪು ಎಚ್ಚರಿಕೆಗಳು ಅಧಿಕಾರಿಗಳನ್ನು ತಲುಪಿದವು.`));}
-  const pm=metrics('all',['No Plate']);if(pm.ev)W2.push(tr(`No-plate detection: ${pm.fp} false alarms (glare, angle) and ${pm.fn+pm.dtp} missed plates overall; officers confirm every alert before a checkpoint is asked.`,`ಪ್ಲೇಟ್ ಇಲ್ಲ: ಒಟ್ಟು ${pm.fp} ತಪ್ಪು ಎಚ್ಚರಿಕೆ ಮತ್ತು ${pm.fn+pm.dtp} ತಪ್ಪಿದ್ದು; ಪ್ರತಿ ಎಚ್ಚರಿಕೆಯನ್ನು ಅಧಿಕಾರಿ ಖಚಿತಪಡಿಸುತ್ತಾರೆ.`));
+    W2.push(tr(`Lowest recall: <b>${CONDN[lr[0]][0]}</b> ${pct(lr[1].rec)} (${lr[1].fn} missed, ${lr[1].dtp} dropped).`,`ಅತಿ ಕಡಿಮೆ ರಿಕಾಲ್: <b>${CONDN[lr[0]][1]}</b> ${pct(lr[1].rec)} (${lr[1].fn} ತಪ್ಪಿದ್ದು, ${lr[1].dtp} ಕೈಬಿಟ್ಟದ್ದು).`));
+    W2.push(tr(`Lowest precision: <b>${CONDN[lp[0]][0]}</b> ${pct(lp[1].prec)} (${lp[1].fp} false alarms).`,`ಅತಿ ಕಡಿಮೆ ಪ್ರಿಸಿಷನ್: <b>${CONDN[lp[0]][1]}</b> ${pct(lp[1].prec)} (${lp[1].fp} ತಪ್ಪು ಎಚ್ಚರಿಕೆ).`));}
+  const pm=metrics('all',['No Plate']);if(pm.ev)W2.push(tr(`No plate: ${pm.fp} false alarms, ${pm.fn+pm.dtp} missed. Officers confirm every alert.`,`ಪ್ಲೇಟ್ ಇಲ್ಲ: ${pm.fp} ತಪ್ಪು ಎಚ್ಚರಿಕೆ, ${pm.fn+pm.dtp} ತಪ್ಪಿದ್ದು. ಪ್ರತಿ ಎಚ್ಚರಿಕೆಯನ್ನು ಅಧಿಕಾರಿ ಖಚಿತಪಡಿಸುತ್ತಾರೆ.`));
   const fr=S.challans.filter(c=>c.truth===false&&c.status==='rejected').length,fa=S.challans.filter(c=>c.truth===false&&ISSUED.includes(c.status)).length;
-  if(fr||fa)W2.push(tr(`Live cases: officers rejected ${fr} false alarm(s); ${fa} false alarm(s) were approved and can still be cancelled on appeal.`,`ಲೈವ್ ಪ್ರಕರಣಗಳು: ಅಧಿಕಾರಿಗಳು ${fr} ತಪ್ಪು ಎಚ್ಚರಿಕೆ ತಿರಸ್ಕರಿಸಿದರು; ${fa} ಅನುಮೋದನೆಗೊಂಡಿವೆ, ಅವನ್ನು ಮೇಲ್ಮನವಿಯಲ್ಲಿ ರದ್ದುಪಡಿಸಬಹುದು.`));
+  if(fr||fa)W2.push(tr(`Live: ${fr} false alarm(s) rejected, ${fa} approved (can be cancelled on appeal).`,`ಲೈವ್: ${fr} ತಪ್ಪು ಎಚ್ಚರಿಕೆ ತಿರಸ್ಕೃತ, ${fa} ಅನುಮೋದಿತ (ಮೇಲ್ಮನವಿಯಲ್ಲಿ ರದ್ದುಪಡಿಸಬಹುದು).`));
   $('#bmWeak').innerHTML=W2.length?W2.map(s=>`<li><span>${s}</span></li>`).join(''):`<li><span class="muted">${tr('Run the benchmark to find the weak spots.','ದುರ್ಬಲ ಅಂಶಗಳನ್ನು ತಿಳಿಯಲು ಬೆಂಚ್‌ಮಾರ್ಕ್ ಓಡಿಸಿ.')}</span></li>`;
   const tot=Math.max(1,S.count.high+S.count.unc+S.count.drop);
   $('#bmSplitB').innerHTML=[[tr('High (to officer)','ಹೆಚ್ಚು (ಅಧಿಕಾರಿಗೆ)'),S.count.high,C.grn],[tr('Uncertain (to officer, marked)','ಅನಿಶ್ಚಿತ (ಗುರುತಿಸಿ)'),S.count.unc,C.yel],[tr('Dropped','ಕೈಬಿಟ್ಟವು'),S.count.drop,C.red]]
@@ -2324,9 +2325,9 @@ function renderHeat(){
     pk:HH[HS[ji].reduce((b,d,i,a)=>d.v>a[b].v?i:b,0)]}));
   const med=a=>{const s=[...a].sort((x,y)=>x-y);return s[Math.floor(s.length/2)];},mv=med(tot.map(t=>t.v)),mc=med(tot.map(t=>t.c));
   $('#hsT').innerHTML=`<tr><th>${tr('Junction','ಜಂಕ್ಷನ್')}</th><th class="n">${tr('Violations / day','ಉಲ್ಲಂಘನೆ / ದಿನ')}</th><th class="n">${tr('Avg wait','ಸರಾಸರಿ ಕಾಯುವಿಕೆ')}</th><th class="n">${tr('Peak hour','ಗರಿಷ್ಠ ಸಮಯ')}</th><th>${tr('Suggested action','ಸೂಚಿತ ಕ್ರಮ')}</th></tr>`+
-    tot.map(t=>{const vh=t.v>=mv,ch=t.c>mc;const a=vh&&!ch?tr('Enforcement helps: violations are high while traffic flows.','ಜಾರಿ ಸಹಾಯ ಮಾಡುತ್ತದೆ: ಸಂಚಾರ ಸರಾಗವಾಗಿದ್ದರೂ ಉಲ್ಲಂಘನೆ ಹೆಚ್ಚು.')
-      :vh&&ch?tr('Fix signal timing first: long waits push riders to break rules; then enforce.','ಮೊದಲು ಸಿಗ್ನಲ್ ಸಮಯ ಸರಿಪಡಿಸಿ: ದೀರ್ಘ ಕಾಯುವಿಕೆ ಸವಾರರನ್ನು ನಿಯಮ ಮುರಿಯಲು ಪ್ರೇರೇಪಿಸುತ್ತದೆ; ನಂತರ ಜಾರಿ.')
-      :ch?tr('Timing or junction design: congestion without many violations.','ಸಮಯ ಅಥವಾ ಜಂಕ್ಷನ್ ವಿನ್ಯಾಸ: ದಟ್ಟಣೆ ಇದೆ, ಉಲ್ಲಂಘನೆ ಕಡಿಮೆ.'):tr('Monitor.','ಗಮನಿಸುತ್ತಿರಿ.');
+    tot.map(t=>{const vh=t.v>=mv,ch=t.c>mc;const a=vh&&!ch?tr('Enforce: many violations, traffic flows.','ಜಾರಿ: ಉಲ್ಲಂಘನೆ ಹೆಚ್ಚು, ಸಂಚಾರ ಸರಾಗ.')
+      :vh&&ch?tr('Fix signal timing first, then enforce.','ಮೊದಲು ಸಿಗ್ನಲ್ ಸಮಯ ಸರಿಪಡಿಸಿ, ನಂತರ ಜಾರಿ.')
+      :ch?tr('Fix timing or design: congested, few violations.','ಸಮಯ ಅಥವಾ ವಿನ್ಯಾಸ ಸರಿಪಡಿಸಿ: ದಟ್ಟಣೆ, ಕಡಿಮೆ ಉಲ್ಲಂಘನೆ.'):tr('Monitor.','ಗಮನಿಸಿ.');
       return `<tr><td>${esc(t.j)}</td><td class="n">${t.v}</td><td class="n">${t.c} s</td><td class="n">${pad(t.pk)}:00</td><td>${a}</td></tr>`;}).join('');
   if(hsSel){const [ji,hi]=hsSel,d=HS[ji][hi];$('#heatSel').textContent=`${hjn(ji)} ${pad(HH[hi])}:00 · ${heatVal(ji,hi,'v')} ${tr('violations','ಉಲ್ಲಂಘನೆಗಳು')} · ${tr('average wait','ಸರಾಸರಿ ಕಾಯುವಿಕೆ')} ${d.c} s`;}
   else $('#heatSel').textContent=tr('Click a cell for details.','ವಿವರಕ್ಕಾಗಿ ಒಂದು ಕೋಶದ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ.');
