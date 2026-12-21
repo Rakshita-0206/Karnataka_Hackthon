@@ -737,159 +737,138 @@ code{font:13px ui-monospace,Consolas,monospace;background:var(--panel2);padding:
 <section id="v-about" class="view">
   <div class="card">
     <h2 data-i18n="abH">Evidence-first traffic: one camera, three jobs</h2>
-    <p style="margin:8px 0 0" data-i18n="abP"><b>For Tier-2 and Tier-3 cities:</b> runs on CCTV a city already has, every decision is audited, and accuracy is reported honestly.</p>
+    <p style="margin:8px 0 0" data-i18n="abP"><b>For Tier-2 and Tier-3 cities:</b> uses existing CCTV, audits every decision, reports accuracy honestly.</p>
     <p class="muted" style="margin:6px 0 0" data-i18n="abNot"><b>We do not claim</b> that it stops vehicle theft, that it controls live signals, or any accuracy we have not measured on our own test set.</p>
     <div class="cards3">
-      <div><h3>A · <span data-i18n="mA">Violation detection + review</span></h3><p class="muted" data-i18n="mAp">No helmet, triple riding, wrong side, red light. Evidence, officer approval, appeals, audit log.</p><a href="#review" data-i18n="open">Open</a></div>
-      <div><h3>B · <span data-i18n="mB">No-plate stop + chassis check</span></h3><p class="muted" data-i18n="mBp">Officer-confirmed checkpoint alert and a chassis-number check against records.</p><a href="#noplate" data-i18n="open">Open</a></div>
-      <div><h3>C · <span data-i18n="mC">Signal automation (simulation)</span></h3><p class="muted" data-i18n="mCp">Fixed against smart timing for rush hour, off-peak and accidents; green corridor for ambulances.</p><a href="#signals" data-i18n="open">Open</a></div>
-      <div><h3>D · <span data-i18n="mD">Benchmark + analytics</span></h3><p class="muted" data-i18n="mDp">Accuracy per condition, officer workload, and hotspots by junction and hour.</p><a href="#bench" data-i18n="open">Open</a></div>
+      <div><h3>A · <span data-i18n="mA">Violations + review</span></h3><p class="muted" data-i18n="mAp">Four rules, officer approval, appeals, audit log.</p><a href="#review" data-i18n="open">Open</a></div>
+      <div><h3>B · <span data-i18n="mB">No-plate + chassis check</span></h3><p class="muted" data-i18n="mBp">Officer-confirmed alert, chassis-number check.</p><a href="#noplate" data-i18n="open">Open</a></div>
+      <div><h3>C · <span data-i18n="mC">Signals (simulation)</span></h3><p class="muted" data-i18n="mCp">Fixed vs smart timing; green corridor for ambulances.</p><a href="#signals" data-i18n="open">Open</a></div>
+      <div><h3>D · <span data-i18n="mD">Accuracy + hotspots</span></h3><p class="muted" data-i18n="mDp">Accuracy by condition, hotspots by junction and hour.</p><a href="#bench" data-i18n="open">Open</a></div>
     </div>
-    <p class="muted" style="margin:12px 0 0" data-i18n="build"><b>Build order:</b> A + D, then B, then C. If time runs short, cut from the bottom; never cut A, B or D.</p>
   </div>
 
   <div class="card demo" style="margin-top:18px">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center"><h2 data-i18n="dmH">The 2-minute demo</h2><button id="wAgain" data-i18n="wAgain">Show the welcome panel again</button></div>
-    <p class="muted" style="margin:6px 0 0" data-i18n="dmP">Press Go on each step in order. Each one opens the right tab and tells you what to click.</p>
+    <p class="muted" style="margin:6px 0 0" data-i18n="dmP">Press Go on each step.</p>
     <ol>
-      <li><span data-i18n="dm1">Inject a violation: a rider without a helmet and a bike with a muddy plate.</span> <button data-demo="1" data-i18n="go">Go</button></li>
-      <li><span data-i18n="dm2">Switch the camera to Night and watch confidence drop and more cases get marked uncertain.</span> <button data-demo="2" data-i18n="go">Go</button></li>
-      <li><span data-i18n="dm3">Open the evidence package: only the flagged vehicle is sharp, everything else is blurred.</span> <button data-demo="3" data-i18n="go">Go</button></li>
-      <li><span data-i18n="dm4">The officer decides: approve the case, or type the muddy plate in the manual queue.</span> <button data-demo="4" data-i18n="go">Go</button></li>
-      <li><span data-i18n="dm5">Show the night &amp; rain stress test and the accuracy table by condition.</span> <button data-demo="5" data-i18n="go">Go</button></li>
-      <li><span data-i18n="dm6">Finish with fixed against smart signals (simulation label visible).</span> <button data-demo="6" data-i18n="go">Go</button></li>
+      <li><span data-i18n="dm1">Inject a helmetless rider and a muddy-plate bike.</span> <button data-demo="1" data-i18n="go">Go</button></li>
+      <li><span data-i18n="dm2">Switch to Night: confidence drops, more cases go to an officer.</span> <button data-demo="2" data-i18n="go">Go</button></li>
+      <li><span data-i18n="dm3">Open the evidence: only the flagged vehicle is sharp.</span> <button data-demo="3" data-i18n="go">Go</button></li>
+      <li><span data-i18n="dm4">Officer approves, or types the plate in the manual queue.</span> <button data-demo="4" data-i18n="go">Go</button></li>
+      <li><span data-i18n="dm5">See the night &amp; rain stress test.</span> <button data-demo="5" data-i18n="go">Go</button></li>
+      <li><span data-i18n="dm6">Finish with fixed vs smart signals (simulation).</span> <button data-demo="6" data-i18n="go">Go</button></li>
     </ol>
   </div>
 
   <div class="card" style="margin-top:18px">
     <h2 data-i18n="flH">End-to-end flow</h2>
     <p class="muted" style="margin:6px 0 0" data-i18n="flLegend"><span class="who sys">SYSTEM</span> automatic · <span class="who off">OFFICER</span> needs a person · <span class="who sim">SIMULATION</span> simulation only · <span class="who cit">CITIZEN</span> citizen action</p>
-    <p style="margin:10px 0 0" data-i18n="flLoop"><b>Every frame:</b> find vehicles → track each one → check the rules → score confidence (high goes to an officer; low is marked or dropped).</p>
+    <p style="margin:10px 0 0" data-i18n="flLoop"><b>Every frame:</b> find → track → check rules → score confidence.</p>
     <div class="flow">
       <div class="cards3" style="margin:0;display:block"><div><h3 data-i18n="f1">Flow 1 · Violations</h3><ol>
-        <li data-i18n="f1a"><span class="who sys">SYSTEM</span> Detect and track; rule fires</li>
-        <li data-i18n="f1b"><span class="who sys">SYSTEM</span> Save evidence: time, place, confidence, model version</li>
-        <li data-i18n="f1c"><span class="who off">OFFICER</span> Approve or reject (rejects become retraining examples)</li>
+        <li data-i18n="f1a"><span class="who sys">SYSTEM</span> Detects, tracks, saves evidence</li>
+        <li data-i18n="f1c"><span class="who off">OFFICER</span> Approves or rejects</li>
         <li data-i18n="f1d"><span class="who sys">SYSTEM</span> Notice to owner + 15-day timer</li>
-        <li data-i18n="f1e"><span class="who cit">CITIZEN</span> Appeal; a second officer reviews</li>
-        <li data-i18n="f1f"><span class="who sys">SYSTEM</span> Audit: who, when, which model</li></ol></div></div>
+        <li data-i18n="f1e"><span class="who cit">CITIZEN</span> Appeal; a second officer decides</li></ol></div></div>
       <div class="cards3" style="margin:0;display:block"><div><h3 data-i18n="f2">Flow 2 · No number plate</h3><ol>
-        <li data-i18n="f2a"><span class="who sys">SYSTEM</span> Plate-state event with a snapshot</li>
-        <li data-i18n="f2b"><span class="who off">OFFICER</span> Confirms; next checkpoint alerted</li>
-        <li data-i18n="f2c"><span class="who sys">SYSTEM</span> Alert expires if the vehicle never arrives</li>
-        <li data-i18n="f2d"><span class="who off">OFFICER</span> Stops the vehicle (outside the software)</li>
-        <li data-i18n="f2e"><span class="who off">OFFICER</span> Photographs chassis; corrects OCR text</li>
-        <li data-i18n="f2f"><span class="who sys">SYSTEM</span> Registry: match / stolen / mismatch / no record</li>
-        <li data-i18n="f2g"><span class="who sys">SYSTEM</span> Log, close, delete temporary data</li></ol></div></div>
+        <li data-i18n="f2a"><span class="who sys">SYSTEM</span> Alert with snapshot</li>
+        <li data-i18n="f2b"><span class="who off">OFFICER</span> Confirms; checkpoint alerted</li>
+        <li data-i18n="f2e"><span class="who off">OFFICER</span> Checks the chassis number</li>
+        <li data-i18n="f2f"><span class="who sys">SYSTEM</span> Registry result; log and close</li></ol></div></div>
       <div class="cards3" style="margin:0;display:block"><div><h3 data-i18n="f3">Flow 3 · Signals</h3><ol>
-        <li data-i18n="f3a"><span class="who sys">SYSTEM</span> Count vehicles per lane</li>
-        <li data-i18n="f3b"><span class="who sim">SIMULATION</span> Fixed against adaptive timing</li>
-        <li data-i18n="f3c"><span class="who sim">SIMULATION</span> Replay peak, off-peak and incident demand</li>
-        <li data-i18n="f3d"><span class="who sim">SIMULATION</span> Compare waiting time and queue length</li>
-        <li data-i18n="f3e"><span class="who sim">SIMULATION</span> Emergency vehicle gets a green corridor</li>
-        <li data-i18n="f3f"><span class="who off">OFFICER</span> Engineer reads the recommendation on a dashboard</li></ol></div></div>
+        <li data-i18n="f3a"><span class="who sys">SYSTEM</span> Counts vehicles per lane</li>
+        <li data-i18n="f3b"><span class="who sim">SIMULATION</span> Fixed vs smart timing</li>
+        <li data-i18n="f3e"><span class="who sim">SIMULATION</span> Ambulance gets a green corridor</li>
+        <li data-i18n="f3f"><span class="who off">OFFICER</span> Engineer decides</li></ol></div></div>
     </div>
-    <p class="muted" style="margin:12px 0 0" data-i18n="flShared"><b>Shared layer:</b> audit log · hotspot analytics · accuracy report by condition · rejected cases feed retraining.</p>
   </div>
 
   <div class="card" style="margin-top:18px">
+    <h2 data-i18n="gvH">Privacy &amp; governance</h2>
+    <ul class="clist2">
+      <li data-i18n="gv1"><b>Limited use</b> (SF.gov-style policy): traffic rules only, no tracking of people.</li>
+      <li data-i18n="gv2"><b>Blur now, encrypt next:</b> bystanders are blurred; VisionGuard-style face and plate encryption is on the roadmap.</li>
+      <li data-i18n="gv4"><b>Access and retention:</b> role-based access; flagged clips kept 90 days; chassis photos deleted when the alert closes.</li>
+      <li data-i18n="gv6"><b>Offline-safe queue:</b> if the network drops, cases wait and re-send by case ID, so none is lost or duplicated.</li>
+    </ul>
+  </div>
+
+  <details class="more tech"><summary data-i18n="techS">Technical details: pipeline, edge upgrade, setup, failures, architecture</summary>
+  <div class="card" style="margin-top:14px">
     <h2 data-i18n="bpH">Browser simulation vs. real-video Python pipeline</h2>
-    <p class="muted" style="margin:6px 0 0" data-i18n="bpP">Same rules and the same evidence-first flow; only the input changes.</p>
     <div class="scroll" style="max-height:none"><table class="t cmpt">
       <tr><th data-i18n="bpS">Step</th><th data-i18n="bpB">In this browser demo</th><th data-i18n="bpR">In the Python pipeline (real video)</th></tr>
-      <tr><td data-i18n="bp1a">Detect</td><td data-i18n="bp1b">Simulated detector with set error rates per condition</td><td data-i18n="bp1c">YOLOv8 on CCTV frames</td></tr>
-      <tr><td data-i18n="bp2a">Track</td><td data-i18n="bp2b">One ID per simulated vehicle</td><td data-i18n="bp2c">ByteTrack stable IDs</td></tr>
-      <tr><td data-i18n="bp3a">Read plate</td><td data-i18n="bp3b">Simulated OCR; 3 matching reads to accept</td><td data-i18n="bp3c">EasyOCR with the same 3-read majority vote</td></tr>
-      <tr><td data-i18n="bp4a">Red-light rule</td><td data-i18n="bp4b"><code>RedLight ∧ VehicleCrossesStopLine</code> on a virtual stop line</td><td data-i18n="bp4c">Same rule on the real stop line; 94.5% accuracy and 95.2% precision reported in simulation benchmarks</td></tr>
-      <tr><td data-i18n="bp5a">Evidence &amp; review</td><td data-i18n="bp5b">Blurred snapshot, officer approval, audit log</td><td data-i18n="bp5c">The same evidence package, built from real video clips</td></tr>
+      <tr><td data-i18n="bp1a">Detect</td><td data-i18n="bp1b">Simulated detector</td><td data-i18n="bp1c">YOLOv8</td></tr>
+      <tr><td data-i18n="bp2a">Track</td><td data-i18n="bp2b">One ID per vehicle</td><td data-i18n="bp2c">ByteTrack IDs</td></tr>
+      <tr><td data-i18n="bp3a">Read plate</td><td data-i18n="bp3b">Simulated OCR, 3 matching reads</td><td data-i18n="bp3c">EasyOCR, same 3-read vote</td></tr>
+      <tr><td data-i18n="bp4a">Red-light rule</td><td data-i18n="bp4b"><code>RedLight ∧ VehicleCrossesStopLine</code> on a virtual line</td><td data-i18n="bp4c">Same rule on the real stop line (94.5% accuracy, 95.2% precision in simulation benchmarks)</td></tr>
+      <tr><td data-i18n="bp5a">Evidence &amp; review</td><td data-i18n="bp5b">Blurred snapshot, officer approval</td><td data-i18n="bp5c">Same package from real video</td></tr>
     </table></div>
   </div>
 
-  <div class="lower" style="margin-top:18px">
-    <div class="card">
-      <h2 data-i18n="egH">Upgrade path for CPUs and edge devices</h2>
-      <h3 style="margin-top:12px" data-i18n="egAh">Faster plate reading on a normal CPU</h3>
-      <ul class="clist2">
-        <li data-i18n="egA1">Today: EasyOCR, about 400 ms per plate crop on CPU</li>
-        <li data-i18n="egA2">Next: ONNX <b>fast-plate-ocr</b>, about 12.5 ms per crop, over 35 FPS on CPU</li>
-        <li data-i18n="egA3">Projection-profile deskewing straightens tilted plates in 2.1 ms</li>
-      </ul>
-      <h3 style="margin-top:12px" data-i18n="egBh">Edge box at the junction</h3>
-      <ul class="clist2">
-        <li data-i18n="egB1">Jetson Orin NX (Edge-AI.DE-style deployment)</li>
-        <li data-i18n="egB2">30+ FPS, under 200 ms latency, 95% accuracy reported</li>
-        <li data-i18n="egB3">Video stays at the junction; only flagged evidence leaves the box</li>
-      </ul>
-      <p class="note" data-i18n="egN">Published or vendor-reported figures. We will measure our own before quoting them as ours.</p>
-    </div>
-    <div class="card">
-      <h2 data-i18n="gvH">Privacy &amp; governance</h2>
-      <p class="muted" style="margin:6px 0 0" data-i18n="gvP">Deployment policy, following an SF.gov-style surveillance technology policy.</p>
-      <ul class="clist2">
-        <li data-i18n="gv1"><b>Limited use:</b> traffic rules only; no general tracking of people.</li>
-        <li data-i18n="gv2"><b>Blur now, encrypt next:</b> bystanders are blurred today; VisionGuard-style dual-YOLOv8 encryption of faces and plates is on the roadmap, keeping over 95% of the road scene usable.</li>
-        <li data-i18n="gv3"><b>Encryption:</b> evidence encrypted in storage and in transit.</li>
-        <li data-i18n="gv4"><b>Role-based access:</b> officers decide, the supervisor views, the city planner sees totals only.</li>
-        <li data-i18n="gv5"><b>Defined retention:</b> flagged clips 90 days; temporary chassis photos deleted when the alert closes.</li>
-        <li data-i18n="gv6"><b>Offline-safe evidence queue:</b> if the network drops, cases wait on the edge box and are re-sent with their case ID, so nothing is lost or duplicated. Try it on the Violation detection tab.</li>
-      </ul>
-    </div>
+  <div class="card" style="margin-top:14px">
+    <h2 data-i18n="egH">Faster on CPU and edge devices</h2>
+    <ul class="clist2">
+      <li data-i18n="egA1">Today: EasyOCR, about 400 ms per plate crop on CPU</li>
+      <li data-i18n="egA2">Next: ONNX <b>fast-plate-ocr</b>, about 12.5 ms per crop (35+ FPS on CPU); deskewing takes 2.1 ms</li>
+      <li data-i18n="egB1">Edge box: Jetson Orin NX, 30+ FPS, under 200 ms latency, 95% accuracy reported</li>
+      <li data-i18n="egB3">Video stays on site; only flagged evidence leaves the box</li>
+    </ul>
+    <p class="note" data-i18n="egN">Published or vendor-reported figures. We will measure our own before quoting them as ours.</p>
   </div>
-
-  <details class="more tech"><summary data-i18n="techS">Technical details: setup, failure handling, architecture</summary>
   <div class="lower" style="margin-top:14px">
     <div class="card">
       <h2 data-i18n="cfgH">Set up once per junction</h2>
-      <p class="muted" style="margin:6px 0 0" data-i18n="cfgP">Each junction is set up once: lanes, stop line and the next checkpoint.</p>
+      <p class="muted" style="margin:6px 0 0" data-i18n="cfgP">Lanes, stop line and next checkpoint, set once.</p>
       <pre id="cfg"></pre>
     </div>
     <div class="card">
       <h2 data-i18n="fhH">When something goes wrong</h2>
       <table class="t">
         <tr><th data-i18n="fhW">What happens</th><th data-i18n="fhR">What the system does</th></tr>
-        <tr><td data-i18n="fh1a">Detector is wrong</td><td data-i18n="fh1b">Officer rejects it; nothing leaves the system without approval</td></tr>
-        <tr><td data-i18n="fh2a">Vehicle never reaches the checkpoint</td><td data-i18n="fh2b">Alert expires; nothing is escalated</td></tr>
-        <tr><td data-i18n="fh3a">OCR misreads the chassis number</td><td data-i18n="fh3b">Officer corrects the text before the lookup runs</td></tr>
-        <tr><td data-i18n="fh4a">Registry unavailable</td><td data-i18n="fh4b">Tool shows "cannot verify"; officer falls back to the manual process</td></tr>
-        <tr><td data-i18n="fh5a">Plate unreadable or not in the database</td><td data-i18n="fh5b">Case waits in the manual review queue instead of being dropped</td></tr>
-        <tr><td data-i18n="fh6a">Notice not sent in time</td><td data-i18n="fh6b">The 15-day timer marks the case lapsed; no late notice is sent</td></tr>
+        <tr><td data-i18n="fh1a">Detector is wrong</td><td data-i18n="fh1b">Officer rejects it; nothing is sent without approval</td></tr>
+        <tr><td data-i18n="fh2a">Vehicle never arrives</td><td data-i18n="fh2b">Alert expires</td></tr>
+        <tr><td data-i18n="fh3a">OCR misreads chassis</td><td data-i18n="fh3b">Officer fixes the text first</td></tr>
+        <tr><td data-i18n="fh4a">Registry down</td><td data-i18n="fh4b">Shows "cannot verify"; manual process</td></tr>
+        <tr><td data-i18n="fh5a">Plate unreadable</td><td data-i18n="fh5b">Waits in the manual queue</td></tr>
+        <tr><td data-i18n="fh6a">Notice not sent in time</td><td data-i18n="fh6b">Case lapses; no late notice</td></tr>
       </table>
     </div>
   </div>
 
   <div class="card" style="margin-top:18px">
     <h2 data-i18n="arH">Architecture</h2>
-    <p class="muted" style="margin:6px 0 0" data-i18n="arP">A queue-based pipeline: any part can be replaced, the audit trail stays.</p>
+    <p class="muted" style="margin:6px 0 0" data-i18n="arP">Queue-based: any part can be swapped.</p>
     <div class="arch">
       <span data-i18n="ar1"><b>Video ingest</b>file / RTSP</span><i>→</i><span data-i18n="ar2"><b>Detector + tracker</b>YOLOv8 + ByteTrack</span><i>→</i><span data-i18n="ar3"><b>Rule engine</b>violations, plate state, counts</span><i>→</i><span data-i18n="ar4"><b>Evidence service</b>clips + metadata</span><i>→</i><span data-i18n="ar5"><b>API</b>roles · audit · timer</span><i>→</i><span data-i18n="ar6"><b>Review UI · chassis tool</b>dashboards</span>
     </div>
     <div class="arch">
       <span data-i18n="ar7"><b>Benchmark runner</b>per-condition metrics</span><span data-i18n="ar8"><b>Signal simulator</b>SUMO, max-pressure</span><span data-i18n="ar9"><b>Database + object storage</b>cases, clips, audit log</span><span data-i18n="ar10"><b>Mock registry</b>plate, chassis, engine, make, model, colour, stolen flag</span>
     </div>
-    <p class="muted" style="margin:10px 0 0" data-i18n="arStack">Stack: Python · FastAPI · Postgres · Celery / RQ · React · Docker Compose · GitHub Actions. This page is a browser simulation of the same flows.</p>
+    <p class="muted" style="margin:10px 0 0" data-i18n="arStack">Stack: Python · FastAPI · Postgres · Celery / RQ · React · Docker Compose · GitHub Actions.</p>
   </div>
   </details>
 
   <div class="card" style="margin-top:18px">
     <h2 data-i18n="sgH">Safeguards built in</h2>
     <div class="cards3">
-      <div><h3 data-i18n="sg1h">No automatic fines</h3><p class="muted" data-i18n="sg1p">The model suggests; a person decides. The counter at the top stays at 0.</p></div>
-      <div><h3 data-i18n="sg2h">Traceability</h3><p class="muted" data-i18n="sg2p">Audit log (who, what, when) and model version on every event; appeal path with the evidence attached.</p></div>
-      <div><h3 data-i18n="sg3h">Privacy by design</h3><p class="muted" data-i18n="sg3p">Bystanders blurred in snapshots, only flagged clips kept, 90-day retention, role-based access.</p></div>
-      <div><h3 data-i18n="sg4h">Safe wording</h3><p class="muted" data-i18n="sg4p">Alerts say "check this vehicle", never "intercept"; no chase workflow.</p></div>
-      <div><h3 data-i18n="sg5h">Legal modesty</h3><p class="muted" data-i18n="sg5p">"Designed to support" electronic-enforcement rules; no claim of legal compliance. Legal points are unverified.</p></div>
-      <div><h3 data-i18n="sg6h">Sample fines only</h3><p class="muted" data-i18n="sg6p">Fine amounts shown are sample figures kept in one config object. They will be replaced with the notified Karnataka amounts once confirmed.</p></div>
+      <div><h3 data-i18n="sg1h">No automatic fines</h3><p class="muted" data-i18n="sg1p">The model suggests; a person decides. The counter stays at 0.</p></div>
+      <div><h3 data-i18n="sg2h">Traceability</h3><p class="muted" data-i18n="sg2p">Audit log and model version on every event; appeals keep the evidence.</p></div>
+      <div><h3 data-i18n="sg3h">Privacy by design</h3><p class="muted" data-i18n="sg3p">Bystanders blurred, flagged clips kept 90 days, role-based access.</p></div>
+      <div><h3 data-i18n="sg4h">Safe wording</h3><p class="muted" data-i18n="sg4p">Alerts say "check this vehicle", never "intercept".</p></div>
+      <div><h3 data-i18n="sg5h">Legal modesty</h3><p class="muted" data-i18n="sg5p">"Designed to support" e-enforcement rules; no claim of legal compliance.</p></div>
+      <div><h3 data-i18n="sg6h">Sample fines only</h3><p class="muted" data-i18n="sg6p">Sample fine amounts, to be replaced with the notified Karnataka fines.</p></div>
     </div>
   </div>
 
   <div class="card" style="margin-top:18px">
     <h2 data-i18n="idH">Other ideas</h2>
     <div class="cards3">
-      <div><h3 data-i18n="id1h">Doing</h3><p class="muted" data-i18n="id1p"><b>Emergency-vehicle priority</b>: simulated green corridor in the signal tab. <b>Plate cloning check</b>: in the no-plate tab.</p></div>
-      <div><h3 data-i18n="id2h">Roadmap</h3><p class="muted" data-i18n="id2p"><b>Wrong-side alert</b> (first extension; already shown on this demo camera, needs per-camera lane maps to deploy) · <b>Women safety SOS</b> (separate module, parked for now; its code is kept in this file behind a flag) · school-zone safety monitor · abandoned / hotlist vehicle watch · road-hazard and pothole mapping.</p></div>
-      <div><h3 data-i18n="id3h">Skipped</h3><p class="muted" data-i18n="id3p"><b>Overloaded-vehicle flag</b>: unreliable from video. <b>Cross-junction tracking</b>: look-alike vehicles and surveillance concerns; replaced by the checkpoint stop.</p></div>
+      <div><h3 data-i18n="id1h">Doing</h3><p class="muted" data-i18n="id1p"><b>Ambulance priority</b> (signal tab) · <b>Plate cloning check</b> (no-plate tab).</p></div>
+      <div><h3 data-i18n="id2h">Roadmap</h3><p class="muted" data-i18n="id2p"><b>Wrong-side alert</b> · <b>Women safety SOS</b> (parked; code kept behind a flag) · school-zone monitor · hotlist vehicle watch · pothole mapping.</p></div>
+      <div><h3 data-i18n="id3h">Skipped</h3><p class="muted" data-i18n="id3p"><b>Overloaded-vehicle flag</b>: unreliable from video. <b>Cross-junction tracking</b>: privacy concerns.</p></div>
     </div>
-    <p class="muted" style="margin:12px 0 0" data-i18n="ceir"><b>Why not "CEIR for vehicles"?</b> A phone's IMEI is inside the device and operators enforce the block. A plate can be copied and the chassis number is not visible to a camera, so the check stays human-run: stop at the next checkpoint, then verify the chassis number.</p>
+    <p class="muted" style="margin:12px 0 0" data-i18n="ceir"><b>Why not "CEIR for vehicles"?</b> A plate can be copied and a camera cannot see the chassis number, so the check stays human-run.</p>
   </div>
 </section>
 
@@ -985,44 +964,44 @@ const KN={hSub:'ಸಾಕ್ಷ್ಯ-ಮೊದಲು ಸಂಚಾರ ಜಾರ�
   bmV:'ಉಲ್ಲಂಘನೆಗಳು (ಸಿಮ್ಯುಲೇಟೆಡ್ ದೃಶ್ಯ)',bmPS:'ಪ್ಲೇಟ್ ಇಲ್ಲ (ಸಿಮ್ಯುಲೇಟೆಡ್ ದೃಶ್ಯ)',bmOcr:'ಪ್ಲೇಟ್ ಓದು (ಸಿಮ್ಯುಲೇಟೆಡ್)',bmWeak:'ದುರ್ಬಲ ಅಂಶಗಳು (ಸಿಮ್ಯುಲೇಟೆಡ್)',bmSplit:'ವಿಶ್ವಾಸದ ವಿಭಜನೆ (ಸಿಮ್ಯುಲೇಟೆಡ್)',
   hsH:'ಜಂಕ್ಷನ್ ಮತ್ತು ಗಂಟೆಯ ಪ್ರಕಾರ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು',hsP:'ಜಂಕ್ಷನ್ ಮತ್ತು ಗಂಟೆಯ ಪ್ರಕಾರ ಉಲ್ಲಂಘನೆಗಳು.',show:'ತೋರಿಸಿ',hsV:'ಉಲ್ಲಂಘನೆಗಳು',hsC:'ದಟ್ಟಣೆ (ಸರಾಸರಿ ಕಾಯುವಿಕೆ)',hsIns:'ಸೂಚಿತ ಕ್ರಮ',
   hsNote:'ಐದು ಬೆಂಗಳೂರು ಜಂಕ್ಷನ್‌ಗಳ ಮಾದರಿ ಡೇಟಾ (ಸಿಲ್ಕ್ ಬೋರ್ಡ್ ಲೈವ್ ಪ್ರಕರಣಗಳನ್ನೂ ಎಣಿಸುತ್ತದೆ).',
-  abH:'ಸಾಕ್ಷ್ಯ ಮೊದಲು ಸಂಚಾರ: ಒಂದು ಕ್ಯಾಮೆರಾ, ಮೂರು ಕೆಲಸಗಳು',abP:'<b>ಟಯರ್-2 ಮತ್ತು ಟಯರ್-3 ನಗರಗಳಿಗೆ:</b> ನಗರದಲ್ಲಿ ಈಗಾಗಲೇ ಇರುವ CCTV ಮೇಲೆ ಓಡುತ್ತದೆ, ಪ್ರತಿ ನಿರ್ಧಾರ ಆಡಿಟ್ ಆಗುತ್ತದೆ, ನಿಖರತೆಯನ್ನು ಪ್ರಾಮಾಣಿಕವಾಗಿ ವರದಿ ಮಾಡಲಾಗುತ್ತದೆ.',
+  abH:'ಸಾಕ್ಷ್ಯ ಮೊದಲು ಸಂಚಾರ: ಒಂದು ಕ್ಯಾಮೆರಾ, ಮೂರು ಕೆಲಸಗಳು',abP:'<b>ಟಯರ್-2 ಮತ್ತು ಟಯರ್-3 ನಗರಗಳಿಗೆ:</b> ಈಗಿರುವ CCTV ಬಳಸುತ್ತದೆ, ಪ್ರತಿ ನಿರ್ಧಾರ ಆಡಿಟ್ ಆಗುತ್ತದೆ, ನಿಖರತೆ ಪ್ರಾಮಾಣಿಕವಾಗಿ ವರದಿಯಾಗುತ್ತದೆ.',
   abNot:'<b>ನಾವು ಹೇಳಿಕೊಳ್ಳುವುದಿಲ್ಲ</b> ಇದು ವಾಹನ ಕಳ್ಳತನವನ್ನು ತಡೆಯುತ್ತದೆ ಎಂದು, ಇದು ನೇರ ಸಿಗ್ನಲ್‌ಗಳನ್ನು ನಿಯಂತ್ರಿಸುತ್ತದೆ ಎಂದು, ಅಥವಾ ನಮ್ಮದೇ ಪರೀಕ್ಷಾ ಸೆಟ್‌ನಲ್ಲಿ ಅಳೆಯದ ಯಾವುದೇ ನಿಖರತೆಯನ್ನು.',
-  mA:'ಉಲ್ಲಂಘನೆ ಪತ್ತೆ + ಪರಿಶೀಲನೆ',mAp:'ಹೆಲ್ಮೆಟ್ ಇಲ್ಲ, ಮೂವರ ಸವಾರಿ, ತಪ್ಪು ದಿಕ್ಕು, ಕೆಂಪು ದೀಪ. ಸಾಕ್ಷ್ಯ, ಅಧಿಕಾರಿ ಅನುಮೋದನೆ, ಮೇಲ್ಮನವಿ, ಆಡಿಟ್ ಲಾಗ್.',
-  mB:'ಪ್ಲೇಟ್ ಇಲ್ಲದ ವಾಹನದ ತಪಾಸಣೆ + ಚಾಸಿಸ್ ಪರಿಶೀಲನೆ',mBp:'ಅಧಿಕಾರಿ ಖಚಿತಪಡಿಸಿದ ತಪಾಸಣಾ ಎಚ್ಚರಿಕೆ ಮತ್ತು ದಾಖಲೆಗಳೊಂದಿಗೆ ಚಾಸಿಸ್ ಸಂಖ್ಯೆ ಪರಿಶೀಲನೆ.',
-  mC:'ಸಿಗ್ನಲ್ ಸ್ವಯಂಚಾಲನೆ (ಸಿಮ್ಯುಲೇಶನ್)',mCp:'ದಟ್ಟಣೆ, ಕಡಿಮೆ ದಟ್ಟಣೆ ಮತ್ತು ಅಪಘಾತದ ಸಮಯದಲ್ಲಿ ನಿಗದಿತ ಮತ್ತು ಸ್ಮಾರ್ಟ್ ಸಮಯದ ಹೋಲಿಕೆ; ಆಂಬ್ಯುಲೆನ್ಸ್‌ಗೆ ಹಸಿರು ಕಾರಿಡಾರ್.',
-  mD:'ಬೆಂಚ್‌ಮಾರ್ಕ್ + ವಿಶ್ಲೇಷಣೆ',mDp:'ಪ್ರತಿ ಪರಿಸ್ಥಿತಿಯ ನಿಖರತೆ, ಅಧಿಕಾರಿಯ ಕೆಲಸದ ಹೊರೆ, ಜಂಕ್ಷನ್ ಮತ್ತು ಗಂಟೆಯ ಪ್ರಕಾರ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು.',
+  mA:'ಉಲ್ಲಂಘನೆ + ಪರಿಶೀಲನೆ',mAp:'ನಾಲ್ಕು ನಿಯಮ, ಅಧಿಕಾರಿ ಅನುಮೋದನೆ, ಮೇಲ್ಮನವಿ, ಆಡಿಟ್ ಲಾಗ್.',
+  mB:'ಪ್ಲೇಟ್ ಇಲ್ಲ + ಚಾಸಿಸ್ ತಪಾಸಣೆ',mBp:'ಅಧಿಕಾರಿ ಖಚಿತಪಡಿಸಿದ ಎಚ್ಚರಿಕೆ, ಚಾಸಿಸ್ ಸಂಖ್ಯೆ ಪರಿಶೀಲನೆ.',
+  mC:'ಸಿಗ್ನಲ್‌ಗಳು (ಸಿಮ್ಯುಲೇಶನ್)',mCp:'ನಿಗದಿತ ಮತ್ತು ಸ್ಮಾರ್ಟ್ ಸಮಯ; ಆಂಬ್ಯುಲೆನ್ಸ್‌ಗೆ ಹಸಿರು ಕಾರಿಡಾರ್.',
+  mD:'ನಿಖರತೆ + ಹಾಟ್‌ಸ್ಪಾಟ್',mDp:'ಪರಿಸ್ಥಿತಿಯ ಪ್ರಕಾರ ನಿಖರತೆ, ಜಂಕ್ಷನ್ ಮತ್ತು ಗಂಟೆಯ ಪ್ರಕಾರ ಹಾಟ್‌ಸ್ಪಾಟ್.',
   open:'ತೆರೆಯಿರಿ',build:'<b>ನಿರ್ಮಾಣ ಕ್ರಮ:</b> A + D, ನಂತರ B, ನಂತರ C. ಸಮಯ ಕಡಿಮೆಯಾದರೆ ಕೆಳಗಿನಿಂದ ಕತ್ತರಿಸಿ; A, B ಅಥವಾ D ಅನ್ನು ಎಂದಿಗೂ ಕತ್ತರಿಸಬೇಡಿ.',
-  dmH:'ಎರಡು ನಿಮಿಷದ ಡೆಮೊ',dmP:'ಪ್ರತಿ ಹಂತದಲ್ಲಿ “ಹೋಗಿ” ಅನ್ನು ಕ್ರಮವಾಗಿ ಒತ್ತಿ. ಪ್ರತಿಯೊಂದೂ ಸರಿಯಾದ ಟ್ಯಾಬ್ ತೆರೆದು ಏನು ಕ್ಲಿಕ್ ಮಾಡಬೇಕೆಂದು ಹೇಳುತ್ತದೆ.',go:'ಹೋಗಿ',
-  dm1:'ಉಲ್ಲಂಘನೆ ಸೇರಿಸಿ: ಹೆಲ್ಮೆಟ್ ಇಲ್ಲದ ಸವಾರ ಮತ್ತು ಕೆಸರಾದ ಪ್ಲೇಟ್‌ನ ಬೈಕ್.',dm2:'ಕ್ಯಾಮೆರಾವನ್ನು ರಾತ್ರಿಗೆ ಬದಲಿಸಿ, ವಿಶ್ವಾಸ ಇಳಿಯುವುದು ಮತ್ತು ಹೆಚ್ಚು ಪ್ರಕರಣಗಳು ಅನಿಶ್ಚಿತವಾಗುವುದನ್ನು ನೋಡಿ.',
-  dm3:'ಸಾಕ್ಷ್ಯ ಪ್ಯಾಕೇಜ್ ತೆರೆಯಿರಿ: ಗುರುತಿಸಿದ ವಾಹನ ಮಾತ್ರ ಸ್ಪಷ್ಟ, ಉಳಿದೆಲ್ಲವೂ ಮಸುಕು.',dm4:'ಅಧಿಕಾರಿ ತೀರ್ಮಾನಿಸುತ್ತಾರೆ: ಪ್ರಕರಣ ಅನುಮೋದಿಸಿ, ಅಥವಾ ಕೈಪಿಡಿ ಸಾಲಿನಲ್ಲಿ ಕೆಸರಾದ ಪ್ಲೇಟ್ ಟೈಪ್ ಮಾಡಿ.',
-  dm5:'ರಾತ್ರಿ &amp; ಮಳೆ ಒತ್ತಡ ಪರೀಕ್ಷೆ ಮತ್ತು ಪರಿಸ್ಥಿತಿಯ ಪ್ರಕಾರ ನಿಖರತೆ ಕೋಷ್ಟಕ ತೋರಿಸಿ.',
+  dmH:'ಎರಡು ನಿಮಿಷದ ಡೆಮೊ',dmP:'ಪ್ರತಿ ಹಂತದಲ್ಲಿ “ಹೋಗಿ” ಒತ್ತಿ.',go:'ಹೋಗಿ',
+  dm1:'ಹೆಲ್ಮೆಟ್ ಇಲ್ಲದ ಸವಾರ ಮತ್ತು ಕೆಸರಾದ ಪ್ಲೇಟ್‌ನ ಬೈಕ್ ಸೇರಿಸಿ.',dm2:'ರಾತ್ರಿಗೆ ಬದಲಿಸಿ: ವಿಶ್ವಾಸ ಇಳಿಯುತ್ತದೆ, ಹೆಚ್ಚು ಪ್ರಕರಣ ಅಧಿಕಾರಿಗೆ.',
+  dm3:'ಸಾಕ್ಷ್ಯ ತೆರೆಯಿರಿ: ಗುರುತಿಸಿದ ವಾಹನ ಮಾತ್ರ ಸ್ಪಷ್ಟ.',dm4:'ಅಧಿಕಾರಿ ಅನುಮೋದಿಸುತ್ತಾರೆ, ಅಥವಾ ಕೈಪಿಡಿ ಸಾಲಿನಲ್ಲಿ ಪ್ಲೇಟ್ ಟೈಪ್ ಮಾಡುತ್ತಾರೆ.',
+  dm5:'ರಾತ್ರಿ &amp; ಮಳೆ ಒತ್ತಡ ಪರೀಕ್ಷೆ ನೋಡಿ.',
   flH:'ಆರಂಭದಿಂದ ಕೊನೆಯವರೆಗಿನ ಹರಿವು',flLegend:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಸ್ವಯಂಚಾಲಿತ · <span class="who off">ಅಧಿಕಾರಿ</span> ವ್ಯಕ್ತಿ ಬೇಕು · <span class="who sim">ಸಿಮ್ಯುಲೇಶನ್</span> ಸಿಮ್ಯುಲೇಶನ್ ಮಾತ್ರ · <span class="who cit">ನಾಗರಿಕ</span> ನಾಗರಿಕರ ಕ್ರಮ',
-  flLoop:'<b>ಪ್ರತಿ ಫ್ರೇಮ್‌ನಲ್ಲಿ:</b> ವಾಹನಗಳನ್ನು ಹುಡುಕಿ → ಪ್ರತಿಯೊಂದನ್ನೂ ಹಿಂಬಾಲಿಸಿ → ನಿಯಮ ಪರಿಶೀಲಿಸಿ → ವಿಶ್ವಾಸ ಅಂಕ (ಹೆಚ್ಚಿನದು ಅಧಿಕಾರಿಗೆ; ಕಡಿಮೆಯದನ್ನು ಗುರುತಿಸಲಾಗುತ್ತದೆ ಅಥವಾ ಕೈಬಿಡಲಾಗುತ್ತದೆ).',
+  flLoop:'<b>ಪ್ರತಿ ಫ್ರೇಮ್‌ನಲ್ಲಿ:</b> ಹುಡುಕಿ → ಹಿಂಬಾಲಿಸಿ → ನಿಯಮ ಪರಿಶೀಲಿಸಿ → ವಿಶ್ವಾಸ ಅಂಕ.',
   f1:'ಹರಿವು 1 · ಉಲ್ಲಂಘನೆಗಳು',f2:'ಹರಿವು 2 · ನಂಬರ್ ಪ್ಲೇಟ್ ಇಲ್ಲ',f3:'ಹರಿವು 3 · ಸಿಗ್ನಲ್‌ಗಳು',
-  f1a:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಪತ್ತೆ ಮತ್ತು ಹಿಂಬಾಲನೆ; ನಿಯಮ ಸೂಚಿಸುತ್ತದೆ',f1b:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಸಾಕ್ಷ್ಯ ಉಳಿಸುವುದು: ಸಮಯ, ಸ್ಥಳ, ವಿಶ್ವಾಸ, ಮಾದರಿ ಆವೃತ್ತಿ',f1c:'<span class="who off">ಅಧಿಕಾರಿ</span> ಅನುಮೋದಿಸಿ ಅಥವಾ ತಿರಸ್ಕರಿಸಿ (ತಿರಸ್ಕರಿಸಿದವು ಮರುತರಬೇತಿ ಉದಾಹರಣೆಗಳಾಗುತ್ತವೆ)',
-  f1d:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಮಾಲೀಕರಿಗೆ ನೋಟಿಸ್ + 15 ದಿನದ ಟೈಮರ್',f1e:'<span class="who cit">ನಾಗರಿಕ</span> ಮೇಲ್ಮನವಿ; ಎರಡನೇ ಅಧಿಕಾರಿ ಪರಿಶೀಲಿಸುತ್ತಾರೆ',f1f:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಆಡಿಟ್: ಯಾರು, ಯಾವಾಗ, ಯಾವ ಮಾದರಿ',
-  f2a:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಚಿತ್ರದೊಂದಿಗೆ ಪ್ಲೇಟ್ ಸ್ಥಿತಿಯ ಘಟನೆ',f2b:'<span class="who off">ಅಧಿಕಾರಿ</span> ಖಚಿತಪಡಿಸುತ್ತಾರೆ; ಮುಂದಿನ ತಪಾಸಣಾ ಕೇಂದ್ರಕ್ಕೆ ಎಚ್ಚರಿಕೆ',f2c:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ವಾಹನ ಬರದಿದ್ದರೆ ಎಚ್ಚರಿಕೆಯ ಅವಧಿ ಮುಗಿಯುತ್ತದೆ',
-  f2d:'<span class="who off">ಅಧಿಕಾರಿ</span> ವಾಹನವನ್ನು ನಿಲ್ಲಿಸುತ್ತಾರೆ (ಸಾಫ್ಟ್‌ವೇರ್‌ನ ಹೊರಗೆ)',f2e:'<span class="who off">ಅಧಿಕಾರಿ</span> ಚಾಸಿಸ್ ಫೋಟೋ ತೆಗೆದು OCR ಪಠ್ಯ ಸರಿಪಡಿಸುತ್ತಾರೆ',f2f:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ನೋಂದಣಿ ದಾಖಲೆ: ಹೊಂದಾಣಿಕೆ / ಕಳವು / ಹೊಂದಾಣಿಕೆ ಇಲ್ಲ / ದಾಖಲೆ ಇಲ್ಲ',f2g:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ದಾಖಲಿಸಿ, ಮುಚ್ಚಿ, ತಾತ್ಕಾಲಿಕ ಡೇಟಾ ಅಳಿಸುತ್ತದೆ',
-  f3a:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಪ್ರತಿ ಲೇನ್‌ನ ವಾಹನಗಳನ್ನು ಎಣಿಸುತ್ತದೆ',f3b:'<span class="who sim">ಸಿಮ್ಯುಲೇಶನ್</span> ನಿಗದಿತ ಮತ್ತು ಹೊಂದಿಕೊಳ್ಳುವ ಸಮಯದ ಹೋಲಿಕೆ',f3c:'<span class="who sim">ಸಿಮ್ಯುಲೇಶನ್</span> ದಟ್ಟಣೆ, ಕಡಿಮೆ ದಟ್ಟಣೆ ಮತ್ತು ಘಟನೆಯ ಬೇಡಿಕೆಯನ್ನು ಮರುಪ್ಲೇ ಮಾಡುತ್ತದೆ',
-  f3d:'<span class="who sim">ಸಿಮ್ಯುಲೇಶನ್</span> ಕಾಯುವ ಸಮಯ ಮತ್ತು ಸಾಲಿನ ಉದ್ದದ ಹೋಲಿಕೆ',f3e:'<span class="who sim">ಸಿಮ್ಯುಲೇಶನ್</span> ತುರ್ತು ವಾಹನಕ್ಕೆ ಹಸಿರು ಕಾರಿಡಾರ್ ಸಿಗುತ್ತದೆ',f3f:'<span class="who off">ಅಧಿಕಾರಿ</span> ಎಂಜಿನಿಯರ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ನಲ್ಲಿ ಶಿಫಾರಸನ್ನು ಓದುತ್ತಾರೆ',
+  f1a:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಪತ್ತೆ, ಹಿಂಬಾಲನೆ, ಸಾಕ್ಷ್ಯ ಉಳಿಕೆ',f1b:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಸಾಕ್ಷ್ಯ ಉಳಿಸುವುದು: ಸಮಯ, ಸ್ಥಳ, ವಿಶ್ವಾಸ, ಮಾದರಿ ಆವೃತ್ತಿ',f1c:'<span class="who off">ಅಧಿಕಾರಿ</span> ಅನುಮೋದನೆ ಅಥವಾ ತಿರಸ್ಕಾರ',
+  f1d:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಮಾಲೀಕರಿಗೆ ನೋಟಿಸ್ + 15 ದಿನದ ಟೈಮರ್',f1e:'<span class="who cit">ನಾಗರಿಕ</span> ಮೇಲ್ಮನವಿ; ಎರಡನೇ ಅಧಿಕಾರಿ ತೀರ್ಮಾನಿಸುತ್ತಾರೆ',f1f:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಆಡಿಟ್: ಯಾರು, ಯಾವಾಗ, ಯಾವ ಮಾದರಿ',
+  f2a:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಚಿತ್ರದೊಂದಿಗೆ ಎಚ್ಚರಿಕೆ',f2b:'<span class="who off">ಅಧಿಕಾರಿ</span> ಖಚಿತಪಡಿಸುತ್ತಾರೆ; ತಪಾಸಣಾ ಕೇಂದ್ರಕ್ಕೆ ಎಚ್ಚರಿಕೆ',f2c:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ವಾಹನ ಬರದಿದ್ದರೆ ಎಚ್ಚರಿಕೆಯ ಅವಧಿ ಮುಗಿಯುತ್ತದೆ',
+  f2d:'<span class="who off">ಅಧಿಕಾರಿ</span> ವಾಹನವನ್ನು ನಿಲ್ಲಿಸುತ್ತಾರೆ (ಸಾಫ್ಟ್‌ವೇರ್‌ನ ಹೊರಗೆ)',f2e:'<span class="who off">ಅಧಿಕಾರಿ</span> ಚಾಸಿಸ್ ಸಂಖ್ಯೆ ಪರಿಶೀಲಿಸುತ್ತಾರೆ',f2f:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ನೋಂದಣಿ ಫಲಿತಾಂಶ; ದಾಖಲಿಸಿ, ಮುಚ್ಚಿ',f2g:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ದಾಖಲಿಸಿ, ಮುಚ್ಚಿ, ತಾತ್ಕಾಲಿಕ ಡೇಟಾ ಅಳಿಸುತ್ತದೆ',
+  f3a:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಪ್ರತಿ ಲೇನ್‌ನ ವಾಹನ ಎಣಿಕೆ',f3b:'<span class="who sim">ಸಿಮ್ಯುಲೇಶನ್</span> ನಿಗದಿತ ಮತ್ತು ಸ್ಮಾರ್ಟ್ ಸಮಯ',f3c:'<span class="who sim">ಸಿಮ್ಯುಲೇಶನ್</span> ದಟ್ಟಣೆ, ಕಡಿಮೆ ದಟ್ಟಣೆ ಮತ್ತು ಘಟನೆಯ ಬೇಡಿಕೆಯನ್ನು ಮರುಪ್ಲೇ ಮಾಡುತ್ತದೆ',
+  f3d:'<span class="who sim">ಸಿಮ್ಯುಲೇಶನ್</span> ಕಾಯುವ ಸಮಯ ಮತ್ತು ಸಾಲಿನ ಉದ್ದದ ಹೋಲಿಕೆ',f3e:'<span class="who sim">ಸಿಮ್ಯುಲೇಶನ್</span> ಆಂಬ್ಯುಲೆನ್ಸ್‌ಗೆ ಹಸಿರು ಕಾರಿಡಾರ್',f3f:'<span class="who off">ಅಧಿಕಾರಿ</span> ಎಂಜಿನಿಯರ್ ತೀರ್ಮಾನಿಸುತ್ತಾರೆ',
   flShared:'<b>ಹಂಚಿದ ಪದರ:</b> ಆಡಿಟ್ ಲಾಗ್ · ಹಾಟ್‌ಸ್ಪಾಟ್ ವಿಶ್ಲೇಷಣೆ · ಪರಿಸ್ಥಿತಿಯ ಪ್ರಕಾರ ನಿಖರತೆ ವರದಿ · ತಿರಸ್ಕೃತ ಪ್ರಕರಣಗಳು ಮರುತರಬೇತಿಗೆ ಹೋಗುತ್ತವೆ.',
-  cfgH:'ಪ್ರತಿ ಜಂಕ್ಷನ್‌ಗೆ ಒಮ್ಮೆ ಸೆಟಪ್',cfgP:'ಪ್ರತಿ ಜಂಕ್ಷನ್ ಒಮ್ಮೆ ಸೆಟಪ್: ಲೇನ್‌ಗಳು, ಸ್ಟಾಪ್ ಲೈನ್ ಮತ್ತು ಮುಂದಿನ ತಪಾಸಣಾ ಕೇಂದ್ರ.',
+  cfgH:'ಪ್ರತಿ ಜಂಕ್ಷನ್‌ಗೆ ಒಮ್ಮೆ ಸೆಟಪ್',cfgP:'ಲೇನ್‌ಗಳು, ಸ್ಟಾಪ್ ಲೈನ್, ಮುಂದಿನ ತಪಾಸಣಾ ಕೇಂದ್ರ, ಒಮ್ಮೆ ಸೆಟ್.',
   fhH:'ಏನಾದರೂ ತಪ್ಪಾದಾಗ',fhW:'ಏನಾಗುತ್ತದೆ',fhR:'ವ್ಯವಸ್ಥೆ ಏನು ಮಾಡುತ್ತದೆ',
-  fh1a:'ಪತ್ತೆಕಾರಕ ತಪ್ಪು ಮಾಡುತ್ತದೆ',fh1b:'ಅಧಿಕಾರಿ ತಿರಸ್ಕರಿಸುತ್ತಾರೆ; ಅನುಮೋದನೆ ಇಲ್ಲದೆ ವ್ಯವಸ್ಥೆಯಿಂದ ಏನೂ ಹೊರಹೋಗುವುದಿಲ್ಲ',fh2a:'ವಾಹನ ತಪಾಸಣಾ ಕೇಂದ್ರ ತಲುಪುವುದೇ ಇಲ್ಲ',fh2b:'ಎಚ್ಚರಿಕೆಯ ಅವಧಿ ಮುಗಿಯುತ್ತದೆ; ಮುಂದೆ ಏನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ',
-  fh3a:'OCR ಚಾಸಿಸ್ ಸಂಖ್ಯೆಯನ್ನು ತಪ್ಪಾಗಿ ಓದುತ್ತದೆ',fh3b:'ಹುಡುಕಾಟ ನಡೆಯುವ ಮೊದಲು ಅಧಿಕಾರಿ ಪಠ್ಯ ಸರಿಪಡಿಸುತ್ತಾರೆ',fh4a:'ನೋಂದಣಿ ದಾಖಲೆ ಲಭ್ಯವಿಲ್ಲ',fh4b:'ಉಪಕರಣ “ಪರಿಶೀಲಿಸಲಾಗದು” ಎಂದು ತೋರಿಸುತ್ತದೆ; ಅಧಿಕಾರಿ ಕೈಪಿಡಿ ಪ್ರಕ್ರಿಯೆಗೆ ಹಿಂತಿರುಗುತ್ತಾರೆ',
-  fh5a:'ಪ್ಲೇಟ್ ಓದಲಾಗದು ಅಥವಾ ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿ ಇಲ್ಲ',fh5b:'ಪ್ರಕರಣ ಕೈಬಿಡದೆ ಕೈಪಿಡಿ ಪರಿಶೀಲನೆ ಸಾಲಿನಲ್ಲಿ ಕಾಯುತ್ತದೆ',fh6a:'ನೋಟಿಸ್ ಸಮಯಕ್ಕೆ ಕಳುಹಿಸಲಾಗಿಲ್ಲ',fh6b:'15 ದಿನಗಳ ಟೈಮರ್ ಪ್ರಕರಣವನ್ನು ಅವಧಿ ಮೀರಿದೆ ಎಂದು ಗುರುತಿಸುತ್ತದೆ; ತಡವಾದ ನೋಟಿಸ್ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ',
-  arH:'ವಾಸ್ತುಶಿಲ್ಪ',arP:'ಸಾಲು-ಆಧಾರಿತ ಪೈಪ್‌ಲೈನ್: ಯಾವುದೇ ಭಾಗ ಬದಲಿಸಬಹುದು, ಆಡಿಟ್ ಜಾಡು ಉಳಿಯುತ್ತದೆ.',
+  fh1a:'ಪತ್ತೆಕಾರಕ ತಪ್ಪು',fh1b:'ಅಧಿಕಾರಿ ತಿರಸ್ಕರಿಸುತ್ತಾರೆ; ಅನುಮೋದನೆ ಇಲ್ಲದೆ ಏನೂ ಹೋಗುವುದಿಲ್ಲ',fh2a:'ವಾಹನ ಬರುವುದೇ ಇಲ್ಲ',fh2b:'ಎಚ್ಚರಿಕೆ ಮುಗಿಯುತ್ತದೆ',
+  fh3a:'OCR ಚಾಸಿಸ್ ತಪ್ಪಾಗಿ ಓದುತ್ತದೆ',fh3b:'ಮೊದಲು ಅಧಿಕಾರಿ ಪಠ್ಯ ಸರಿಪಡಿಸುತ್ತಾರೆ',fh4a:'ನೋಂದಣಿ ದಾಖಲೆ ಲಭ್ಯವಿಲ್ಲ',fh4b:'“ಪರಿಶೀಲಿಸಲಾಗದು” ಎಂದು ತೋರಿಸುತ್ತದೆ; ಕೈಪಿಡಿ ಪ್ರಕ್ರಿಯೆ',
+  fh5a:'ಪ್ಲೇಟ್ ಓದಲಾಗದು',fh5b:'ಕೈಪಿಡಿ ಸಾಲಿನಲ್ಲಿ ಕಾಯುತ್ತದೆ',fh6a:'ನೋಟಿಸ್ ಸಮಯಕ್ಕೆ ಕಳುಹಿಸಿಲ್ಲ',fh6b:'ಪ್ರಕರಣ ಅವಧಿ ಮೀರುತ್ತದೆ; ತಡವಾದ ನೋಟಿಸ್ ಇಲ್ಲ',
+  arH:'ವಾಸ್ತುಶಿಲ್ಪ',arP:'ಸಾಲು-ಆಧಾರಿತ: ಯಾವುದೇ ಭಾಗವನ್ನು ಬದಲಿಸಬಹುದು.',
   ar1:'<b>ವೀಡಿಯೊ ಇನ್‌ಜೆಸ್ಟ್</b>ಫೈಲ್ / RTSP',ar2:'<b>ಪತ್ತೆಕಾರಕ + ಟ್ರ್ಯಾಕರ್</b>YOLOv8 + ByteTrack',ar3:'<b>ನಿಯಮ ಎಂಜಿನ್</b>ಉಲ್ಲಂಘನೆಗಳು, ಪ್ಲೇಟ್ ಸ್ಥಿತಿ, ಎಣಿಕೆಗಳು',ar4:'<b>ಸಾಕ್ಷ್ಯ ಸೇವೆ</b>ಕ್ಲಿಪ್‌ಗಳು + ಮೆಟಾಡೇಟಾ',ar5:'<b>API</b>ಪಾತ್ರಗಳು · ಆಡಿಟ್ · ಟೈಮರ್',ar6:'<b>ಪರಿಶೀಲನೆ UI · ಚಾಸಿಸ್ ಉಪಕರಣ</b>ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗಳು',
   ar7:'<b>ಬೆಂಚ್‌ಮಾರ್ಕ್ ರನ್ನರ್</b>ಪ್ರತಿ ಪರಿಸ್ಥಿತಿಯ ಮೆಟ್ರಿಕ್ಸ್',ar8:'<b>ಸಿಗ್ನಲ್ ಸಿಮ್ಯುಲೇಟರ್</b>SUMO, ಮ್ಯಾಕ್ಸ್-ಪ್ರೆಶರ್',ar9:'<b>ಡೇಟಾಬೇಸ್ + ಆಬ್ಜೆಕ್ಟ್ ಸ್ಟೋರೇಜ್</b>ಪ್ರಕರಣಗಳು, ಕ್ಲಿಪ್‌ಗಳು, ಆಡಿಟ್ ಲಾಗ್',ar10:'<b>ಮಾದರಿ ನೋಂದಣಿ ದಾಖಲೆ</b>ಪ್ಲೇಟ್, ಚಾಸಿಸ್, ಎಂಜಿನ್, ಮೇಕ್, ಮಾಡೆಲ್, ಬಣ್ಣ, ಕಳವಿನ ಗುರುತು',
-  arStack:'ತಂತ್ರಜ್ಞಾನ: Python · FastAPI · Postgres · Celery / RQ · React · Docker Compose · GitHub Actions. ಈ ಪುಟ ಅದೇ ಹರಿವುಗಳ ಬ್ರೌಸರ್ ಸಿಮ್ಯುಲೇಶನ್.',
-  sgH:'ಅಳವಡಿಸಿರುವ ಸುರಕ್ಷತೆಗಳು',sg1h:'ಸ್ವಯಂಚಾಲಿತ ದಂಡ ಇಲ್ಲ',sg1p:'ಮಾದರಿ ಸೂಚಿಸುತ್ತದೆ; ವ್ಯಕ್ತಿ ತೀರ್ಮಾನಿಸುತ್ತಾರೆ. ಮೇಲಿನ ಕೌಂಟರ್ 0 ಆಗಿಯೇ ಉಳಿಯುತ್ತದೆ.',sg2h:'ಪತ್ತೆಹಚ್ಚುವಿಕೆ',sg2p:'ಪ್ರತಿ ಘಟನೆಯಲ್ಲೂ ಆಡಿಟ್ ಲಾಗ್ (ಯಾರು, ಏನು, ಯಾವಾಗ) ಮತ್ತು ಮಾದರಿ ಆವೃತ್ತಿ; ಸಾಕ್ಷ್ಯ ಲಗತ್ತಿಸಿದ ಮೇಲ್ಮನವಿ ದಾರಿ.',
-  sg3h:'ವಿನ್ಯಾಸದಲ್ಲೇ ಗೌಪ್ಯತೆ',sg3p:'ಚಿತ್ರಗಳಲ್ಲಿ ಇತರರ ಮುಖ ಮಸುಕು, ಗುರುತಿಸಿದ ಕ್ಲಿಪ್‌ಗಳು ಮಾತ್ರ ಉಳಿಕೆ, 90 ದಿನಗಳ ಉಳಿಸುವಿಕೆ, ಪಾತ್ರಾಧಾರಿತ ಪ್ರವೇಶ.',sg4h:'ಸುರಕ್ಷಿತ ಭಾಷೆ',sg4p:'ಎಚ್ಚರಿಕೆಗಳು “ಈ ವಾಹನವನ್ನು ಪರಿಶೀಲಿಸಿ” ಎನ್ನುತ್ತವೆ, ಎಂದಿಗೂ “ತಡೆಯಿರಿ” ಎನ್ನುವುದಿಲ್ಲ; ಬೆನ್ನಟ್ಟುವ ಪ್ರಕ್ರಿಯೆ ಇಲ್ಲ.',
-  sg5h:'ಕಾನೂನಿನ ವಿನಯ',sg5p:'ವಿದ್ಯುನ್ಮಾನ ಜಾರಿ ನಿಯಮಗಳನ್ನು “ಬೆಂಬಲಿಸಲು ವಿನ್ಯಾಸಗೊಳಿಸಲಾಗಿದೆ”; ಕಾನೂನು ಅನುಸರಣೆಯ ಹೇಳಿಕೆ ಇಲ್ಲ. ಕಾನೂನು ಅಂಶಗಳು ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ.',sg6h:'ಮಾದರಿ ದಂಡ ಮಾತ್ರ',sg6p:'ತೋರಿಸಿರುವ ದಂಡದ ಮೊತ್ತಗಳು ಮಾದರಿ ಅಂಕಿಗಳು, ಒಂದೇ ಕಾನ್ಫಿಗ್ ವಸ್ತುವಿನಲ್ಲಿವೆ. ಕರ್ನಾಟಕದ ಅಧಿಸೂಚಿತ ಮೊತ್ತಗಳು ಖಚಿತವಾದ ನಂತರ ಅವನ್ನು ಬದಲಿಸಲಾಗುತ್ತದೆ.',
-  idH:'ಇತರ ಆಲೋಚನೆಗಳು',id1h:'ಮಾಡುತ್ತಿದ್ದೇವೆ',id1p:'<b>ತುರ್ತು ವಾಹನ ಆದ್ಯತೆ</b>: ಸಿಗ್ನಲ್ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಸಿಮ್ಯುಲೇಟ್ ಮಾಡಿದ ಹಸಿರು ಕಾರಿಡಾರ್. <b>ಪ್ಲೇಟ್ ನಕಲು ಪರಿಶೀಲನೆ</b>: ಪ್ಲೇಟ್ ಇಲ್ಲದ ಟ್ಯಾಬ್‌ನಲ್ಲಿ.',
-  id2h:'ಮುಂದಿನ ಯೋಜನೆ',id2p:'<b>ತಪ್ಪು ದಿಕ್ಕಿನ ಎಚ್ಚರಿಕೆ</b> (ಮೊದಲ ವಿಸ್ತರಣೆ; ಈ ಡೆಮೊ ಕ್ಯಾಮೆರಾದಲ್ಲಿ ಈಗಾಗಲೇ ತೋರಿಸಲಾಗಿದೆ, ಅಳವಡಿಸಲು ಪ್ರತಿ ಕ್ಯಾಮೆರಾದ ಲೇನ್ ನಕ್ಷೆ ಬೇಕು) · <b>ಮಹಿಳಾ ಸುರಕ್ಷತಾ SOS</b> (ಪ್ರತ್ಯೇಕ ಮಾಡ್ಯೂಲ್, ಸದ್ಯಕ್ಕೆ ತೆಗೆದಿರಿಸಲಾಗಿದೆ; ಅದರ ಕೋಡ್ ಈ ಫೈಲ್‌ನಲ್ಲಿ ಫ್ಲ್ಯಾಗ್ ಹಿಂದೆ ಉಳಿದಿದೆ) · ಶಾಲಾ ವಲಯ ಸುರಕ್ಷತಾ ಮಾನಿಟರ್ · ಕೈಬಿಟ್ಟ / ಹಾಟ್‌ಲಿಸ್ಟ್ ವಾಹನ ನಿಗಾ · ರಸ್ತೆ ಅಪಾಯ ಮತ್ತು ಗುಂಡಿ ನಕ್ಷೆ.',
-  id3h:'ಕೈಬಿಟ್ಟಿದ್ದು',id3p:'<b>ಓವರ್‌ಲೋಡ್ ವಾಹನ ಗುರುತು</b>: ವೀಡಿಯೊದಿಂದ ನಂಬಲರ್ಹವಲ್ಲ. <b>ಜಂಕ್ಷನ್‌ಗಳ ನಡುವೆ ಹಿಂಬಾಲಿಸುವಿಕೆ</b>: ಹೋಲುವ ವಾಹನಗಳು ಮತ್ತು ಕಣ್ಗಾವಲಿನ ಆತಂಕ; ತಪಾಸಣಾ ಕೇಂದ್ರದ ನಿಲುಗಡೆಯಿಂದ ಬದಲಾಯಿಸಲಾಗಿದೆ.',
-  ceir:'<b>“ವಾಹನಗಳಿಗೆ CEIR” ಏಕಿಲ್ಲ?</b> ಫೋನಿನ IMEI ಸಾಧನದ ಒಳಗೆ ಇರುತ್ತದೆ ಮತ್ತು ಆಪರೇಟರ್‌ಗಳು ನಿರ್ಬಂಧವನ್ನು ಜಾರಿಗೊಳಿಸುತ್ತಾರೆ. ಪ್ಲೇಟ್ ಅನ್ನು ನಕಲಿಸಬಹುದು ಮತ್ತು ಚಾಸಿಸ್ ಸಂಖ್ಯೆ ಕ್ಯಾಮೆರಾಗೆ ಕಾಣುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಪರಿಶೀಲನೆ ಮನುಷ್ಯರ ಕೈಯಲ್ಲೇ ಉಳಿಯುತ್ತದೆ: ಮುಂದಿನ ತಪಾಸಣಾ ಕೇಂದ್ರದಲ್ಲಿ ನಿಲ್ಲಿಸಿ, ನಂತರ ಚಾಸಿಸ್ ಸಂಖ್ಯೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.',
-  foot:'ಯುವ ಸ್ಪಾರ್ಕ್ ಮಾದರಿ · ತೋರಿಸಿರುವ ಎಲ್ಲಾ ಡೇಟಾ ಸಿಮ್ಯುಲೇಟೆಡ್. ಕೋಡ್:',footDet:'ಉಲ್ಲಂಘನೆ ಪತ್ತೆ',footSig:'ಸಿಗ್ನಲ್ ಸ್ವಯಂಚಾಲನೆ',tyM:'ಮೋಟಾರ್‌ಸೈಕಲ್',tyC:'ಕಾರ್',tyA:'ಆಟೋ ರಿಕ್ಷಾ',moreSim:'ಈ ಸಿಮ್ಯುಲೇಶನ್ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ',techS:'ತಾಂತ್ರಿಕ ವಿವರಗಳು: ಸೆಟಪ್, ವೈಫಲ್ಯ ನಿರ್ವಹಣೆ, ವಾಸ್ತುಶಿಲ್ಪ',
+  arStack:'ತಂತ್ರಜ್ಞಾನ: Python · FastAPI · Postgres · Celery / RQ · React · Docker Compose · GitHub Actions.',
+  sgH:'ಅಳವಡಿಸಿರುವ ಸುರಕ್ಷತೆಗಳು',sg1h:'ಸ್ವಯಂಚಾಲಿತ ದಂಡ ಇಲ್ಲ',sg1p:'ಮಾದರಿ ಸೂಚಿಸುತ್ತದೆ; ವ್ಯಕ್ತಿ ತೀರ್ಮಾನಿಸುತ್ತಾರೆ. ಕೌಂಟರ್ 0 ಆಗಿಯೇ ಉಳಿಯುತ್ತದೆ.',sg2h:'ಪತ್ತೆಹಚ್ಚುವಿಕೆ',sg2p:'ಪ್ರತಿ ಘಟನೆಯಲ್ಲೂ ಆಡಿಟ್ ಲಾಗ್ ಮತ್ತು ಮಾದರಿ ಆವೃತ್ತಿ; ಮೇಲ್ಮನವಿಯಲ್ಲಿ ಸಾಕ್ಷ್ಯ ಉಳಿಯುತ್ತದೆ.',
+  sg3h:'ವಿನ್ಯಾಸದಲ್ಲೇ ಗೌಪ್ಯತೆ',sg3p:'ಇತರರ ಮುಖ ಮಸುಕು, ಗುರುತಿಸಿದ ತುಣುಕು 90 ದಿನ, ಪಾತ್ರಾಧಾರಿತ ಪ್ರವೇಶ.',sg4h:'ಸುರಕ್ಷಿತ ಭಾಷೆ',sg4p:'ಎಚ್ಚರಿಕೆಗಳು “ಈ ವಾಹನವನ್ನು ಪರಿಶೀಲಿಸಿ” ಎನ್ನುತ್ತವೆ, ಎಂದಿಗೂ “ತಡೆಯಿರಿ” ಎನ್ನುವುದಿಲ್ಲ.',
+  sg5h:'ಕಾನೂನಿನ ವಿನಯ',sg5p:'ವಿದ್ಯುನ್ಮಾನ ಜಾರಿ ನಿಯಮಗಳನ್ನು “ಬೆಂಬಲಿಸಲು ವಿನ್ಯಾಸಗೊಳಿಸಲಾಗಿದೆ”; ಕಾನೂನು ಅನುಸರಣೆಯ ಹೇಳಿಕೆ ಇಲ್ಲ.',sg6h:'ಮಾದರಿ ದಂಡ ಮಾತ್ರ',sg6p:'ಮಾದರಿ ದಂಡದ ಮೊತ್ತಗಳು; ಕರ್ನಾಟಕದ ಅಧಿಸೂಚಿತ ದಂಡಗಳಿಂದ ಬದಲಿಸಲಾಗುತ್ತದೆ.',
+  idH:'ಇತರ ಆಲೋಚನೆಗಳು',id1h:'ಮಾಡುತ್ತಿದ್ದೇವೆ',id1p:'<b>ಆಂಬ್ಯುಲೆನ್ಸ್ ಆದ್ಯತೆ</b> (ಸಿಗ್ನಲ್ ಟ್ಯಾಬ್) · <b>ಪ್ಲೇಟ್ ನಕಲು ಪರಿಶೀಲನೆ</b> (ಪ್ಲೇಟ್ ಇಲ್ಲ ಟ್ಯಾಬ್).',
+  id2h:'ಮುಂದಿನ ಯೋಜನೆ',id2p:'<b>ತಪ್ಪು ದಿಕ್ಕಿನ ಎಚ್ಚರಿಕೆ</b> · <b>ಮಹಿಳಾ ಸುರಕ್ಷತಾ SOS</b> (ತೆಗೆದಿರಿಸಲಾಗಿದೆ; ಕೋಡ್ ಫ್ಲ್ಯಾಗ್ ಹಿಂದೆ ಉಳಿದಿದೆ) · ಶಾಲಾ ವಲಯ ಮಾನಿಟರ್ · ಹಾಟ್‌ಲಿಸ್ಟ್ ವಾಹನ ನಿಗಾ · ಗುಂಡಿ ನಕ್ಷೆ.',
+  id3h:'ಕೈಬಿಟ್ಟಿದ್ದು',id3p:'<b>ಓವರ್‌ಲೋಡ್ ವಾಹನ ಗುರುತು</b>: ವೀಡಿಯೊದಿಂದ ನಂಬಲರ್ಹವಲ್ಲ. <b>ಜಂಕ್ಷನ್‌ಗಳ ನಡುವೆ ಹಿಂಬಾಲನೆ</b>: ಗೌಪ್ಯತೆಯ ಆತಂಕ.',
+  ceir:'<b>“ವಾಹನಗಳಿಗೆ CEIR” ಏಕಿಲ್ಲ?</b> ಪ್ಲೇಟ್ ಅನ್ನು ನಕಲಿಸಬಹುದು ಮತ್ತು ಕ್ಯಾಮೆರಾಗೆ ಚಾಸಿಸ್ ಸಂಖ್ಯೆ ಕಾಣುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಪರಿಶೀಲನೆ ಮನುಷ್ಯರ ಕೈಯಲ್ಲೇ ಇರುತ್ತದೆ.',
+  foot:'ಯುವ ಸ್ಪಾರ್ಕ್ ಮಾದರಿ · ತೋರಿಸಿರುವ ಎಲ್ಲಾ ಡೇಟಾ ಸಿಮ್ಯುಲೇಟೆಡ್. ಕೋಡ್:',footDet:'ಉಲ್ಲಂಘನೆ ಪತ್ತೆ',footSig:'ಸಿಗ್ನಲ್ ಸ್ವಯಂಚಾಲನೆ',tyM:'ಮೋಟಾರ್‌ಸೈಕಲ್',tyC:'ಕಾರ್',tyA:'ಆಟೋ ರಿಕ್ಷಾ',moreSim:'ಈ ಸಿಮ್ಯುಲೇಶನ್ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ',techS:'ತಾಂತ್ರಿಕ ವಿವರಗಳು: ಪೈಪ್‌ಲೈನ್, ಎಡ್ಜ್ ಮೇಲ್ದರ್ಜೆ, ಸೆಟಪ್, ವೈಫಲ್ಯ, ವಾಸ್ತುಶಿಲ್ಪ',
   privBox:'<b>ಗೌಪ್ಯತೆ:</b> ಗುರುತಿಸಿದ ವಾಹನ ಹೊರತುಪಡಿಸಿ ಎಲ್ಲವೂ ಮಸುಕು. 90 ದಿನ ಉಳಿಕೆ, ಅಧಿಕೃತ ಪಾತ್ರಗಳಿಗೆ ಮಾತ್ರ ಕಾಣುತ್ತದೆ. <span class="muted">ಮುಂದಿನ ಯೋಜನೆ: VisionGuard ಮಾದರಿಯ ಡ್ಯುಯಲ್-YOLOv8 ಮೂಲಕ ಮುಖ ಮತ್ತು ಪ್ಲೇಟ್‌ಗಳ ಎನ್‌ಕ್ರಿಪ್ಶನ್, ರಸ್ತೆ ದೃಶ್ಯದ 95% ಕ್ಕಿಂತ ಹೆಚ್ಚು ಬಳಕೆಗೆ ಉಳಿಯುತ್ತದೆ.</span>',
   triH:'ಪ್ರಕರಣವನ್ನು ಯಾರು ನೋಡಬೇಕು ಎಂದು ಕಂಪ್ಯೂಟರ್ ಹೇಗೆ ನಿರ್ಧರಿಸುತ್ತದೆ',
   triHi:'<b>ಹೆಚ್ಚಿನ ವಿಶ್ವಾಸ (0.75 ಮತ್ತು ಮೇಲೆ)</b> → ಅಧಿಕಾರಿಗೆ ಹೋಗುತ್ತದೆ.',
@@ -1059,39 +1038,39 @@ const KN={hSub:'ಸಾಕ್ಷ್ಯ-ಮೊದಲು ಸಂಚಾರ ಜಾರ�
   bpB:'ಈ ಬ್ರೌಸರ್ ಡೆಮೊದಲ್ಲಿ',
   bpR:'Python ಪೈಪ್‌ಲೈನ್‌ನಲ್ಲಿ (ನಿಜ ವೀಡಿಯೊ)',
   bp1a:'ಪತ್ತೆ',
-  bp1b:'ಪ್ರತಿ ಪರಿಸ್ಥಿತಿಗೆ ನಿಗದಿತ ತಪ್ಪಿನ ದರದ ಸಿಮ್ಯುಲೇಟೆಡ್ ಪತ್ತೆಕಾರಕ',
-  bp1c:'CCTV ಫ್ರೇಮ್‌ಗಳ ಮೇಲೆ YOLOv8',
+  bp1b:'ಸಿಮ್ಯುಲೇಟೆಡ್ ಪತ್ತೆಕಾರಕ',
+  bp1c:'YOLOv8',
   bp2a:'ಹಿಂಬಾಲನೆ',
-  bp2b:'ಪ್ರತಿ ಸಿಮ್ಯುಲೇಟೆಡ್ ವಾಹನಕ್ಕೆ ಒಂದು ಐಡಿ',
-  bp2c:'ByteTrack ಸ್ಥಿರ ಐಡಿಗಳು',
+  bp2b:'ಪ್ರತಿ ವಾಹನಕ್ಕೆ ಒಂದು ಐಡಿ',
+  bp2c:'ByteTrack ಐಡಿಗಳು',
   bp3a:'ಪ್ಲೇಟ್ ಓದು',
-  bp3b:'ಸಿಮ್ಯುಲೇಟೆಡ್ OCR; ಸ್ವೀಕರಿಸಲು 3 ಸಮಾನ ಓದು',
-  bp3c:'ಅದೇ 3-ಓದಿನ ಬಹುಮತದೊಂದಿಗೆ EasyOCR',
+  bp3b:'ಸಿಮ್ಯುಲೇಟೆಡ್ OCR, 3 ಸಮಾನ ಓದು',
+  bp3c:'EasyOCR, ಅದೇ 3-ಓದಿನ ಮತ',
   bp4a:'ಕೆಂಪು ದೀಪ ನಿಯಮ',
-  bp4b:'<code>RedLight ∧ VehicleCrossesStopLine</code> ವರ್ಚುವಲ್ ಸ್ಟಾಪ್ ಲೈನ್ ಮೇಲೆ',
-  bp4c:'ನಿಜ ಸ್ಟಾಪ್ ಲೈನ್ ಮೇಲೆ ಅದೇ ನಿಯಮ; ಸಿಮ್ಯುಲೇಶನ್ ಬೆಂಚ್‌ಮಾರ್ಕ್‌ಗಳಲ್ಲಿ 94.5% ನಿಖರತೆ ಮತ್ತು 95.2% ಪ್ರಿಸಿಷನ್ ವರದಿಯಾಗಿದೆ',
+  bp4b:'<code>RedLight ∧ VehicleCrossesStopLine</code> ವರ್ಚುವಲ್ ರೇಖೆ ಮೇಲೆ',
+  bp4c:'ನಿಜ ಸ್ಟಾಪ್ ಲೈನ್ ಮೇಲೆ ಅದೇ ನಿಯಮ (ಸಿಮ್ಯುಲೇಶನ್ ಬೆಂಚ್‌ಮಾರ್ಕ್‌ಗಳಲ್ಲಿ 94.5% ನಿಖರತೆ, 95.2% ಪ್ರಿಸಿಷನ್)',
   bp5a:'ಸಾಕ್ಷ್ಯ &amp; ಪರಿಶೀಲನೆ',
-  bp5b:'ಮಸುಕಾದ ಚಿತ್ರ, ಅಧಿಕಾರಿ ಅನುಮೋದನೆ, ಆಡಿಟ್ ಲಾಗ್',
-  bp5c:'ನಿಜ ವೀಡಿಯೊ ತುಣುಕುಗಳಿಂದ ಅದೇ ಸಾಕ್ಷ್ಯ ಪ್ಯಾಕೇಜ್',
-  egH:'CPU ಮತ್ತು ಎಡ್ಜ್ ಸಾಧನಗಳಿಗೆ ಮೇಲ್ದರ್ಜೆ ದಾರಿ',
+  bp5b:'ಮಸುಕಾದ ಚಿತ್ರ, ಅಧಿಕಾರಿ ಅನುಮೋದನೆ',
+  bp5c:'ನಿಜ ವೀಡಿಯೊದಿಂದ ಅದೇ ಪ್ಯಾಕೇಜ್',
+  egH:'CPU ಮತ್ತು ಎಡ್ಜ್ ಸಾಧನಗಳಲ್ಲಿ ವೇಗ',
   egAh:'ಸಾಮಾನ್ಯ CPU ಮೇಲೆ ವೇಗದ ಪ್ಲೇಟ್ ಓದು',
   egA1:'ಈಗ: EasyOCR, CPU ಮೇಲೆ ಪ್ರತಿ ಪ್ಲೇಟ್ ಚಿತ್ರಕ್ಕೆ ಸುಮಾರು 400 ms',
-  egA2:'ಮುಂದೆ: ONNX <b>fast-plate-ocr</b>, ಪ್ರತಿ ಚಿತ್ರಕ್ಕೆ ಸುಮಾರು 12.5 ms, CPU ಮೇಲೆ 35 FPS ಕ್ಕಿಂತ ಹೆಚ್ಚು',
+  egA2:'ಮುಂದೆ: ONNX <b>fast-plate-ocr</b>, ಪ್ರತಿ ಚಿತ್ರಕ್ಕೆ ಸುಮಾರು 12.5 ms (CPU ಮೇಲೆ 35+ FPS); ಡೆಸ್ಕ್ಯೂಯಿಂಗ್ 2.1 ms',
   egA3:'ಪ್ರೊಜೆಕ್ಷನ್-ಪ್ರೊಫೈಲ್ ಡೆಸ್ಕ್ಯೂಯಿಂಗ್ ವಾಲಿದ ಪ್ಲೇಟ್‌ಗಳನ್ನು 2.1 ms ನಲ್ಲಿ ನೇರಗೊಳಿಸುತ್ತದೆ',
   egBh:'ಜಂಕ್ಷನ್‌ನಲ್ಲಿ ಎಡ್ಜ್ ಬಾಕ್ಸ್',
-  egB1:'Jetson Orin NX (Edge-AI.DE ಮಾದರಿಯ ಅಳವಡಿಕೆ)',
+  egB1:'ಎಡ್ಜ್ ಬಾಕ್ಸ್: Jetson Orin NX, 30+ FPS, 200 ms ಕ್ಕಿಂತ ಕಡಿಮೆ ವಿಳಂಬ, 95% ನಿಖರತೆ ವರದಿಯಾಗಿದೆ',
   egB2:'30+ FPS, 200 ms ಕ್ಕಿಂತ ಕಡಿಮೆ ವಿಳಂಬ, 95% ನಿಖರತೆ ವರದಿಯಾಗಿದೆ',
-  egB3:'ವೀಡಿಯೊ ಜಂಕ್ಷನ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ; ಗುರುತಿಸಿದ ಸಾಕ್ಷ್ಯ ಮಾತ್ರ ಹೊರಗೆ ಹೋಗುತ್ತದೆ',
+  egB3:'ವೀಡಿಯೊ ಸ್ಥಳದಲ್ಲೇ ಉಳಿಯುತ್ತದೆ; ಗುರುತಿಸಿದ ಸಾಕ್ಷ್ಯ ಮಾತ್ರ ಹೊರಗೆ ಹೋಗುತ್ತದೆ',
   egN:'ಪ್ರಕಟಿತ ಅಥವಾ ಮಾರಾಟಗಾರರು ವರದಿ ಮಾಡಿದ ಅಂಕಿಗಳು. ನಮ್ಮದೆಂದು ಹೇಳುವ ಮೊದಲು ನಾವೇ ಅಳೆಯುತ್ತೇವೆ.',
   gvH:'ಗೌಪ್ಯತೆ &amp; ಆಡಳಿತ',
   gvP:'ಅಳವಡಿಕೆಯ ನೀತಿ, SF.gov ಮಾದರಿಯ ಕಣ್ಗಾವಲು ತಂತ್ರಜ್ಞಾನ ನೀತಿಯನ್ನು ಅನುಸರಿಸಿ.',
-  gv1:'<b>ಸೀಮಿತ ಬಳಕೆ:</b> ಸಂಚಾರ ನಿಯಮಗಳಿಗೆ ಮಾತ್ರ; ಜನರ ಸಾಮಾನ್ಯ ಹಿಂಬಾಲನೆ ಇಲ್ಲ.',
-  gv2:'<b>ಈಗ ಮಸುಕು, ಮುಂದೆ ಎನ್‌ಕ್ರಿಪ್ಶನ್:</b> ಇಂದು ಇತರರನ್ನು ಮಸುಕುಗೊಳಿಸಲಾಗುತ್ತದೆ; VisionGuard ಮಾದರಿಯ ಡ್ಯುಯಲ್-YOLOv8 ಮುಖ ಮತ್ತು ಪ್ಲೇಟ್ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಮುಂದಿನ ಯೋಜನೆಯಲ್ಲಿದೆ, ರಸ್ತೆ ದೃಶ್ಯದ 95% ಕ್ಕಿಂತ ಹೆಚ್ಚು ಬಳಕೆಗೆ ಉಳಿಯುತ್ತದೆ.',
+  gv1:'<b>ಸೀಮಿತ ಬಳಕೆ</b> (SF.gov ಮಾದರಿಯ ನೀತಿ): ಸಂಚಾರ ನಿಯಮಗಳಿಗೆ ಮಾತ್ರ, ಜನರ ಹಿಂಬಾಲನೆ ಇಲ್ಲ.',
+  gv2:'<b>ಈಗ ಮಸುಕು, ಮುಂದೆ ಎನ್‌ಕ್ರಿಪ್ಶನ್:</b> ಇತರರನ್ನು ಮಸುಕುಗೊಳಿಸಲಾಗುತ್ತದೆ; VisionGuard ಮಾದರಿಯ ಮುಖ ಮತ್ತು ಪ್ಲೇಟ್ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಮುಂದಿನ ಯೋಜನೆಯಲ್ಲಿದೆ.',
   gv3:'<b>ಎನ್‌ಕ್ರಿಪ್ಶನ್:</b> ಸಾಕ್ಷ್ಯವನ್ನು ಸಂಗ್ರಹದಲ್ಲಿ ಮತ್ತು ಸಾಗಣೆಯಲ್ಲಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗುತ್ತದೆ.',
-  gv4:'<b>ಪಾತ್ರಾಧಾರಿತ ಪ್ರವೇಶ:</b> ಅಧಿಕಾರಿಗಳು ತೀರ್ಮಾನಿಸುತ್ತಾರೆ, ಮೇಲ್ವಿಚಾರಕರು ನೋಡುತ್ತಾರೆ, ನಗರ ಯೋಜಕರು ಒಟ್ಟು ಅಂಕಿಗಳನ್ನು ಮಾತ್ರ ನೋಡುತ್ತಾರೆ.',
+  gv4:'<b>ಪ್ರವೇಶ ಮತ್ತು ಉಳಿಕೆ:</b> ಪಾತ್ರಾಧಾರಿತ ಪ್ರವೇಶ; ಗುರುತಿಸಿದ ತುಣುಕುಗಳು 90 ದಿನ; ಎಚ್ಚರಿಕೆ ಮುಚ್ಚಿದಾಗ ಚಾಸಿಸ್ ಫೋಟೋ ಅಳಿಸಲಾಗುತ್ತದೆ.',
   gv5:'<b>ನಿಗದಿತ ಉಳಿಕೆ:</b> ಗುರುತಿಸಿದ ತುಣುಕುಗಳು 90 ದಿನ; ತಾತ್ಕಾಲಿಕ ಚಾಸಿಸ್ ಫೋಟೋಗಳು ಎಚ್ಚರಿಕೆ ಮುಚ್ಚಿದಾಗ ಅಳಿಸಲಾಗುತ್ತವೆ.',
-  gv6:'<b>ಆಫ್‌ಲೈನ್-ಸುರಕ್ಷಿತ ಸಾಕ್ಷ್ಯ ಸಾಲು:</b> ನೆಟ್‌ವರ್ಕ್ ಕಡಿತವಾದರೆ ಪ್ರಕರಣಗಳು ಎಡ್ಜ್ ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಕಾಯುತ್ತವೆ ಮತ್ತು ಪ್ರಕರಣ ಐಡಿಯೊಂದಿಗೆ ಮತ್ತೆ ಕಳುಹಿಸಲ್ಪಡುತ್ತವೆ, ಏನೂ ಕಳೆದುಹೋಗುವುದಿಲ್ಲ ಅಥವಾ ನಕಲಾಗುವುದಿಲ್ಲ. ‘ಉಲ್ಲಂಘನೆ ಪತ್ತೆ’ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಪ್ರಯತ್ನಿಸಿ.',
-  dm6:'ನಿಗದಿತ ಮತ್ತು ಸ್ಮಾರ್ಟ್ ಸಿಗ್ನಲ್ ಹೋಲಿಕೆಯೊಂದಿಗೆ ಮುಗಿಸಿ (ಸಿಮ್ಯುಲೇಶನ್ ಲೇಬಲ್ ಕಾಣುತ್ತದೆ).',
+  gv6:'<b>ಆಫ್‌ಲೈನ್-ಸುರಕ್ಷಿತ ಸಾಲು:</b> ನೆಟ್‌ವರ್ಕ್ ಕಡಿತವಾದರೆ ಪ್ರಕರಣಗಳು ಕಾಯುತ್ತವೆ, ಪ್ರಕರಣ ಐಡಿಯಿಂದ ಮತ್ತೆ ಕಳುಹಿಸಲ್ಪಡುತ್ತವೆ, ಏನೂ ಕಳೆದುಹೋಗುವುದಿಲ್ಲ, ನಕಲಾಗುವುದಿಲ್ಲ.',
+  dm6:'ನಿಗದಿತ ಮತ್ತು ಸ್ಮಾರ್ಟ್ ಸಿಗ್ನಲ್ ಹೋಲಿಕೆಯೊಂದಿಗೆ ಮುಗಿಸಿ (ಸಿಮ್ಯುಲೇಶನ್).',
   glT:'ಈ ಪದಗಳ ಅರ್ಥವೇನು?'};
 const VT={'No Helmet':'ಹೆಲ್ಮೆಟ್ ಇಲ್ಲ','Wrong Side':'ತಪ್ಪು ದಿಕ್ಕು','Signal Jump':'ಕೆಂಪು ದೀಪ ದಾಟಿದ್ದು','Triple Riding':'ಮೂವರ ಸವಾರಿ','No Plate':'ಪ್ಲೇಟ್ ಇಲ್ಲ'};
 const RSN={'plate not readable':'ಪ್ಲೇಟ್ ಓದಲಾಗಲಿಲ್ಲ','plate not in vehicle database':'ಪ್ಲೇಟ್ ವಾಹನ ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿ ಇಲ್ಲ','no plate on vehicle':'ವಾಹನದಲ್ಲಿ ಪ್ಲೇಟ್ ಇಲ್ಲ'};
