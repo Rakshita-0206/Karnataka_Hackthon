@@ -49,6 +49,9 @@ canvas{display:block;width:100%;border-radius:8px;background:#0c0e10}
 #feed{list-style:none;margin:10px 0 0;padding:0;max-height:440px;overflow:auto;display:grid;gap:8px}
 #feed li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel2);border-radius:10px;padding:8px;cursor:pointer;border:1px solid transparent}
 #feed li.sel{border-color:var(--yel)}
+#feed .fact{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+#feed .fact .qb{display:flex;gap:4px}
+#feed .fact button{min-height:34px;padding:0 10px;font-size:14px}
 #feed img,.rq img{width:76px;height:56px;object-fit:cover;border-radius:6px;background:#000}
 .plate{font:700 16px/1 "Barlow Semi Condensed","Noto Sans Devanagari",sans-serif;background:#f4f4f0;color:#111;border:2px solid #111;border-radius:4px;padding:3px 6px;display:inline-block;letter-spacing:.5px}
 .muted{color:var(--mute);font-size:14px}
@@ -159,6 +162,16 @@ table.t tr.all td{font-weight:700}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:20;font-weight:600;max-width:min(560px,92vw)}
 .demo li{margin:8px 0}
 .prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--yel);width:0}
+.welcome{background:linear-gradient(135deg,#1f2a1c,#1a1e23 60%);border:1px solid #2f5a3a;border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.welcome h2{font-size:26px}
+.welcome .jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.welcome .jobs div{background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:15px}
+.welcome .jobs b{display:block;font-size:16px;margin-bottom:2px}
+.guide{background:#15202b;border:1px solid #27425e;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:15px}
+.guide summary{cursor:pointer;font-weight:600;color:#8cc0ff;min-height:28px;display:flex;align-items:center}
+.guide ul{margin:6px 0 2px;padding-left:20px;display:grid;gap:4px}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:10px;font-size:14px}
+.gl div{background:var(--panel2);border-radius:8px;padding:8px 10px}.gl b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -174,7 +187,7 @@ table.t tr.all td{font-weight:700}
       <a href="#sos" data-v="sos"><span data-i18n="navSos">Women safety SOS</span></a>
       <a href="#about" data-v="about"><span data-i18n="navAbout">How it works</span></a>
     </nav>
-    <label class="role" for="role"><span data-i18n="roleL">Signed in as</span>
+    <label class="role" for="role" title="Demo switch. Officers can approve and reject; the supervisor can only view; the city planner cannot see the audit log. An appeal must be decided by a different officer from the one who approved the case."><span data-i18n="roleL">Signed in as</span>
       <select id="role"><option value="o1">Officer 1</option><option value="o2">Officer 2</option><option value="sup">Supervisor</option><option value="plan">City planner</option></select></label>
     <button id="langBtn" aria-label="भाषा बदलें / Change language"><span lang="hi">हिंदी</span> / <span lang="en">English</span></button>
   </div>
@@ -192,6 +205,26 @@ table.t tr.all td{font-weight:700}
 
 <!-- ================= DETECTION ================= -->
 <section id="v-detect" class="view">
+  <div class="welcome" id="welcome" hidden>
+    <h2 data-i18n="wH">Welcome! This is a traffic camera that helps police, without replacing them.</h2>
+    <p style="margin:6px 0 0" data-i18n="wP">One ordinary CCTV camera at a junction does three jobs. The computer only <b>points things out</b>; a police officer always makes the decision.</p>
+    <div class="jobs">
+      <div><b data-i18n="wJ1">1 · Catch rule-breakers</b><span data-i18n="wJ1p">Riders without helmets, three on a bike, wrong-side driving, jumping a red light. An officer checks the photo before any fine.</span></div>
+      <div><b data-i18n="wJ2">2 · Spot vehicles with no number plate</b><span data-i18n="wJ2p">The next police checkpoint stops the vehicle and checks the number stamped on its frame against records.</span></div>
+      <div><b data-i18n="wJ3">3 · Smarter traffic lights</b><span data-i18n="wJ3p">The same camera counts cars, so signals can give more green time where queues are long (shown in a simulation).</span></div>
+    </div>
+    <div class="ctrls" style="margin:0">
+      <button class="hot" id="wTour" data-i18n="wTour">Take the 2-minute tour</button>
+      <button id="wClose" data-i18n="wClose">I'll explore on my own</button>
+      <span class="muted" data-i18n="wNote">Everything here is a simulation with made-up vehicles and people.</span>
+    </div>
+  </div>
+  <details class="guide" open><summary data-i18n="gDetS">What am I looking at? (tap to hide)</summary><ul>
+    <li data-i18n="gDet1">The big picture is a <b>pretend camera</b> looking down on a road. Each box is a vehicle the computer has found; a <b style="color:var(--red)">red box</b> means it thinks a rule was broken.</li>
+    <li data-i18n="gDet2"><b>Try it:</b> press <b>Rider without helmet</b> or <b>Bike with no plate</b> below the camera and watch a case appear on the right.</li>
+    <li data-i18n="gDet3">Each case waits for an officer. Press <b>Approve</b> to send the fine notice or <b>Reject</b> if the computer got it wrong. Nothing is sent automatically.</li>
+    <li data-i18n="gDet4">Change <b>Condition</b> to Night or Rain: the computer makes more mistakes, just like a real camera, which is why a human checks.</li>
+  </ul></details>
   <div class="grid">
     <div class="card">
       <div class="camhead"><span>CAM-03 · <span data-i18n="camNb">northbound approach</span> · <span id="clock"></span></span>
@@ -217,8 +250,8 @@ table.t tr.all td{font-weight:700}
     <aside class="card">
       <div class="kpis">
         <div class="kpi"><b id="kTracked">0</b><span data-i18n="kTracked">vehicles tracked</span></div>
-        <div class="kpi red"><b id="kChallans">0</b><span data-i18n="kChallans">e-challans approved by an officer</span></div>
-        <div class="kpi"><b id="kFines">₹0</b><span data-i18n="kFines">fines raised</span></div>
+        <div class="kpi red"><b id="kChallans">0</b><span id="kChL">violations flagged</span></div>
+        <div class="kpi"><b id="kFines">₹0</b><span id="kFiL">fines approved</span></div>
         <div class="kpi"><b id="kReview">0</b><span data-i18n="kReview">waiting for review</span></div>
       </div>
       <p class="muted" id="plateStates" style="margin:-4px 0 12px"></p>
@@ -257,6 +290,11 @@ table.t tr.all td{font-weight:700}
 
 <!-- ================= SIGNALS ================= -->
 <section id="v-signals" class="view">
+  <details class="guide" open><summary data-i18n="gSigS">What am I looking at? (tap to hide)</summary><ul>
+    <li data-i18n="gSig1">Two copies of the <b>same junction with the same traffic</b>. Left: an ordinary signal that gives every road 30 seconds. Right: a smart signal that gives more green to the longest queue.</li>
+    <li data-i18n="gSig2">The small coloured squares are waiting cars. Watch the big green number: <b>how much less waiting</b> the smart signal causes.</li>
+    <li data-i18n="gSig3"><b>Try it:</b> press <b>Morning rush</b>, <b>Send an ambulance</b> or <b>Play a full day</b>.</li>
+  </ul></details>
   <div class="banner sim"><b data-i18n="simB">SIMULATION ONLY.</b> <span data-i18n="simBT">The signal module produces a timing recommendation on a dashboard. It never sends a command to a real signal. Adaptive results here come from the simulator below, with its assumptions stated, not from a live junction.</span></div>
   <div class="card">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:end">
@@ -440,6 +478,12 @@ table.t tr.all td{font-weight:700}
 
 <!-- ================= OFFICER REVIEW ================= -->
 <section id="v-review" class="view">
+  <details class="guide" open><summary data-i18n="gRevS">What am I looking at? (tap to hide)</summary><ul>
+    <li data-i18n="gRev1">This is the <b>police officer's desk</b>. Every case the camera flagged waits here with its photo and details.</li>
+    <li data-i18n="gRev2"><b>Approve</b> sends the fine notice to the vehicle owner. <b>Reject</b> means the camera was wrong; the photo is kept to teach the computer.</li>
+    <li data-i18n="gRev3">The law (as reported) says the notice must go out within <b>15 days</b>. Press <b>Let 5 days pass</b> to see old cases expire.</li>
+    <li data-i18n="gRev4"><b>Try an appeal:</b> approve a case, press <b>Owner appeals</b>, then switch <b>Signed in as</b> (top of page) to Officer 2 to decide it. The same officer can't judge their own decision.</li>
+  </ul></details>
   <div class="card">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:end">
       <div><h2 data-i18n="revH">Officer review queue</h2>
@@ -467,6 +511,12 @@ table.t tr.all td{font-weight:700}
 
 <!-- ================= NO PLATE + CHASSIS ================= -->
 <section id="v-noplate" class="view">
+  <details class="guide" open><summary data-i18n="gNpS">What am I looking at? (tap to hide)</summary><ul>
+    <li data-i18n="gNp1">A vehicle with <b>no number plate</b> can't be sent a fine, and might be stolen. Every vehicle also has a unique <b>chassis number</b> stamped into its metal frame, which is hard to fake.</li>
+    <li data-i18n="gNp2"><b>Step 1 (left):</b> the camera spots a vehicle with no plate. An officer looks at the photo and presses <b>Confirm</b> to ask the next checkpoint to check it.</li>
+    <li data-i18n="gNp3"><b>Step 2 (right):</b> press <b>Vehicle arrives</b>. The checkpoint officer photographs the chassis number, the computer reads it (OCR = reading text from a photo), the officer fixes any wrong letters, and the records say whether it matches, is stolen, or belongs to a different vehicle.</li>
+    <li data-i18n="gNp4">No alert yet? Go to <a href="#detect">Violation detection</a> and press <b>Bike with no plate</b>.</li>
+  </ul></details>
   <div class="banner"><b data-i18n="safeW">Safe wording:</b> <span data-i18n="safeWT">alerts say "check this vehicle", never "intercept". There is no chase workflow. The checkpoint officer, not the software, decides what happens next.</span></div>
   <div class="two">
     <div class="card">
@@ -504,6 +554,11 @@ table.t tr.all td{font-weight:700}
 
 <!-- ================= BENCHMARK + HOTSPOTS ================= -->
 <section id="v-bench" class="view">
+  <details class="guide" open><summary data-i18n="gBmS">What am I looking at? (tap to hide)</summary><ul>
+    <li data-i18n="gBm1">This page answers <b>"how often is the camera right?"</b>, separately for day, night, rain and heavy traffic, including where it is weak.</li>
+    <li data-i18n="gBm2"><b>Try it:</b> press <b>Run benchmark</b>, then move the slider and watch the numbers change.</li>
+    <li data-i18n="gBm3">Lower down, the <b>hotspot map</b> shows which junctions and hours have the most violations, and whether police enforcement or better signal timing would help more.</li>
+  </ul></details>
   <div class="banner"><b data-i18n="bmB">Read this first:</b> <span data-i18n="bmBT">these figures are measured on the simulated camera scene against the simulator's own ground truth. They show how the benchmark will be reported, per condition and including weak spots. They are not real-world accuracy. Real figures will come from our own labelled Indian-road footage, and we will not compare them with other papers' headline numbers.</span></div>
   <div class="card">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:end">
@@ -516,6 +571,12 @@ table.t tr.all td{font-weight:700}
       <label for="thr" style="flex:1 1 320px"><span data-i18n="thrL">Drop events with confidence below</span> <b id="thrV">0.50</b> <input id="thr" type="range" min="0.2" max="0.9" step="0.05" value="0.5"></label>
     </div>
     <p class="muted" style="margin:0" data-i18n="thrP">Benchmark results set this threshold, and the threshold decides how much work reaches officers. Raise it and officers see fewer false alarms but more real violations are dropped.</p>
+    <div class="gl">
+      <div data-i18n="glP"><b>Precision</b>: of the alerts the camera raised, how many were real. Low precision = officers waste time rejecting false alarms.</div>
+      <div data-i18n="glR"><b>Recall</b>: of the real rule-breakers, how many the camera caught. Low recall = violators slip through.</div>
+      <div data-i18n="glS"><b>Sent to officer</b>: share of alerts confident enough to reach a person. <b>Alerts / hr</b>: how busy one officer would be.</div>
+      <div data-i18n="glC"><b>Confidence</b>: how sure the computer is, from 0 to 1. Below the slider value, an alert is thrown away instead of bothering an officer.</div>
+    </div>
     <h3 style="margin-top:16px" data-i18n="bmV">Violations (no helmet, triple riding)</h3>
     <div class="scroll"><table class="t" id="bmT1"></table></div>
     <h3 style="margin-top:16px" data-i18n="bmPS">Plate state (missing plate)</h3>
@@ -557,7 +618,8 @@ table.t tr.all td{font-weight:700}
   </div>
 
   <div class="card demo" style="margin-top:18px">
-    <h2 data-i18n="dmH">The 2-minute demo</h2>
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center"><h2 data-i18n="dmH">The 2-minute demo</h2><button id="wAgain" data-i18n="wAgain">Show the welcome panel again</button></div>
+    <p class="muted" style="margin:6px 0 0" data-i18n="dmP">Press Go on each step in order. Each one opens the right tab and tells you what to click.</p>
     <ol>
       <li><span data-i18n="dm1">Play a junction clip: the system flags a helmetless rider and a no-plate bike.</span> <button data-demo="1" data-i18n="go">Go</button></li>
       <li><span data-i18n="dm2">Open the review queue: approve one case, reject one; show the timer and the audit log.</span> <button data-demo="2" data-i18n="go">Go</button></li>
@@ -726,6 +788,36 @@ const HI={hSub:'Tech Vanguard · यातायात प्रबंधन औ
   bmB:'पहले यह पढ़ें:',bmH:'परिस्थिति के हिसाब से सटीकता',bmRun:'बेंचमार्क चलाएँ (हर परिस्थिति 30 सिम्युलेटेड मिनट)',thrL:'इससे कम भरोसे वाले संकेत हटाएँ',
   bmV:'उल्लंघन (बिना हेलमेट, तीन सवारी)',bmPS:'प्लेट की स्थिति (प्लेट नहीं)',bmOcr:'OCR सटीकता',bmWeak:'कमज़ोर जगहें और गलतियाँ',bmSplit:'भरोसा स्कोर का बँटवारा (लाइव कैमरा)',
   hsH:'चौराहे और घंटे के हिसाब से हॉटस्पॉट',show:'दिखाएँ',hsV:'उल्लंघन',hsC:'जाम (औसत इंतज़ार)',hsIns:'हर चौराहे पर क्या करें',
+  wH:'स्वागत है! यह ट्रैफ़िक कैमरा पुलिस की मदद करता है, उसकी जगह नहीं लेता।',
+  wP:'चौराहे का एक साधारण CCTV कैमरा तीन काम करता है। कंप्यूटर केवल <b>चीज़ें दिखाता है</b>; फ़ैसला हमेशा पुलिस अधिकारी करता है।',
+  wJ1:'1 · नियम तोड़ने वालों को पकड़ना',wJ1p:'बिना हेलमेट, बाइक पर तीन लोग, गलत दिशा, लाल बत्ती पार। जुर्माने से पहले अधिकारी फ़ोटो जाँचता है।',
+  wJ2:'2 · बिना नंबर प्लेट वाले वाहन',wJ2p:'अगला पुलिस चेकपॉइंट वाहन रोककर उसके फ्रेम पर खुदा नंबर रिकॉर्ड से मिलाता है।',
+  wJ3:'3 · समझदार ट्रैफ़िक लाइट',wJ3p:'वही कैमरा गाड़ियाँ गिनता है, ताकि लंबी कतार वाली सड़क को ज़्यादा हरी बत्ती मिले (सिमुलेशन में)।',
+  wTour:'2 मिनट का टूर लें',wClose:'मैं खुद देखूँगा',wNote:'यहाँ सब कुछ सिमुलेशन है, वाहन और लोग काल्पनिक हैं।',wAgain:'स्वागत पैनल फिर दिखाएँ',
+  dmP:'हर चरण पर क्रम से "चलें" दबाएँ। हर चरण सही टैब खोलकर बताएगा कि क्या दबाना है।',
+  gDetS:'मैं क्या देख रहा हूँ? (छिपाने के लिए दबाएँ)',gRevS:'मैं क्या देख रहा हूँ? (छिपाने के लिए दबाएँ)',gNpS:'मैं क्या देख रहा हूँ? (छिपाने के लिए दबाएँ)',gSigS:'मैं क्या देख रहा हूँ? (छिपाने के लिए दबाएँ)',gBmS:'मैं क्या देख रहा हूँ? (छिपाने के लिए दबाएँ)',
+  gDet1:'बड़ी तस्वीर एक <b>नकली कैमरा</b> है जो ऊपर से सड़क देख रहा है। हर बॉक्स एक वाहन है; <b style="color:var(--red)">लाल बॉक्स</b> का मतलब कंप्यूटर को लगता है कि नियम टूटा।',
+  gDet2:'<b>आज़माएँ:</b> कैमरे के नीचे <b>बिना हेलमेट सवार</b> या <b>बिना प्लेट की बाइक</b> दबाएँ और दाईं ओर मामला आता देखें।',
+  gDet3:'हर मामला अधिकारी का इंतज़ार करता है। नोटिस भेजने के लिए <b>मंज़ूर</b>, कंप्यूटर गलत हो तो <b>अस्वीकार</b> दबाएँ। अपने-आप कुछ नहीं भेजा जाता।',
+  gDet4:'<b>परिस्थिति</b> को रात या बारिश करें: असली कैमरे की तरह कंप्यूटर ज़्यादा गलतियाँ करता है, इसलिए इंसान जाँचता है।',
+  gRev1:'यह <b>पुलिस अधिकारी की मेज़</b> है। कैमरे के पकड़े हर मामले की फ़ोटो और जानकारी यहाँ इंतज़ार करती है।',
+  gRev2:'<b>मंज़ूर</b> करने पर मालिक को नोटिस जाता है। <b>अस्वीकार</b> का मतलब कैमरा गलत था; फ़ोटो कंप्यूटर को सिखाने के लिए रखी जाती है।',
+  gRev3:'कानून (जैसा बताया गया) कहता है कि नोटिस <b>15 दिन</b> में जाना चाहिए। पुराने मामले समाप्त होते देखने के लिए <b>5 दिन आगे बढ़ाएँ</b> दबाएँ।',
+  gRev4:'<b>अपील आज़माएँ:</b> एक मामला मंज़ूर करें, <b>मालिक अपील करे</b> दबाएँ, फिर ऊपर <b>लॉग इन</b> को अधिकारी 2 करें। वही अधिकारी अपने फ़ैसले की अपील नहीं सुन सकता।',
+  gNp1:'<b>बिना नंबर प्लेट</b> वाले वाहन को जुर्माना नहीं भेजा जा सकता, और वह चोरी का हो सकता है। हर वाहन के फ्रेम पर एक <b>चेसिस नंबर</b> खुदा होता है, जिसे बदलना मुश्किल है।',
+  gNp2:'<b>चरण 1 (बाएँ):</b> कैमरा बिना प्लेट का वाहन देखता है। अधिकारी फ़ोटो देखकर <b>पक्का करें</b> दबाता है, ताकि अगला चेकपॉइंट जाँच करे।',
+  gNp3:'<b>चरण 2 (दाएँ):</b> <b>वाहन पहुँचा</b> दबाएँ। अधिकारी चेसिस नंबर की फ़ोटो लेता है, कंप्यूटर उसे पढ़ता है (OCR), अधिकारी गलत अक्षर ठीक करता है, और रिकॉर्ड बताता है कि वाहन मेल खाता है, चोरी का है या किसी और का है।',
+  gNp4:'अभी अलर्ट नहीं? <a href="#detect">उल्लंघन पहचान</a> पर जाकर <b>बिना प्लेट की बाइक</b> दबाएँ।',
+  gSig1:'<b>एक ही चौराहा, एक जैसा ट्रैफ़िक</b>, दो बार। बाएँ: साधारण सिग्नल जो हर सड़क को 30 सेकंड देता है। दाएँ: स्मार्ट सिग्नल जो सबसे लंबी कतार को ज़्यादा हरी बत्ती देता है।',
+  gSig2:'छोटे रंगीन चौकोर इंतज़ार करती गाड़ियाँ हैं। बड़ा हरा अंक देखें: स्मार्ट सिग्नल से <b>कितना कम इंतज़ार</b>।',
+  gSig3:'<b>आज़माएँ:</b> <b>सुबह की भीड़</b>, <b>एम्बुलेंस भेजें</b> या <b>पूरा दिन चलाएँ</b> दबाएँ।',
+  gBm1:'यह पेज बताता है <b>"कैमरा कितनी बार सही है?"</b>, दिन, रात, बारिश और भारी ट्रैफ़िक के लिए अलग-अलग, कमज़ोरियों समेत।',
+  gBm2:'<b>आज़माएँ:</b> <b>बेंचमार्क चलाएँ</b> दबाएँ, फिर स्लाइडर हिलाकर अंक बदलते देखें।',
+  gBm3:'नीचे <b>हॉटस्पॉट नक्शा</b> दिखाता है किन चौराहों और घंटों में सबसे ज़्यादा उल्लंघन होते हैं, और पुलिस या बेहतर सिग्नल समय में से क्या ज़्यादा मदद करेगा।',
+  glP:'<b>प्रिसिज़न</b>: कैमरे के उठाए अलर्ट में से कितने असली थे। कम = अधिकारी गलत अलार्म हटाने में समय गँवाते हैं।',
+  glR:'<b>रिकॉल</b>: असली नियम तोड़ने वालों में से कितने पकड़े गए। कम = उल्लंघन करने वाले बच निकलते हैं।',
+  glS:'<b>अधिकारी को भेजे</b>: इतने भरोसे वाले अलर्ट जो इंसान तक पहुँचे। <b>अलर्ट / घंटा</b>: एक अधिकारी कितना व्यस्त होगा।',
+  glC:'<b>भरोसा</b>: कंप्यूटर कितना निश्चित है, 0 से 1 तक। स्लाइडर से कम होने पर अलर्ट अधिकारी को परेशान किए बिना हटा दिया जाता है।',
   abH:'साक्ष्य पहले: एक कैमरा, तीन काम',dmH:'2 मिनट का डेमो',go:'चलें',open:'खोलें',flH:'शुरू से अंत तक',cfgH:'हर चौराहे पर एक बार सेटअप',fhH:'जब कुछ गड़बड़ हो',arH:'ढाँचा',sgH:'बनी हुई सुरक्षा',idH:'दूसरे विचार'};
 const VT={'No Helmet':'बिना हेलमेट','Wrong Side':'गलत दिशा','Signal Jump':'लाल बत्ती पार','Triple Riding':'तीन सवारी','No Plate':'प्लेट नहीं'};
 const RSN={'plate not readable':'प्लेट पढ़ी नहीं जा सकी','plate not in vehicle database':'प्लेट वाहन डेटाबेस में नहीं','no plate on vehicle':'वाहन पर प्लेट नहीं'};
@@ -1052,14 +1144,17 @@ const STAT={pending:['Awaiting officer','अधिकारी के इंत�
 const statTag=c=>{const s=STAT[c.status]||[c.status,c.status,''];return `<span class="tag ${s[2]}">${tr(s[0],s[1])}</span>`;};
 function renderSide(){
   const iss=S.challans.filter(c=>ISSUED.includes(c.status)),pend=S.challans.filter(c=>c.status==='pending');
-  $('#kTracked').textContent=S.count.tracked;$('#kChallans').textContent=iss.length;
-  $('#kFines').textContent='₹'+iss.reduce((a,c)=>a+c.fine,0).toLocaleString('en-IN');
+  const rs=n=>'₹'+n.toLocaleString('en-IN');
+  $('#kTracked').textContent=S.count.tracked;$('#kChallans').textContent=S.challans.length;
+  $('#kChL').textContent=tr(`violations flagged · ${iss.length} approved by an officer`,`उल्लंघन पकड़े · ${iss.length} अधिकारी ने मंज़ूर किए`);
+  $('#kFines').textContent=rs(iss.reduce((a,c)=>a+c.fine,0));
+  $('#kFiL').textContent=tr(`fines approved · ${rs(pend.reduce((a,c)=>a+c.fine,0))} waiting for an officer`,`मंज़ूर जुर्माना · ${rs(pend.reduce((a,c)=>a+c.fine,0))} अधिकारी के इंतज़ार में`);
   $('#kReview').textContent=S.review.length+pend.length;
   $('#plateStates').textContent=tr('Rear plates seen: ','देखी गई पिछली प्लेटें: ')+Object.entries(S.plates).map(([k,n])=>`${tr(k,{readable:'पढ़ने लायक',missing:'नहीं',obscured:'ढकी',['non-standard']:'गैर-मानक'}[k])} ${n}`).join(' · ');
   $('#feedEmpty').hidden=S.challans.length>0;
   $('#feed').innerHTML=S.challans.slice(0,40).map(c=>`<li data-id="${c.id}" class="${c.id===S.sel?'sel':''}" tabindex="0">
     <img ${c.img?`src="${c.img}"`:''} alt=""><div><span class="plate">${esc(c.plate)}</span><div class="muted">${esc(trm(VT,c.type))} · ₹${c.fine} · ${esc(c.time.slice(11))}${c.tier==='uncertain'?' · '+tr('uncertain','अनिश्चित'):''}</div></div>
-    ${statTag(c)}</li>`).join('');
+    <div class="fact">${statTag(c)}${c.status==='pending'?`<span class="qb"><button class="on" data-q="approve">${tr('Approve','मंज़ूर')}</button><button data-q="reject">${tr('Reject','अस्वीकार')}</button></span>`:''}</div></li>`).join('');
   renderBadges();
   const max=Math.max(1,...Object.values(S.byType));
   $('#bars').innerHTML=Object.keys(FINES).map(t=>{const n=S.byType[t]||0;return `<div class="bar"><span>${trm(VT,t)}</span><i style="width:${n/max*100}%"></i><em>${n} · ₹${(n*FINES[t]).toLocaleString('en-IN')}</em></div>`;}).join('');
@@ -1104,7 +1199,8 @@ function renderDetail(){
     :c.status==='rejected'?tr(`Rejected by ${roleName(c.decider)}: ${c.reason}.\nNo notice was sent. The snapshot is kept as a hard example for retraining.`,`${roleName(c.decider)} ने अस्वीकार किया: ${c.reason}।\nकोई नोटिस नहीं भेजा गया।`)
     :tr('The 15-day limit passed before an officer decided. No notice was sent.','अधिकारी के फ़ैसले से पहले 15 दिन बीत गए। कोई नोटिस नहीं भेजा गया।');
 }
-$('#feed').addEventListener('click',e=>{const li=e.target.closest('li');if(li){S.sel=li.dataset.id;renderSide();}});
+$('#feed').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;S.sel=li.dataset.id;
+  const b=e.target.closest('[data-q]');if(b){decide(li.dataset.id,b.dataset.q);return;}renderSide();});
 $('#feed').addEventListener('keydown',e=>{if(e.key==='Enter'){const li=e.target.closest('li');if(li){S.sel=li.dataset.id;renderSide();}}});
 $('#tOwner').onclick=()=>{S.tab='owner';renderDetail();};$('#tAuth').onclick=()=>{S.tab='auth';renderDetail();};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#dText').textContent);$('#copy').textContent=tr('Copied','कॉपी हो गया');}catch(e){$('#copy').textContent=tr('Copy blocked','कॉपी नहीं हो सका');}setTimeout(()=>$('#copy').textContent=tr('Copy','कॉपी'),1200);};
@@ -1908,6 +2004,12 @@ $$('[data-demo]').forEach(b=>b.onclick=()=>{const s=b.dataset.demo;
     toast(tr('Then open Signal timing: fixed against adaptive, with the simulation label.','फिर सिग्नल समय खोलें: फ़िक्स्ड बनाम अनुकूली, सिमुलेशन लेबल के साथ।'));}
 });
 audit('system',`Session started. Signed in as ${ROLES[ROLE].n}`);
+/* first-visit welcome */
+$('#welcome').hidden=!!store.get('sj-welcome-done',false);
+$('#wClose').onclick=()=>{$('#welcome').hidden=true;store.set('sj-welcome-done',true);};
+$('#wTour').onclick=()=>{$('#welcome').hidden=true;store.set('sj-welcome-done',true);location.hash='#about';
+  setTimeout(()=>$('.demo').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}),150);};
+$('#wAgain').onclick=()=>{store.set('sj-welcome-done',false);$('#welcome').hidden=false;location.hash='#detect';window.scrollTo(0,0);};
 
 /* ---------- language switch ---------- */
 function relabel(){
