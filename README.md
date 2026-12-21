@@ -20,28 +20,51 @@ Indian junctions lose time, fuel and lives to three connected problems:
 
 ## Our idea
 
-One camera-and-signal system at every junction that **detects violations, adapts signals to real traffic, and gives women a one-tap way to call for help**, with a human officer approving every fine.
+**Evidence-first traffic:** one low-cost platform on the CCTV a city already has, built for Tier-2 and Tier-3 cities. One camera does three jobs: **violation detection with officer review**, **no-plate checks with a chassis-number lookup**, and **signal timing recommendations (in simulation)**. The model only suggests: **a human approves every action, every decision is logged, and accuracy is published per condition**. The prototype also keeps the women-safety SOS module.
+
+We do not claim that it stops vehicle theft, that it controls live signals, or any accuracy we have not measured on our own test set.
 
 ## Try it in 2 minutes
 
-Open the demo and use the three tabs at the top.
+Open the demo, then open **How it works → The 2-minute demo** and press **Go** on each step. The tabs:
 
-### 1. Violation detection
+### 1. Violation detection (module A)
 A simulated overhead camera watching a junction.
 - Every vehicle gets a tracking ID. The number plate is read several times and the **most common reading wins**, so one blurry frame does not cause a wrong fine.
-- Catches **no helmet**, **wrong-side driving** and **red-light jumping**.
-- Creates an **e-challan with an evidence photo**. Click one to see the notice sent to the owner and to the police.
-- Plates that cannot be read go to a **manual review queue**. Nobody is fined by guesswork.
+- Catches **no helmet**, **triple riding**, **wrong-side driving** and **red-light jumping**, and classifies every rear plate as **readable / missing / obscured / non-standard**.
+- Switch the **condition** between day, night, rain and dense traffic. The detector makes more mistakes at night and in rain, on purpose.
+- Every event gets a **confidence score**: high goes to an officer, middle is marked uncertain, low is dropped, and the split is shown.
+- Each case is an **evidence package**: snapshot (everything except the flagged vehicle blurred), time, place, confidence and model version. **Nothing is sent until an officer approves it.**
 
-### 2. Smart traffic signals
-Two identical junctions get exactly the same traffic: one on a **fixed 30-second timer**, one on our **smart controller**. Watch the waiting queues and compare.
-- Serves the longest queue first and ends green as soon as the queue clears.
+### 2. Officer review (module A)
+- **Approve** sends the notice; **reject** (with a reason) closes the case and keeps the snapshot as a retraining example.
+- **15-day notice timer** on every case; press "Let 5 days pass" to see cases lapse.
+- **Appeals:** the owner appeals and a **different officer** must hear it.
+- **Audit log** of who, what, when and model version, with CSV download. **Role-based access:** switch between Officer 1, Officer 2, Supervisor and City planner at the top.
+
+### 3. No-plate & chassis check (module B)
+- A missing plate raises an alert. **Only after an officer confirms it** is the next checkpoint asked to "check this vehicle" (never "intercept"; no chase).
+- The alert **expires** if the vehicle never arrives.
+- At the checkpoint: chassis-number photo, **OCR with officer correction**, lookup in a **mock registry** with four results: **match / stolen / mismatch / no record**, plus "cannot verify" when the registry is down.
+- **Plate cloning check:** compares a read plate with the make, type and colour seen on camera.
+
+### 4. Smart traffic signals (module C, simulation only)
+Two identical junctions get exactly the same traffic: one on a **fixed 30-second timer**, one on our **adaptive controller** (max-pressure style). Watch the waiting queues and compare.
+- Demand patterns: morning rush, balanced, stadium event, **off-peak** and **incident**.
+- **Timing recommendation dashboard** for a traffic engineer. It never sends a command to a real signal.
+- **Counts from the enforcement camera** feed the signal module, so no extra sensor is needed.
 - **Ambulance green corridor**, **pedestrian button**, **accident (blocked lane)** buttons.
 - **Play a full day:** morning and evening rush with an hour-by-hour chart.
 - Shows **fuel, CO₂ and time saved**.
 - **Green wave:** four signals on one road timed so cars meet green at each one.
 
-### 3. Women safety SOS
+### 5. Accuracy & hotspots (module D)
+- **Run benchmark** plays 30 simulated minutes per condition and reports **precision, recall, share sent to an officer and alerts per hour** for day, night, rain and dense traffic, plus plate-state and OCR accuracy and the **weak spots**.
+- A **confidence threshold** slider shows the trade-off between officer workload and missed violations.
+- These numbers are measured against the simulator's own ground truth. They are **not real-world accuracy**; real figures will come from our own labelled footage.
+- **Hotspots** by junction and hour (sample data), with a suggested action per junction: enforce, or fix timing first.
+
+### 6. Women safety SOS
 - **Hold-to-send SOS** dispatches the nearest patrol unit on a zone map.
 - **Silent SOS**, **loud siren**, and a **safety PIN** to cancel (demo PIN: `1234`).
 - **Safest-route planner** using zone safety scores, for day and night.
@@ -69,8 +92,11 @@ The signal controller reads queue lengths from the same cameras. The SOS page us
 
 ## Built-in safeguards
 
-- **Human approval:** no fine is sent until an officer approves it.
-- **Privacy:** faces are blurred in evidence, and old data is deleted after 90 days.
+- **No automatic fines:** no notice is sent until an officer approves it. The counter at the top of the page stays at 0.
+- **Traceability:** audit log and model version on every event; appeals heard by a second officer.
+- **Privacy:** bystanders are blurred in evidence, only flagged clips are kept, and old data is deleted after 90 days. Role-based access to the audit log.
+- **Safe wording:** no-plate alerts say "check this vehicle", never "intercept".
+- **Legal modesty:** designed to support electronic-enforcement rules; no claim of legal compliance. The 15-day notice rule (Rule 167A, CMVR) is as reported; we have not read the official text.
 - **Abuse protection:** the SOS endpoint is rate-limited per visitor.
 
 ## About this repository
