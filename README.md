@@ -1,6 +1,6 @@
 # 🚦 Smart Junction
 
-### AI traffic violation detection, smart signals and women-safety SOS: one interactive prototype
+### Evidence-first traffic for Bengaluru: violation review, no-plate checks and signal timing, in one interactive prototype
 
 **Team Tech Vanguard · Karnataka Hackathon**
 
@@ -16,11 +16,11 @@ Indian junctions lose time, fuel and lives to three connected problems:
 |---|---|
 | **Traffic violations** | Helmet, wrong-side and red-light violations are caught only when a police officer is present. |
 | **Fixed-timer signals** | A 30-second green is given to an empty road while a long queue waits. Ambulances get stuck. |
-| **Women's safety** | Help is slow, and sending an SOS can be hard or dangerous in the moment. |
+| **Vehicles with no number plate** | A fine cannot be sent, and the vehicle may be stolen or cloned. |
 
 ## Our idea
 
-**Evidence-first traffic:** one low-cost platform on the CCTV a city already has, built for Tier-2 and Tier-3 cities. One camera does three jobs: **violation detection with officer review**, **no-plate checks with a chassis-number lookup**, and **signal timing recommendations (in simulation)**. The model only suggests: **a human approves every action, every decision is logged, and accuracy is published per condition**. The prototype also keeps the women-safety SOS module.
+**Evidence-first traffic:** one low-cost platform on the CCTV a city already has, built for Tier-2 and Tier-3 cities. One camera does three jobs: **violation detection with officer review**, **no-plate checks with a chassis-number lookup**, and **signal timing recommendations (in simulation)**. The model only suggests: **a human approves every action, every decision is logged, and accuracy is published per condition**. The demo is set at the **Silk Board junction in Bengaluru** (Karnataka KA-01 to KA-05 plates) and works in **English and Kannada**. The women-safety SOS module is parked for now; it is listed under Roadmap in the app and its code is kept in `index.html` behind a flag.
 
 We do not claim that it stops vehicle theft, that it controls live signals, or any accuracy we have not measured on our own test set.
 
@@ -64,15 +64,9 @@ Two identical junctions get exactly the same traffic: one on a **fixed 30-second
 - These numbers are measured against the simulator's own ground truth. They are **not real-world accuracy**; real figures will come from our own labelled footage.
 - **Hotspots** by junction and hour (sample data), with a suggested action per junction: enforce, or fix timing first.
 
-### 6. Women safety SOS
-- **Hold-to-send SOS** dispatches the nearest patrol unit on a zone map.
-- **Silent SOS**, **loud siren**, and a **safety PIN** to cancel (demo PIN: `1234`).
-- **Safest-route planner** using zone safety scores, for day and night.
-- **Trip guard:** asks "Are you OK?" if you stop unexpectedly or leave the route, and sends SOS if you do not answer.
-- **Fake call**, **trusted contacts**, **report an unsafe spot**, **nearby safe places**.
-- Real helplines: **112** emergency · **1091** women helpline (police) · **181** women helpline.
+The whole page works in **English and Kannada** (ಕನ್ನಡ), switch at the top. Kannada translations should be checked by a native speaker before the submission.
 
-The whole page works in **English and Hindi** (switch at the top).
+**Fine amounts** shown in the demo (helmet ₹500, triple riding ₹1000, signal jump ₹1500, wrong side ₹1000) are **sample figures**, labelled "sample fine" everywhere and kept in one config object (`FINE_CFG` in `index.html`). They are not the notified Karnataka fines and will be replaced once confirmed.
 
 ## How the real system works
 
@@ -88,7 +82,7 @@ The whole page works in **English and Hindi** (switch at the top).
                   Owner gets email / SMS with a pay link
 ```
 
-The signal controller reads queue lengths from the same cameras. The SOS page uses the phone's GPS and alerts a police control-room dashboard.
+The signal controller reads queue lengths from the same cameras.
 
 ## Built-in safeguards
 
@@ -97,7 +91,7 @@ The signal controller reads queue lengths from the same cameras. The SOS page us
 - **Privacy:** bystanders are blurred in evidence, only flagged clips are kept, and old data is deleted after 90 days. Role-based access to the audit log.
 - **Safe wording:** no-plate alerts say "check this vehicle", never "intercept".
 - **Legal modesty:** designed to support electronic-enforcement rules; no claim of legal compliance. The 15-day notice rule (Rule 167A, CMVR) is as reported; we have not read the official text.
-- **Abuse protection:** the SOS endpoint is rate-limited per visitor.
+- **Honest numbers:** every accuracy table is labelled "simulated scene", and fine amounts are labelled "sample fine".
 
 ## About this repository
 
@@ -114,7 +108,7 @@ This repository holds the **prototype**: a single self-contained file.
 
 ## Important
 
-This is a **simulation for demonstration**. Vehicles, owners, plates, contacts and safety scores are sample data, and no email, SMS, call or alert is really sent. **In a real emergency, call 112.**
+This is a **simulation for demonstration**. Vehicles, owners, plates, registry records, fine amounts and hotspot figures are sample data, and no email, SMS or alert is really sent.
 
 ## Full project
 
