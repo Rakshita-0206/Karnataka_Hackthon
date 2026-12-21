@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart junction prototype</title>
+<meta name="claude:search" content="Interactive traffic control-room prototype for a Lucknow junction: a simulated camera tracks vehicles, reads number plates and issues e-challans for helmet, wrong-side and red-light violations; a fixed signal timer against a smart controller with ambulance corridors, pedestrians, accidents and a 24-hour day; a green-wave corridor of four signals showing fewer stops and shorter trips; and women-safety SOS with silent mode, PIN cancel, safest routes, trip guard, fake call and safe places. Switches between English and Hindi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&family=Barlow:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111417;--panel:#1a1e23;--panel2:#22272e;--line:#2e353e;--ink:#eef1f4;--mute:#a3acb6;--red:#ff4136;--yel:#ffc928;--grn:#2fd36e;--blue:#4c9bff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,"Noto Sans Devanagari",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4vw,46px)}h2{font-size:22px}h3{font-size:18px}
+a{color:var(--yel)}
+button,select,input{font:inherit;font-size:16px;color:var(--ink)}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--mute)}button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.hot{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+select,input[type=text]{background:var(--panel2);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 10px}
+input[type=range]{accent-color:var(--yel);width:100%}
+.band{padding:18px max(4vw,16px)}
+header{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--panel)}
+header small{color:var(--mute);font-size:14px;display:block;margin-bottom:6px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:8px;border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center}
+nav a.on{background:var(--yel);color:#111;border-color:var(--yel);font-weight:600}
+.view{display:none}.view.on{display:block}
+.wrap{max-width:1320px;margin:0 auto}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.camhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+canvas{display:block;width:100%;border-radius:8px;background:#0c0e10}
+#cv{height:min(68vh,620px)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.ctrls label{font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--panel2);border-radius:10px;padding:10px 12px}
+.kpi b{font:700 32px/1.1 "Barlow Semi Condensed","Noto Sans Devanagari",sans-serif;display:block}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi.red b{color:var(--red)}
+#feed{list-style:none;margin:10px 0 0;padding:0;max-height:440px;overflow:auto;display:grid;gap:8px}
+#feed li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel2);border-radius:10px;padding:8px;cursor:pointer;border:1px solid transparent}
+#feed li.sel{border-color:var(--yel)}
+#feed img,.rq img{width:76px;height:56px;object-fit:cover;border-radius:6px;background:#000}
+.plate{font:700 16px/1 "Barlow Semi Condensed","Noto Sans Devanagari",sans-serif;background:#f4f4f0;color:#111;border:2px solid #111;border-radius:4px;padding:3px 6px;display:inline-block;letter-spacing:.5px}
+.muted{color:var(--mute);font-size:14px}
+.tag{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--line);white-space:nowrap}
+.tag.ok{background:#173d27;color:#7ff0a8}.tag.wait{background:#3d3317;color:#ffd96b}
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:18px 0}
+@media(max-width:700px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.step b{display:block;font:700 26px/1.1 "Barlow Semi Condensed","Noto Sans Devanagari",sans-serif}
+.step span{font-size:14px;color:var(--mute)}
+.step.flash{border-color:var(--yel)}
+.lower{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+@media(max-width:900px){.lower{grid-template-columns:minmax(0,1fr)}}
+pre{background:#0c0e10;border:1px solid var(--line);border-radius:8px;padding:12px;white-space:pre-wrap;font:14px/1.5 ui-monospace,Consolas,monospace;margin:10px 0 0;overflow-x:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 80px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar i{display:block;height:14px;border-radius:4px;background:var(--red)}
+.bar em{font-style:normal;text-align:right;color:var(--mute)}
+.rq{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;background:var(--panel2);border-radius:10px;padding:8px;margin-top:8px}
+.rq .act{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.rq input{flex:1 1 140px}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.jc{aspect-ratio:1/1;height:auto}
+.sliders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:700px){.sliders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sliders label{font-size:14px;color:var(--mute)}
+.cmp .bar i.a{background:var(--grn)}.cmp .bar i.f{background:var(--mute)}
+.big{font:700 clamp(40px,6vw,64px)/1 "Barlow Semi Condensed","Noto Sans Devanagari",sans-serif;color:var(--grn)}
+#map{width:100%;height:auto;display:block;background:#0c0e10;border-radius:8px}
+.sos{width:min(220px,60vw);aspect-ratio:1;border-radius:50%;border:none;background:var(--red);color:#fff;font:700 44px/1 "Barlow Semi Condensed","Noto Sans Devanagari",sans-serif;display:block;margin:10px auto;position:relative;box-shadow:0 0 0 10px #ff41362a}
+.sos small{display:block;font:500 15px Barlow,"Noto Sans Devanagari",sans-serif;margin-top:6px}
+.sos .ring{position:absolute;inset:-10px;border-radius:50%;background:conic-gradient(var(--yel) calc(var(--p,0)*1turn),transparent 0);mask:radial-gradient(circle,transparent 64%,#000 65%);-webkit-mask:radial-gradient(circle,transparent 64%,#000 65%);pointer-events:none}
+#tl{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+#tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;font-size:15px;background:var(--panel2);border-radius:8px;padding:8px 10px}
+#tl li b{color:var(--yel);font-weight:600}
+.help{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.help div{background:var(--panel2);border-radius:10px;padding:8px 12px}
+.help b{font:700 26px/1 "Barlow Semi Condensed","Noto Sans Devanagari",sans-serif;display:block}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.clist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.clist li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel2);border-radius:8px;padding:6px 10px;flex-wrap:wrap}
+.okbox{margin-top:12px;background:#3d1714;border:1px solid var(--red);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fake{position:fixed;inset:0;background:#0b0d10f2;display:grid;place-items:center;z-index:9;padding:16px}
+.fake[hidden]{display:none}.fk{text-align:center;width:min(340px,100%)}
+.fkAv{width:110px;height:110px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font:700 52px "Barlow Semi Condensed","Noto Sans Devanagari",sans-serif;margin:24px auto 14px}
+.fk h2{font-size:36px}
+.pl{display:flex;gap:2px;height:30px;margin-top:6px;border-radius:6px;overflow:hidden;background:var(--panel2)}
+.pl i{display:flex;align-items:center;justify-content:center;font:600 13px Barlow,"Noto Sans Devanagari",sans-serif;font-style:normal;white-space:nowrap;overflow:hidden}
+.eco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.eco div{background:var(--panel2);border-radius:10px;padding:10px 12px}.eco b{display:block;font:700 28px/1.1 "Barlow Semi Condensed","Noto Sans Devanagari",sans-serif;color:var(--grn)}
+.dc{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;align-items:end;height:170px;margin-top:10px}
+.dc div{display:flex;flex-direction:column;height:100%;justify-content:flex-end}
+.dc span{display:flex;gap:1px;align-items:flex-end;flex:1}.dc i{flex:1;display:block;border-radius:2px 2px 0 0}
+.dc em{font-style:normal;font-size:13px;color:var(--mute);height:18px}
+.hnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#langBtn{font-size:15px;color:var(--mute)}#langBtn .cur{color:var(--yel);font-weight:600}
+#gw{height:210px;margin-top:14px}
+:lang(hi) h1,:lang(hi) h2,:lang(hi) h3{line-height:1.3}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div><small data-i18n="hSub">Tech Vanguard · traffic management and women safety</small><h1 data-i18n="hTitle">Hazratganj smart junction</h1></div>
+  <div class="hnav">
+    <nav aria-label="Modules" data-i18n-al="navAl">
+      <a href="#detect" data-v="detect" data-i18n="navDet">Violation detection</a>
+      <a href="#signals" data-v="signals" data-i18n="navSig">Signal timing</a>
+      <a href="#sos" data-v="sos" data-i18n="navSos">Women safety SOS</a>
+    </nav>
+    <button id="langBtn" aria-label="भाषा बदलें / Change language"><span lang="hi">हिंदी</span> / <span lang="en">English</span></button>
+  </div>
+</header>
+
+<main class="band"><div class="wrap">
+
+<!-- ================= DETECTION ================= -->
+<section id="v-detect" class="view">
+  <div class="grid">
+    <div class="card">
+      <div class="camhead"><span>CAM-03 · <span data-i18n="camNb">northbound approach</span> · <span id="clock"></span></span>
+        <span class="pill"><span class="dot" id="sigdot"></span><span id="sigtxt">Signal</span></span></div>
+      <canvas id="cv" aria-label="Simulated overhead traffic camera with detection boxes" data-i18n-al="cvAl"></canvas>
+      <div class="ctrls">
+        <button id="play" class="on">Pause</button>
+        <select id="speed" aria-label="Speed" data-i18n-al="speedAl"><option value="1" data-i18n="speed1">1× speed</option><option value="2">2×</option><option value="4">4×</option></select>
+        <label for="dens"><span data-i18n="traffic">Traffic</span> <input id="dens" type="range" min="6" max="60" value="28" style="width:110px"></label>
+        <button id="forceRed" data-i18n="forceRed">Force red</button>
+      </div>
+      <div class="ctrls">
+        <span class="muted" data-i18n="sendIn">Send in:</span>
+        <button data-inj="helmet" data-i18n="injHelmet">Rider without helmet</button>
+        <button data-inj="wrong" data-i18n="injWrong">Wrong-side bike</button>
+        <button data-inj="runner" data-i18n="injRunner">Red-light runner</button>
+        <button data-inj="dirty" data-i18n="injDirty">Muddy plate</button>
+      </div>
+    </div>
+    <aside class="card">
+      <div class="kpis">
+        <div class="kpi"><b id="kTracked">0</b><span data-i18n="kTracked">vehicles tracked</span></div>
+        <div class="kpi red"><b id="kChallans">0</b><span data-i18n="kChallans">e-challans issued</span></div>
+        <div class="kpi"><b id="kFines">₹0</b><span data-i18n="kFines">fines raised</span></div>
+        <div class="kpi"><b id="kReview">0</b><span data-i18n="kReview">waiting for review</span></div>
+      </div>
+      <h2 data-i18n="challans">Challans</h2>
+      <ol id="feed"></ol>
+      <p class="muted" id="feedEmpty" data-i18n="feedEmpty">Challans appear here as violations are confirmed.</p>
+    </aside>
+  </div>
+
+  <div class="pipe" id="pipe"></div>
+
+  <div class="lower">
+    <div class="card" id="detail">
+      <h2 data-i18n="detailH">Challan detail</h2>
+      <p class="muted" id="dEmpty" data-i18n="dEmpty">Pick a challan to see the evidence and the two notices the system sends.</p>
+      <div id="dBody" hidden>
+        <div style="display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:14px;margin-top:10px">
+          <img id="dImg" alt="Evidence snapshot" style="width:100%;border-radius:8px">
+          <div id="dMeta"></div>
+        </div>
+        <div class="tabs"><button id="tOwner" class="on" data-i18n="tOwner">Owner notice</button><button id="tAuth" data-i18n="tAuth">Authority notice</button><button id="copy">Copy</button></div>
+        <pre id="dText"></pre>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="byRule">Violations by rule</h2>
+      <div id="bars"></div>
+      <h2 style="margin-top:18px" data-i18n="rqH">Manual review queue</h2>
+      <p class="muted" data-i18n="rqP">Unreadable plates and plates missing from the vehicle database wait here instead of being dropped. Type the correct plate to issue the challan.</p>
+      <div id="rq"></div>
+    </div>
+  </div>
+  <p class="note" data-i18n="detNote">Simulation in the browser: vehicles, owners and plates are sample data and no email is sent. The Python pipeline in the repo runs the same rules (ByteTrack IDs, plate voting, stop line, review queue) on real video with YOLOv8 and EasyOCR.</p>
+</section>
+
+<!-- ================= SIGNALS ================= -->
+<section id="v-signals" class="view">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:end">
+      <div><h2 data-i18n="sigH">Same traffic, two controllers</h2><p class="muted" style="margin:6px 0 0" data-i18n="sigP">Both junctions get identical traffic. Left: an ordinary fixed 30-second timer. Right: the smart controller, which counts the queues from the cameras, serves the longest one, ends green once it clears, gives ambulances a green corridor and serves pedestrians on request.</p></div>
+      <div style="text-align:right"><div class="big" id="saving">–</div><span class="muted" data-i18n="lessWait">less waiting with the smart controller</span></div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div><h3 data-i18n="fixedT">Fixed timer</h3><canvas id="jf" class="jc"></canvas></div>
+      <div><h3 data-i18n="smartC">Smart controller</h3><canvas id="ja" class="jc"></canvas></div>
+    </div>
+    <div class="ctrls">
+      <button data-pre="rush" data-i18n="preRush">Morning rush (north heavy)</button>
+      <button data-pre="even" data-i18n="preEven">Balanced</button>
+      <button data-pre="event" data-i18n="preEvent">Stadium event (east surge)</button>
+      <button id="dayBtn" class="hot">Play a full day</button>
+      <button id="sReset" data-i18n="reset">Reset</button>
+      <span class="muted" id="sClock"></span>
+    </div>
+    <div class="sliders" id="sl"></div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2 data-i18n="tryH">Try a situation</h2>
+    <div class="ctrls">
+      <label for="evAp"><span data-i18n="road">Road</span> <select id="evAp"><option value="0" data-i18n="ap0">North</option><option value="1" selected data-i18n="ap1">East</option><option value="2" data-i18n="ap2">South</option><option value="3" data-i18n="ap3">West</option></select></label>
+      <button id="evAmb" data-i18n="evAmb">Send an ambulance</button>
+      <button id="evPed" data-i18n="evPed">Pedestrian presses crossing button</button>
+      <button id="evAcc">Accident blocks a lane</button>
+    </div>
+    <ol id="evLog" class="clist" style="margin-top:10px"></ol>
+  </div>
+
+  <div class="card cmp" style="margin-top:18px">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:end">
+      <div><h2 data-i18n="gwH">Green wave along one road</h2><p class="muted" style="margin:6px 0 0" data-i18n="gwP">Four signals on the main road from Charbagh to Gomti Nagar (schematic, not to scale). Cars drive at about 40 km/h. Compare signals that each run on their own with signals timed as a green wave.</p></div>
+      <div class="tabs" style="margin:0"><button id="gwInd" class="on" data-i18n="gwInd">Independent signals</button><button id="gwWave" data-i18n="gwWave">Green wave</button></div>
+    </div>
+    <canvas id="gw" aria-label="Corridor of four signals with cars driving along the main road" data-i18n-al="gwAl"></canvas>
+    <div class="two" style="margin-top:14px">
+      <div>
+        <div class="kpis" style="margin:0">
+          <div class="kpi"><b id="gwStops">–</b><span data-i18n="gwStopsL">average stops per car</span></div>
+          <div class="kpi"><b id="gwTime">–</b><span data-i18n="gwTimeL">average time across the corridor</span></div>
+        </div>
+        <p class="muted" id="gwN" style="margin:8px 0 0"></p>
+        <p style="margin:10px 0 0" data-i18n="gwWhy">In a green wave each signal turns green a little later than the one before it: <b>offset = distance ÷ speed</b>. A group of cars that gets a green at the first junction keeps meeting green all the way down the road, so it hardly ever stops.</p>
+      </div>
+      <div id="gwBars"></div>
+    </div>
+    <p class="note" data-i18n="gwNote">Model: one lane eastbound, 1.6 km, cars at 40 km/h (11 m/s). Main road gets 44% green, then 3 s amber. Independent: each signal keeps its own cycle (42 to 60 s) from a random start. Green wave: all four share one 50 s cycle (22 s green, 3 s amber, 25 s red), shifted along the road. Runs at 4× real time; averages are over the last 60 cars that drove the whole way in one mode.</p>
+  </div>
+
+  <div class="lower" style="margin-top:18px">
+    <div class="card cmp">
+      <h2 data-i18n="resH">Results so far</h2>
+      <div id="cmp"></div>
+      <div id="eco" class="eco"></div>
+      <p class="note" data-i18n="sigNote">Model: each road has two lanes and lets one vehicle through per second of green (half that with a blocked lane), 3-second amber, 12-second pedestrian walk. Arrivals are random at the rates set above. Runs at 10× real time. Fuel uses a rough figure of about 0.8 litres an hour for an idling vehicle.</p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="lastH">Last green phases</h2>
+      <p class="muted" data-i18n="lastP">Width is how long each road got green. The fixed timer gives every road 30 s whether anyone is waiting or not.</p>
+      <h3 style="margin-top:10px" data-i18n="fixedT">Fixed timer</h3><div id="plF" class="pl"></div>
+      <h3 style="margin-top:12px" data-i18n="smartC">Smart controller</h3><div id="plA" class="pl"></div>
+      <div id="dayBox" hidden>
+        <h2 style="margin-top:18px" data-i18n="hourH">Average wait by hour</h2>
+        <p class="muted" data-i18n="hourP">Grey is the fixed timer, green the smart controller. Rush hours are where the smart controller saves the most.</p>
+        <div id="dayChart" class="dc"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOS ================= -->
+<section id="v-sos" class="view">
+  <div class="grid">
+    <div class="card">
+      <div class="camhead"><span data-i18n="mapHead">Police zones, safety scores and patrol units (schematic, not to scale)</span><span id="sosState" class="pill">Monitoring</span></div>
+      <div class="ctrls" style="margin:0 0 10px">
+        <button id="tNight" class="on" data-i18n="night">Night</button><button id="tDay" data-i18n="day">Day</button>
+        <span class="muted" data-i18n="legend">Zone colour = safety score: <b style="color:var(--grn)">safer</b> · <b style="color:var(--yel)">take care</b> · <b style="color:var(--red)">avoid alone</b></span>
+      </div>
+      <svg id="map" viewBox="0 0 640 470" role="img" aria-label="Schematic map of police zones with safety scores, safe places and patrol units"></svg>
+      <h3 style="margin-top:14px" data-i18n="routeH">Plan a safe route</h3>
+      <div class="ctrls">
+        <label for="rFrom"><span data-i18n="from">From</span> <select id="rFrom"></select></label>
+        <label for="rTo"><span data-i18n="to">To</span> <select id="rTo"></select></label>
+        <button id="rSafe" class="on" data-i18n="safest">Safest</button><button id="rFast" data-i18n="shortest">Shortest</button>
+        <button id="tripBtn" class="hot" data-i18n="tripBtn">Start trip</button>
+      </div>
+      <p id="rInfo" class="muted" style="margin:8px 0 0"></p>
+      <div class="ctrls" id="tripCtl" hidden>
+        <span class="muted" data-i18n="tripTest">Test the trip guard:</span>
+        <button id="simStop" data-i18n="simStop">Stop unexpectedly</button><button id="simOff" data-i18n="simOff">Go off route</button><button id="tripEnd" data-i18n="tripEnd">End trip</button>
+      </div>
+      <div id="okBox" class="okbox" hidden><b data-i18n="okQ">Are you OK?</b> <span id="okTxt"></span><button id="okYes" data-i18n="okYes">Yes, I'm OK</button></div>
+    </div>
+
+    <aside class="card">
+      <label class="muted" for="where" data-i18n="where">Current location</label>
+      <select id="where" style="width:100%;margin-top:4px"></select>
+      <button class="sos" id="sosBtn" aria-label="Hold for SOS" data-i18n-al="sosAl"><span class="ring"></span>SOS<small data-i18n="sosHold">hold 1.5 s</small></button>
+      <div class="ctrls" style="justify-content:center">
+        <button id="sirenBtn" class="on">Loud siren on</button>
+        <button id="silentBtn" data-i18n="silent">Silent SOS</button>
+        <button id="fakeBtn" data-i18n="fakeBtn">Fake call</button>
+      </div>
+      <div id="pinBox" class="ctrls" hidden style="justify-content:center">
+        <input id="pin" type="text" inputmode="numeric" maxlength="4" placeholder="Safety PIN" aria-label="Safety PIN" data-i18n-ph="pinPh" data-i18n-al="pinPh" style="width:130px">
+        <button id="safe" data-i18n="safe">I'm safe, cancel</button>
+        <span class="muted" id="pinMsg">Demo PIN 1234. Cancelling needs the PIN, so nobody else can switch the alert off.</span>
+      </div>
+      <div class="ctrls" style="justify-content:center">
+        <select id="ci" aria-label="Check-in timer" data-i18n-al="ciAl"><option value="30" data-i18n="ci30">Check-in in 30 s</option><option value="120" data-i18n="ci120">in 2 min</option><option value="300" data-i18n="ci300">in 5 min</option></select>
+        <button id="ciBtn">Start check-in</button>
+      </div>
+      <p class="muted" id="ciTxt" style="text-align:center">If a check-in timer runs out without a tap, SOS fires on its own.</p>
+      <ol id="tl"></ol>
+      <h3 style="margin-top:14px" data-i18n="contactsH">Trusted contacts</h3>
+      <ul id="contacts" class="clist"></ul>
+      <form id="cForm" class="ctrls">
+        <input id="cName" type="text" placeholder="Name" aria-label="Contact name" data-i18n-ph="cName" data-i18n-al="cNameAl" style="flex:1 1 110px">
+        <input id="cPhone" type="text" placeholder="Phone" aria-label="Contact phone" data-i18n-ph="cPhone" data-i18n-al="cPhoneAl" style="flex:1 1 110px">
+        <button data-i18n="add">Add</button>
+      </form>
+      <div class="help">
+        <div><b>112</b><span class="muted" data-i18n="h112">National emergency</span></div>
+        <div><b>1091</b><span class="muted" data-i18n="h1091">Women helpline (police)</span></div>
+        <div><b>181</b><span class="muted" data-i18n="h181">Women helpline</span></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="lower" style="margin-top:18px">
+    <div class="card">
+      <h2 data-i18n="repH">Report an unsafe spot</h2>
+      <p class="muted" data-i18n="repP">Reports lower a zone's safety score, so routes avoid it and patrols are sent there more often.</p>
+      <form id="repForm" class="ctrls">
+        <select id="repZone" aria-label="Zone" data-i18n-al="zoneAl"></select>
+        <select id="repType" aria-label="Problem" data-i18n-al="probAl"><option value="Poor street lighting" data-i18n="rt0">Poor street lighting</option><option value="Harassment" data-i18n="rt1">Harassment</option><option value="Someone following" data-i18n="rt2">Someone following</option><option value="Deserted stretch" data-i18n="rt3">Deserted stretch</option><option value="Unsafe bus or auto stand" data-i18n="rt4">Unsafe bus or auto stand</option></select>
+        <button class="hot" data-i18n="report">Report</button>
+      </form>
+      <ul id="reps" class="clist" style="margin-top:10px"></ul>
+    </div>
+    <div class="card">
+      <h2 data-i18n="havH">Safe places near you</h2>
+      <p class="muted" data-i18n="havP">Open around the clock. During an SOS the nearest one is sent to you and your contacts.</p>
+      <ul id="havens" class="clist"></ul>
+    </div>
+  </div>
+  <p class="note" data-i18n="sosNote">Simulation: scores, reports, places and contacts are sample data, and no call, SMS or alert is really sent. In a real emergency call 112.</p>
+
+  <div id="fake" class="fake" hidden role="dialog" aria-label="Incoming call" data-i18n-al="fkAl">
+    <div class="fk">
+      <span class="muted" id="fkState">Incoming call…</span>
+      <div class="fkAv">M</div>
+      <h2 data-i18n="mom">Mom</h2>
+      <p class="muted" id="fkSub">mobile</p>
+      <div class="ctrls" style="justify-content:center">
+        <button id="fkNo" class="hot">Decline</button><button id="fkYes" style="background:var(--grn);color:#08130c;border-color:var(--grn);font-weight:600" data-i18n="answer">Answer</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div></main>
+
+<footer class="band"><div class="wrap">
+  <span data-i18n="foot">Prototype of the Tech Vanguard project. Code:</span>
+  <a href="https://github.com/pawankushwahh/Traffic-management-and-women-safety" data-i18n="footDet">violation detection</a> ·
+  <a href="https://github.com/pawankushwahh/Signal_Automation" data-i18n="footSig">signal automation</a> ·
+  <a href="https://github.com/RAVI-RAJPUT-UMATH/Women_Safety" data-i18n="footSos">women safety SOS</a>.
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const R=Math.random, pick=a=>a[Math.floor(R()*a.length)], clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C={red:'#ff4136',yel:'#ffc928',grn:'#2fd36e',ink:'#eef1f4',mute:'#a3acb6',blue:'#4c9bff'};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+let RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+
+/* ---------- language (English / हिंदी) ---------- */
+let lang=store.get('sj-lang','en')==='hi'?'hi':'en';
+const tr=(en,hi)=>lang==='hi'?hi:en, trm=(m,s)=>lang==='hi'&&m[s]||s;
+const HI={hSub:'Tech Vanguard · यातायात प्रबंधन और महिला सुरक्षा',hTitle:'हज़रतगंज स्मार्ट चौराहा',navAl:'मॉड्यूल',
+  navDet:'उल्लंघन पहचान',navSig:'सिग्नल समय',navSos:'महिला सुरक्षा SOS',
+  camNb:'उत्तर की ओर जाने वाला रास्ता',cvAl:'ऊपर से ट्रैफ़िक कैमरे का सिमुलेशन, पहचान बॉक्स के साथ',speedAl:'गति',speed1:'1× गति',traffic:'ट्रैफ़िक',forceRed:'लाल बत्ती करें',
+  sendIn:'भेजें:',injHelmet:'बिना हेलमेट सवार',injWrong:'गलत दिशा में बाइक',injRunner:'लाल बत्ती तोड़ने वाला',injDirty:'कीचड़ लगी प्लेट',
+  kTracked:'ट्रैक किए गए वाहन',kChallans:'जारी ई-चालान',kFines:'लगाया गया जुर्माना',kReview:'जाँच के लिए बाकी',
+  challans:'चालान',feedEmpty:'उल्लंघन पक्का होते ही चालान यहाँ दिखेंगे।',detailH:'चालान का विवरण',
+  dEmpty:'सबूत और सिस्टम के भेजे दोनों नोटिस देखने के लिए कोई चालान चुनें।',tOwner:'मालिक को नोटिस',tAuth:'पुलिस को नोटिस',
+  byRule:'नियम के हिसाब से उल्लंघन',rqH:'मैन्युअल जाँच की कतार',
+  rqP:'जो प्लेटें पढ़ी नहीं जा सकीं या वाहन डेटाबेस में नहीं मिलीं, वे छोड़ी नहीं जातीं, यहाँ रुकती हैं। चालान जारी करने के लिए सही प्लेट लिखें।',
+  detNote:'ब्राउज़र में सिमुलेशन: वाहन, मालिक और प्लेटें नमूना डेटा हैं और कोई ईमेल नहीं भेजा जाता। रिपॉज़िटरी की Python पाइपलाइन असली वीडियो पर YOLOv8 और EasyOCR से यही नियम (ByteTrack ID, प्लेट वोटिंग, स्टॉप लाइन, जाँच कतार) चलाती है।',
+  sigH:'एक जैसा ट्रैफ़िक, दो कंट्रोलर',
+  sigP:'दोनों चौराहों पर बिल्कुल एक जैसा ट्रैफ़िक आता है। बाएँ: साधारण 30 सेकंड का फ़िक्स्ड टाइमर। दाएँ: स्मार्ट कंट्रोलर, जो कैमरों से कतारें गिनता है, सबसे लंबी कतार को पहले छोड़ता है, कतार खाली होते ही हरी बत्ती ख़त्म करता है, एम्बुलेंस को ग्रीन कॉरिडोर देता है और बटन दबाने पर पैदल यात्रियों को रास्ता देता है।',
+  lessWait:'स्मार्ट कंट्रोलर से कम इंतज़ार',fixedT:'फ़िक्स्ड टाइमर',smartC:'स्मार्ट कंट्रोलर',
+  preRush:'सुबह की भीड़ (उत्तर से ज़्यादा)',preEven:'संतुलित',preEvent:'स्टेडियम कार्यक्रम (पूर्व से भीड़)',reset:'रीसेट',
+  tryH:'कोई स्थिति आज़माएँ',road:'सड़क',ap0:'उत्तर',ap1:'पूर्व',ap2:'दक्षिण',ap3:'पश्चिम',vpm:'वाहन/मिनट',
+  evAmb:'एम्बुलेंस भेजें',evPed:'पैदल यात्री क्रॉसिंग बटन दबाए',
+  gwH:'एक सड़क पर ग्रीन वेव',gwP:'चारबाग से गोमती नगर तक मुख्य सड़क पर चार सिग्नल (नक्शा पैमाने पर नहीं)। गाड़ियाँ लगभग 40 km/h से चलती हैं। अपने-अपने हिसाब से चलने वाले सिग्नलों की तुलना ग्रीन वेव पर तालमेल वाले सिग्नलों से करें।',
+  gwInd:'अलग-अलग सिग्नल',gwWave:'ग्रीन वेव',gwAl:'मुख्य सड़क पर चार सिग्नल और चलती गाड़ियाँ',
+  gwStopsL:'प्रति गाड़ी औसत ठहराव',gwTimeL:'पूरी सड़क पार करने का औसत समय',
+  gwWhy:'ग्रीन वेव में हर सिग्नल पिछले सिग्नल से थोड़ी देर बाद हरा होता है: <b>ऑफ़सेट = दूरी ÷ गति</b>। जो गाड़ियाँ पहले चौराहे पर हरी बत्ती पकड़ लेती हैं, उन्हें आगे भी हर चौराहे पर हरी बत्ती मिलती रहती है, इसलिए वे लगभग कभी नहीं रुकतीं।',
+  gwNote:'मॉडल: पूर्व की ओर एक लेन, 1.6 km, गाड़ियाँ 40 km/h (11 m/s) पर। मुख्य सड़क को 44% समय हरी बत्ती, फिर 3 s पीली। अलग-अलग: हर सिग्नल का अपना चक्र (42 से 60 s) है, जो किसी भी समय से शुरू होता है। ग्रीन वेव: चारों का एक ही 50 s का चक्र (22 s हरा, 3 s पीला, 25 s लाल), सड़क के साथ खिसका हुआ। असली समय से 4 गुना तेज़; औसत उन आख़िरी 60 गाड़ियों का है जिन्होंने पूरी सड़क एक ही मोड में पार की।',
+  resH:'अब तक के नतीजे',
+  sigNote:'मॉडल: हर सड़क पर दो लेन हैं और हरी बत्ती के हर सेकंड में एक वाहन निकलता है (एक लेन बंद हो तो आधा), 3 सेकंड पीली बत्ती, पैदल पार करने के लिए 12 सेकंड। वाहन ऊपर तय की गई दर पर बेतरतीब आते हैं। असली समय से 10 गुना तेज़ चलता है। ईंधन का मोटा अनुमान: खड़ा चालू वाहन लगभग 0.8 लीटर प्रति घंटा।',
+  lastH:'पिछली हरी बत्तियाँ',lastP:'चौड़ाई बताती है कि किस सड़क को कितनी देर हरी बत्ती मिली। फ़िक्स्ड टाइमर हर सड़क को 30 s देता है, चाहे कोई इंतज़ार कर रहा हो या नहीं।',
+  hourH:'हर घंटे का औसत इंतज़ार',hourP:'ग्रे फ़िक्स्ड टाइमर है, हरा स्मार्ट कंट्रोलर। भीड़ के घंटों में स्मार्ट कंट्रोलर सबसे ज़्यादा समय बचाता है।',
+  mapHead:'पुलिस ज़ोन, सुरक्षा स्कोर और गश्ती गाड़ियाँ (नक्शा पैमाने पर नहीं)',night:'रात',day:'दिन',
+  legend:'ज़ोन का रंग = सुरक्षा स्कोर: <b style="color:var(--grn)">सुरक्षित</b> · <b style="color:var(--yel)">सावधान रहें</b> · <b style="color:var(--red)">अकेले न जाएँ</b>',
+  routeH:'सुरक्षित रास्ता चुनें',from:'कहाँ से',to:'कहाँ तक',safest:'सबसे सुरक्षित',shortest:'सबसे छोटा',tripBtn:'यात्रा शुरू करें',
+  tripTest:'ट्रिप गार्ड आज़माएँ:',simStop:'अचानक रुकें',simOff:'रास्ते से हटें',tripEnd:'यात्रा ख़त्म करें',
+  okQ:'क्या आप ठीक हैं?',okYes:'हाँ, मैं ठीक हूँ',where:'अभी आप कहाँ हैं',sosAl:'SOS के लिए दबाए रखें',sosHold:'1.5 s दबाए रखें',
+  silent:'साइलेंट SOS',fakeBtn:'नकली कॉल',pinPh:'सुरक्षा PIN',safe:'मैं सुरक्षित हूँ, रद्द करें',
+  ciAl:'चेक-इन टाइमर',ci30:'30 s में चेक-इन',ci120:'2 मिनट में',ci300:'5 मिनट में',
+  contactsH:'भरोसेमंद लोग',cName:'नाम',cNameAl:'संपर्क का नाम',cPhone:'फ़ोन',cPhoneAl:'संपर्क का फ़ोन',add:'जोड़ें',
+  h112:'राष्ट्रीय आपातकालीन नंबर',h1091:'महिला हेल्पलाइन (पुलिस)',h181:'महिला हेल्पलाइन',
+  repH:'असुरक्षित जगह की सूचना दें',repP:'सूचना मिलने पर ज़ोन का सुरक्षा स्कोर घटता है, जिससे रास्ते उससे बचते हैं और वहाँ गश्त ज़्यादा भेजी जाती है।',
+  zoneAl:'ज़ोन',probAl:'समस्या',rt0:'सड़क पर कम रोशनी',rt1:'छेड़छाड़',rt2:'कोई पीछा कर रहा है',rt3:'सुनसान रास्ता',rt4:'असुरक्षित बस या ऑटो स्टैंड',report:'सूचना दें',
+  havH:'आपके पास सुरक्षित जगहें',havP:'चौबीसों घंटे खुली। SOS के समय सबसे पास वाली जगह आपको और आपके भरोसेमंद लोगों को भेजी जाती है।',
+  sosNote:'सिमुलेशन: स्कोर, सूचनाएँ, जगहें और संपर्क नमूना डेटा हैं, और कोई कॉल, SMS या अलर्ट सच में नहीं भेजा जाता। असली आपात स्थिति में 112 पर कॉल करें।',
+  fkAl:'आने वाली कॉल',mom:'माँ',answer:'उठाएँ',
+  foot:'Tech Vanguard प्रोजेक्ट का प्रोटोटाइप। कोड:',footDet:'उल्लंघन पहचान',footSig:'सिग्नल ऑटोमेशन',footSos:'महिला सुरक्षा SOS'};
+const VT={'No Helmet':'बिना हेलमेट','Wrong Side':'गलत दिशा','Signal Jump':'लाल बत्ती पार'};
+const RSN={'plate not readable':'प्लेट पढ़ी नहीं जा सकी','plate not in vehicle database':'प्लेट वाहन डेटाबेस में नहीं'};
+const REPT={'Poor street lighting':'सड़क पर कम रोशनी','Harassment':'छेड़छाड़','Someone following':'कोई पीछा कर रहा है','Deserted stretch':'सुनसान रास्ता','Unsafe bus or auto stand':'असुरक्षित बस या ऑटो स्टैंड'};
+const HTY={Police:'पुलिस',Hospital:'अस्पताल','Help desk':'हेल्प डेस्क',Pharmacy:'फ़ार्मेसी',Metro:'मेट्रो'};
+const EN={};
+function applyLang(){
+  document.documentElement.lang=lang;
+  $$('[data-i18n]').forEach(e=>{const k=e.dataset.i18n;if(!('h:'+k in EN))EN['h:'+k]=e.innerHTML;e.innerHTML=lang==='hi'&&HI[k]||EN['h:'+k];});
+  $$('[data-i18n-ph]').forEach(e=>{const k=e.dataset.i18nPh;if(!('p:'+k in EN))EN['p:'+k]=e.placeholder;e.placeholder=lang==='hi'&&HI[k]||EN['p:'+k];});
+  $$('[data-i18n-al]').forEach(e=>{const k=e.dataset.i18nAl;if(!('a:'+k in EN))EN['a:'+k]=e.getAttribute('aria-label');e.setAttribute('aria-label',lang==='hi'&&HI[k]||EN['a:'+k]);});
+  relabel();}
+
+/* ---------- routing ---------- */
+const views=['detect','signals','sos'];
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'detect';
+  views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+  $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  window.dispatchEvent(new Event('resize'));}
+window.addEventListener('hashchange',route);
+
+/* =====================================================
+   1. VIOLATION DETECTION
+   ===================================================== */
+const FINES={'No Helmet':500,'Wrong Side':1000,'Signal Jump':1500};
+const OWNERS=['Aditya Mishra','Sneha Gupta','Mohit Srivastava','Ritu Pandey','Sanjay Kumar','Deepika Singh','Alok Yadav','Kavita Sharma','Rajat Kapoor','Preeti Verma','Vivek Singh','Anjali Gupta','Rohit Kumar','Shweta Tiwari','Ankit Mishra','Nisha Patel'];
+const AREAS=['Indira Nagar','Gomti Nagar','Hazratganj','Aliganj','Mahanagar','Alambagh'];
+const DB=new Map();
+const L='ABCDEFGHJKLMNPRSTUVWXYZ';
+function newPlate(){return 'UP32'+L[Math.floor(R()*L.length)]+L[Math.floor(R()*L.length)]+String(Math.floor(R()*9000)+1000);}
+const CONF={'0':'O','O':'0','1':'I','I':'1','5':'S','S':'5','8':'B','B':'8','2':'Z','Z':'2','A':'4','4':'A','6':'G','G':'6'};
+function corrupt(p,n){let a=[...p];for(let k=0;k<n;k++){const i=Math.floor(R()*a.length);a[i]=CONF[a[i]]||pick([...'0123456789'+L]);}return a.join('');}
+const TYPES={car:{w:.62,l:1.15,v:[80,110],cols:['#d9dde2','#c0392b','#2c3e50','#7f8c8d','#2e6fb7','#f1f1f1']},
+  bike:{w:.26,l:.72,v:[85,120],cols:['#222','#8e44ad','#c0392b','#2c3e50']},
+  auto:{w:.5,l:.85,v:[60,80],cols:['#f2c418']},
+  bus:{w:.78,l:2.5,v:[55,70],cols:['#1f6fb2','#c0392b']},
+  truck:{w:.78,l:2.0,v:[50,65],cols:['#b5651d','#5d6d7e']}};
+const WEIGHTS=[['car',.45],['bike',.3],['auto',.1],['bus',.07],['truck',.08]];
+const S={t:0,run:true,speed:1,vehicles:[],nextId:1,challans:[],review:[],sel:null,tab:'owner',
+  sig:{st:'green',rem:9},forceRed:false,spawnT:[0,0,0,0],count:{tracked:0,ocr:0,flag:0,ch:0,sent:0},byType:{},snaps:[]};
+const SIGDUR={green:9,yellow:2.5,red:8};
+const cv=$('#cv'),cx=cv.getContext('2d');let W=0,H=0,dpr=1;
+function geo(){const rw=Math.min(W*.78,460);const left=(W-rw)/2;return{rw,left,lw:rw/4,mid:W/2,stop:H*.6};}
+function laneX(i){const g=geo();return g.left+g.lw*(i+.5);}
+function resize(){const r=cv.getBoundingClientRect();if(!r.width)return;const oh=H;dpr=devicePixelRatio||1;W=r.width;H=r.height;
+  const nw=Math.round(W*dpr),nh=Math.round(H*dpr);if(cv.width===nw&&cv.height===nh)return; // resizing clears the canvas, so only when needed
+  cv.width=nw;cv.height=nh;if(oh&&oh!==H)S.vehicles.forEach(v=>v.y*=H/oh);if(typeof drawScene==='function')drawScene();}
+const roC=new ResizeObserver(resize);roC.observe(cv);
+
+function makeVehicle(opt={}){
+  let type=opt.type;if(!type){let r=R();for(const[k,w]of WEIGHTS){if((r-=w)<0){type=k;break;}}type=type||'car';}
+  const T=TYPES[type],g=geo();
+  const lane=opt.lane??Math.floor(R()*4);
+  const wrong=!!opt.wrong, dir=(lane<2)!==wrong?'up':'down';
+  const len=T.l*g.lw,wid=T.w*g.lw;
+  const v={id:S.nextId++,type,lane,x:laneX(lane),dir,len,wid,col:pick(T.cols),vmax:T.v[0]+R()*(T.v[1]-T.v[0]),speed:0,
+    y:dir==='down'?-len:H+len,plate:newPlate(),dirty:!!opt.dirty||R()<.06,helmet:type!=='bike'?true:(opt.helmet===false?false:R()>.22),
+    runner:!!opt.runner||(dir==='down'&&!wrong&&R()<.05),wrong,conf:(.82+R()*.16).toFixed(2),
+    votes:{},ocrTick:0,hist:[],strikes:{},recorded:new Set(),pending:{},flags:[],go:false,squeeze:0,seen:false};
+  v.speed=v.vmax*.8;
+  if(R()<.9||opt.inDb){DB.set(v.plate,{name:pick(OWNERS),area:pick(AREAS)});}
+  return v;}
+function laneFree(v){return !S.vehicles.some(o=>o.lane===v.lane&&o.dir===v.dir&&Math.abs(o.y-v.y)<(o.len+v.len)/2+20);}
+function spawn(opt){const v=makeVehicle(opt);if(opt&&opt.force||laneFree(v)){S.vehicles.push(v);return v;}S.nextId--;return null;}
+
+function inject(kind){
+  if(kind==='helmet')spawn({type:'bike',helmet:false,lane:2+Math.floor(R()*2),force:true,inDb:true});
+  if(kind==='wrong')spawn({type:'bike',wrong:true,lane:3,force:true,inDb:true});
+  if(kind==='dirty')spawn({type:'bike',helmet:false,dirty:true,lane:3,force:true});
+  if(kind==='runner'){const v=spawn({type:'car',runner:true,lane:2,force:true,inDb:true});
+    if(v){const g=geo();const tArr=(g.stop+v.len)/v.vmax;if(S.sig.st==='green')S.sig.rem=Math.max(.3,tArr-SIGDUR.yellow-.6);else if(S.sig.st==='red')S.sig.rem=Math.max(S.sig.rem,tArr+.5);}}
+}
+
+function step(dt){
+  S.t+=dt;const g=geo();
+  // signal
+  if(S.forceRed){S.sig.st='red';S.sig.rem=SIGDUR.red;}
+  else{S.sig.rem-=dt;if(S.sig.rem<=0){S.sig.st={green:'yellow',yellow:'red',red:'green'}[S.sig.st];S.sig.rem=SIGDUR[S.sig.st];}}
+  // spawning
+  const rate=+$('#dens').value/60;
+  for(let i=0;i<4;i++){S.spawnT[i]-=dt;if(S.spawnT[i]<=0){S.spawnT[i]=(-Math.log(R()))/(rate/4*1.0)+.4;spawn({lane:i});}}
+  // movement
+  for(const v of S.vehicles){
+    const sgn=v.dir==='down'?1:-1;
+    let allowed=Infinity;
+    for(const o of S.vehicles){if(o===v||o.dir!==v.dir)continue;
+      if(Math.abs(o.x-v.x)>(o.wid+v.wid)/2+4)continue;
+      const d=(o.y-v.y)*sgn;if(d>0)allowed=Math.min(allowed,d-(o.len+v.len)/2-10);}
+    if(v.dir==='down'&&!v.wrong){const front=v.y+v.len/2;
+      if(front>g.stop)v.go=false;
+      else if(S.sig.st!=='green'&&!v.runner&&!v.go){const dist=g.stop-front;
+        if(S.sig.st==='yellow'&&dist<v.speed*.35)v.go=true;else allowed=Math.min(allowed,dist-2);}}
+    const target=allowed===Infinity?v.vmax:clamp(allowed*2.2,0,v.vmax);
+    v.speed+=clamp(target-v.speed,-260*dt,90*dt);
+    const mv=Math.max(0,Math.min(v.speed*dt,allowed===Infinity?1e9:Math.max(0,allowed)));
+    v.y+=mv*sgn;
+    // squeeze past opposing traffic in the same lane
+    let sq=0;for(const o of S.vehicles){if(o!==v&&o.dir!==v.dir&&o.lane===v.lane&&Math.abs(o.y-v.y)<(o.len+v.len)/2+40)sq=v.wrong?1:-1;}
+    v.squeeze+=(sq-v.squeeze)*Math.min(1,dt*4);
+    v.x=laneX(v.lane)+v.squeeze*g.lw*.33;
+  }
+  // exits
+  S.vehicles=S.vehicles.filter(v=>{const out=v.dir==='down'?v.y-v.len/2>H+10:v.y+v.len/2<-10;if(out)flush(v);return !out;});
+}
+
+/* detection runs at 10 Hz, like a model on every 3rd frame */
+let detAcc=0;
+function detect(){
+  const g=geo();
+  for(const v of S.vehicles){
+    const vis=v.y+v.len/2>0&&v.y-v.len/2<H;if(!vis)continue;
+    if(!v.seen){v.seen=true;S.count.tracked++;}
+    const prev=v.hist.length?v.hist[v.hist.length-1]:null;v.hist.push(v.y);if(v.hist.length>8)v.hist.shift();
+    // OCR every 5 ticks while plate uncertain
+    if(!plateOf(v)&&++v.ocrTick%5===1&&v.y>H*.12&&v.y<H*.95){S.count.ocr++;
+      const r=R()<(v.dirty?.2:.72)?v.plate:corrupt(v.plate,v.dirty?2:1);v.votes[r]=(v.votes[r]||0)+1;}
+    // rules
+    const f=[];const dy=v.hist.length>=6?v.hist[v.hist.length-1]-v.hist[0]:0;
+    const dirSeen=dy>12?'down':dy<-12?'up':null, expected=v.x<g.mid?'up':'down';
+    if(dirSeen&&dirSeen!==expected)f.push('Wrong Side');
+    if(prev!==null&&prev<g.stop&&v.y>=g.stop&&S.sig.st==='red'&&dirSeen!=='up')f.push('Signal Jump');
+    if(v.type==='bike'&&!v.helmet&&v.y>H*.1&&v.y<H*.9)f.push('No Helmet');
+    v.flags=f.length?f:(v.flags.includes('Signal Jump')&&S.t-v.sjT<1.2?['Signal Jump']:[]);
+    if(f.includes('Signal Jump'))v.sjT=S.t;
+    for(const t of f)strike(v,t);
+  }
+}
+function plateOf(v){let best=null,n=0;for(const k in v.votes)if(v.votes[k]>n){n=v.votes[k];best=k;}return n>=3?best:null;}
+function guessOf(v){let best=null,n=0;for(const k in v.votes)if(v.votes[k]>n){n=v.votes[k];best=k;}return best?[best,n]:null;}
+function strike(v,t){if(v.recorded.has(t))return;v.strikes[t]=(v.strikes[t]||0)+1;
+  if(v.strikes[t]===1){S.count.flag++;flash(3);}
+  if(v.strikes[t]<(t==='Signal Jump'?1:5))return;
+  v.recorded.add(t);v.pending[t]=true;S.snaps.push({v,t});}
+function flush(v){if(S.snaps.some(s=>s.v===v)){drawScene();takeSnaps();}for(const t in v.pending)finalize(v,t,null);v.pending={};}
+function finalize(v,t,snap){
+  if(!v.pending[t])return;
+  if(snap)v['snap_'+t]=snap;
+  const p=plateOf(v);
+  if(!p&&v.y>-v.len&&v.y<H+v.len&&snap)return; // still on screen: wait for plate
+  delete v.pending[t];
+  const img=v['snap_'+t]||'';
+  if(!p){addReview(guessOf(v)?.[0]||'',t,'plate not readable',img);return;}
+  issue(p,t,img);
+}
+function issue(plate,t,img){
+  if(!DB.has(plate)){addReview(plate,t,'plate not in vehicle database',img);return;}
+  const o=DB.get(plate);const now=new Date();
+  const c={id:Math.random().toString(16).slice(2,12),plate,type:t,fine:FINES[t],time:fmt(now),img,owner:o,status:'sending'};
+  S.challans.unshift(c);S.count.ch++;S.byType[t]=(S.byType[t]||0)+1;flash(4);
+  setTimeout(()=>{c.status='notified';S.count.sent++;flash(5);renderSide();},1400);
+  if(!S.sel)S.sel=c.id;
+  renderSide();
+}
+function addReview(guess,t,reason,img){S.review.unshift({id:S.nextId++,guess,type:t,reason,img});renderSide();}
+const pad=n=>String(n).padStart(2,'0');
+function fmt(d){return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;}
+
+/* re-check pending violations once a plate firms up */
+function settle(){for(const v of S.vehicles)for(const t in v.pending)if(plateOf(v)&&v['snap_'+t])finalize(v,t,v['snap_'+t]);}
+
+/* ---------- drawing ---------- */
+function rr(x,y,w,h,r){cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,r):cx.rect(x,y,w,h);}
+function drawScene(){
+  const g=geo();cx.setTransform(dpr,0,0,dpr,0,0);
+  cx.fillStyle='#0f1a12';cx.fillRect(0,0,W,H);           // verge
+  cx.fillStyle='#1c2024';cx.fillRect(g.left-14,0,g.rw+28,H); // footpath
+  cx.fillStyle='#2a2e33';cx.fillRect(g.left,0,g.rw,H);    // asphalt
+  // cross street
+  cx.fillStyle='#2a2e33';cx.fillRect(0,g.stop+40,W,H*.14);
+  // zebra
+  cx.fillStyle='#e8e8e2';for(let x=g.left+4;x<g.left+g.rw-8;x+=16)cx.fillRect(x,g.stop+8,9,26);
+  // markings
+  cx.strokeStyle=C.yel;cx.lineWidth=3;cx.setLineDash([]);
+  cx.beginPath();cx.moveTo(g.mid-2,0);cx.lineTo(g.mid-2,g.stop);cx.moveTo(g.mid+2,0);cx.lineTo(g.mid+2,g.stop);cx.stroke();
+  cx.strokeStyle='#cfd3d6';cx.lineWidth=2;cx.setLineDash([18,16]);cx.beginPath();
+  for(const i of[1,3]){const x=g.left+g.lw*i;cx.moveTo(x,0);cx.lineTo(x,g.stop);cx.moveTo(x,g.stop+40+H*.14);cx.lineTo(x,H);}cx.stroke();cx.setLineDash([]);
+  // stop line
+  const sc={green:C.grn,yellow:C.yel,red:C.red}[S.sig.st];
+  cx.fillStyle='#f4f4f0';cx.fillRect(g.mid,g.stop-3,g.rw/2,5);
+  cx.strokeStyle=sc;cx.lineWidth=1.5;cx.setLineDash([6,6]);cx.beginPath();cx.moveTo(0,g.stop);cx.lineTo(W,g.stop);cx.stroke();cx.setLineDash([]);
+  cx.fillStyle=sc;cx.font='600 12px Barlow, "Noto Sans Devanagari", sans-serif';cx.fillText('STOP LINE · virtual trigger',8,g.stop-6);
+  // signal head
+  const sx=g.left+g.rw+22,sy=g.stop-70;cx.fillStyle='#0a0a0a';rr(sx-11,sy,22,58,5);cx.fill();
+  ['red','yellow','green'].forEach((s,i)=>{cx.beginPath();cx.arc(sx,sy+11+i*18,7,0,7);cx.fillStyle=S.sig.st===s?{red:C.red,yellow:C.yel,green:C.grn}[s]:'#333';cx.fill();});
+  // vehicles
+  for(const v of S.vehicles)drawVehicle(v);
+  if($('#play'))for(const v of S.vehicles)drawBox(v);
+  // HUD
+  cx.fillStyle='rgba(0,0,0,.55)';rr(8,8,190,24,5);cx.fill();cx.fillStyle=C.ink;cx.font='600 13px Barlow, "Noto Sans Devanagari", sans-serif';
+  cx.fillText(`YOLOv8 + ByteTrack · ${S.vehicles.filter(v=>v.seen).length} on screen`,15,25);
+}
+function drawVehicle(v){
+  const x=v.x-v.wid/2,y=v.y-v.len/2,up=v.dir==='up';
+  // headlight cone
+  cx.fillStyle='rgba(255,240,190,.08)';cx.beginPath();const fy=up?y:y+v.len,d=up?-1:1;
+  cx.moveTo(v.x-v.wid*.4,fy);cx.lineTo(v.x-v.wid*1.1,fy+d*v.len*1.3);cx.lineTo(v.x+v.wid*1.1,fy+d*v.len*1.3);cx.lineTo(v.x+v.wid*.4,fy);cx.fill();
+  cx.fillStyle='rgba(0,0,0,.35)';rr(x+3,y+4,v.wid,v.len,v.wid*.25);cx.fill();
+  if(v.type==='bike'){
+    cx.fillStyle='#111';rr(v.x-2.5,y,5,v.len,2);cx.fill();
+    cx.fillStyle=v.col;rr(v.x-v.wid/2,y+v.len*.3,v.wid,v.len*.4,4);cx.fill();
+    cx.beginPath();cx.arc(v.x,v.y+(up?-1:1)*v.len*.02,v.wid*.42,0,7);cx.fillStyle=v.helmet?'#e9e9e9':'#3b2a20';cx.fill();
+    if(v.helmet){cx.fillStyle='#223';cx.fillRect(v.x-v.wid*.3,v.y+(up?-v.wid*.4:v.wid*.2),v.wid*.6,v.wid*.18);}
+  }else{
+    cx.fillStyle=v.col;rr(x,y,v.wid,v.len,v.wid*.22);cx.fill();
+    cx.fillStyle='rgba(255,255,255,.18)';rr(x+2,y+2,v.wid*.35,v.len-4,v.wid*.15);cx.fill();
+    cx.fillStyle='#1b2733';const ws=v.len*(v.type==='bus'?.07:.2);
+    rr(x+v.wid*.12,up?y+v.len*.12:y+v.len*.88-ws,v.wid*.76,ws,3);cx.fill();
+    if(v.type==='auto'){cx.fillStyle='#111';rr(x+v.wid*.1,y+v.len*.38,v.wid*.8,v.len*.5,4);cx.fill();}
+    if(v.type==='truck'){cx.fillStyle='rgba(0,0,0,.25)';cx.fillRect(x,up?y+v.len*.3:y,v.wid,v.len*.7);}
+  }
+  // brake lights when stopped
+  if(v.speed<8){cx.fillStyle=C.red;const by=up?y+v.len-3:y;cx.fillRect(x+2,by,4,3);cx.fillRect(x+v.wid-6,by,4,3);}
+}
+function drawBox(v){
+  if(!v.seen)return;
+  const bad=v.flags.length>0||v.recorded.size>0;
+  const col=v.flags.length?C.red:v.recorded.size?'#ff8a80':C.grn;
+  const pd=5,x=v.x-v.wid/2-pd,y=v.y-v.len/2-pd,w=v.wid+2*pd,h=v.len+2*pd;
+  cx.strokeStyle=col;cx.lineWidth=bad?2.5:1.5;cx.strokeRect(x,y,w,h);
+  const p=plateOf(v),gs=guessOf(v);
+  const l1=`#${v.id} ${v.type} ${v.conf}`;
+  const l2=p?p:gs?`${gs[0]} ${gs[1]}/3`:'reading plate…';
+  const l3=v.flags.length?v.flags.join(', '):[...v.recorded].join(', ');
+  cx.font='600 12px Barlow, "Noto Sans Devanagari", sans-serif';
+  const lines=[l1,l2,l3].filter(Boolean);const tw=Math.max(...lines.map(s=>cx.measureText(s).width))+10;
+  let lx=x+w+4;if(lx+tw>W)lx=x-tw-4;if(lx<0)lx=2;
+  cx.fillStyle='rgba(8,10,12,.82)';rr(lx,y,tw,lines.length*15+6,4);cx.fill();
+  lines.forEach((s,i)=>{cx.fillStyle=i===2?C.red:i===1&&p?C.yel:C.ink;cx.fillText(s,lx+5,y+15+i*15);});
+}
+function takeSnaps(){
+  while(S.snaps.length){const{v,t}=S.snaps.shift();
+    const pd=34,x=clamp(v.x-v.wid/2-pd,0,W),y=clamp(v.y-v.len/2-pd,0,H),w=Math.min(v.wid+2*pd+60,W-x),h=Math.min(v.len+2*pd,H-y);
+    const oc=document.createElement('canvas');oc.width=240;oc.height=Math.round(240*h/Math.max(w,1));
+    try{oc.getContext('2d').drawImage(cv,x*dpr,y*dpr,w*dpr,h*dpr,0,0,oc.width,oc.height);}catch(e){}
+    const g=oc.getContext('2d');g.fillStyle='rgba(0,0,0,.6)';g.fillRect(0,oc.height-18,240,18);g.fillStyle='#fff';g.font='600 12px Barlow, "Noto Sans Devanagari", sans-serif';
+    g.fillText(`CAM-03 ${fmt(new Date()).slice(11)} ${t}`,5,oc.height-5);
+    finalize(v,t,oc.toDataURL('image/jpeg',.75));}
+}
+
+/* ---------- side panels ---------- */
+const STEPS=[['Detected','vehicles found by YOLO','tracked','पहचाने गए','YOLO ने वाहन खोजे'],['Tracked','stable IDs (ByteTrack)','tracked','ट्रैक किए','स्थिर ID (ByteTrack)'],['OCR reads','plate attempts, voted','ocr','OCR रीड','प्लेट पढ़ने के प्रयास, वोटिंग से'],
+  ['Rules flagged','possible violations','flag','नियम पर संकेत','संभावित उल्लंघन'],['Challans','confirmed and issued','ch','चालान','पक्के और जारी'],['Notified','owner and police zone','sent','सूचना भेजी','मालिक और पुलिस ज़ोन को']];
+function renderPipe(){$('#pipe').innerHTML=STEPS.map((s,i)=>`<div class="step" id="st${i}"><b>${S.count[s[2]].toLocaleString('en-IN')}</b><span>${tr(s[0],s[3])}<br>${tr(s[1],s[4])}</span></div>`).join('');}
+renderPipe();
+function flash(i){const e=$('#st'+i);if(!e)return;e.classList.add('flash');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('flash'),500);}
+function renderSide(){
+  $('#kTracked').textContent=S.count.tracked;$('#kChallans').textContent=S.challans.length;
+  $('#kFines').textContent='₹'+S.challans.reduce((a,c)=>a+c.fine,0).toLocaleString('en-IN');
+  $('#kReview').textContent=S.review.length;
+  $('#feedEmpty').hidden=S.challans.length>0;
+  $('#feed').innerHTML=S.challans.slice(0,40).map(c=>`<li data-id="${c.id}" class="${c.id===S.sel?'sel':''}" tabindex="0">
+    <img ${c.img?`src="${c.img}"`:''} alt=""><div><span class="plate">${esc(c.plate)}</span><div class="muted">${esc(trm(VT,c.type))} · ₹${c.fine} · ${esc(c.time.slice(11))}</div></div>
+    <span class="tag ${c.status==='notified'?'ok':'wait'}">${c.status==='notified'?tr('Notified','सूचना भेजी'):tr('Sending','भेजा जा रहा')}</span></li>`).join('');
+  const max=Math.max(1,...Object.values(S.byType));
+  $('#bars').innerHTML=Object.keys(FINES).map(t=>{const n=S.byType[t]||0;return `<div class="bar"><span>${trm(VT,t)}</span><i style="width:${n/max*100}%"></i><em>${n} · ₹${(n*FINES[t]).toLocaleString('en-IN')}</em></div>`;}).join('');
+  $('#rq').innerHTML=S.review.length?S.review.slice(0,8).map(r=>`<div class="rq" data-id="${r.id}"><img ${r.img?`src="${r.img}"`:''} alt=""><div><b>${esc(trm(VT,r.type))}</b><div class="muted">${esc(trm(RSN,r.reason))}${r.guess?` · ${tr('OCR guess','OCR अनुमान')} ${esc(r.guess)}`:''}</div></div>
+    <div class="act"><input type="text" aria-label="${tr('Corrected plate','सही की गई प्लेट')}" value="${esc(r.guess)}" placeholder="${tr('Correct plate','सही प्लेट')}"><button data-ok>${tr('Issue challan','चालान जारी करें')}</button><button data-no>${tr('Dismiss','हटाएँ')}</button></div></div>`).join(''):`<p class="muted">${tr('Nothing waiting.','कुछ बाकी नहीं।')}</p>`;
+  renderDetail();
+}
+function notices(c){
+  const zone='Lucknow Traffic Police Zone 1';
+  return{owner:`Traffic Violation Notice
+Dear ${c.owner.name},
+Your vehicle (${c.plate}) was detected violating traffic rules:
+Violation: ${c.type}
+Location: Hazratganj
+Time: ${c.time}
+Fine Amount: Rs. ${c.fine}
+Challan ID: ${c.id}
+Please pay the fine within 7 days to avoid additional penalties.`,
+  auth:`New Traffic Violation Detected
+To: ${zone}
+Vehicle Number: ${c.plate}
+Violation Type: ${c.type}
+Location: Hazratganj (CAM-03)
+Time: ${c.time}
+Vehicle Owner: ${c.owner.name}
+Owner Address: ${c.owner.area}, Lucknow
+Fine Amount: Rs. ${c.fine}
+Evidence: snapshot attached
+Challan ID: ${c.id}`};}
+function renderDetail(){
+  const c=S.challans.find(c=>c.id===S.sel);$('#dEmpty').hidden=!!c;$('#dBody').hidden=!c;if(!c)return;
+  $('#dImg').hidden=!c.img;if(c.img)$('#dImg').src=c.img;
+  $('#dMeta').innerHTML=`<span class="plate">${esc(c.plate)}</span><h3 style="margin:10px 0 4px">${esc(trm(VT,c.type))} · ₹${c.fine}</h3>
+   <div class="muted">${esc(c.time)} · Hazratganj CAM-03<br>Owner: ${esc(c.owner.name)}, ${esc(c.owner.area)}<br>Challan ${esc(c.id)} · ${c.status==='notified'?'owner and Zone 1 notified':'sending…'}</div>`;
+  $('#tOwner').classList.toggle('on',S.tab==='owner');$('#tAuth').classList.toggle('on',S.tab==='auth');
+  $('#dText').textContent=notices(c)[S.tab];
+}
+$('#feed').addEventListener('click',e=>{const li=e.target.closest('li');if(li){S.sel=li.dataset.id;renderSide();}});
+$('#feed').addEventListener('keydown',e=>{if(e.key==='Enter'){const li=e.target.closest('li');if(li){S.sel=li.dataset.id;renderSide();}}});
+$('#tOwner').onclick=()=>{S.tab='owner';renderDetail();};$('#tAuth').onclick=()=>{S.tab='auth';renderDetail();};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#dText').textContent);$('#copy').textContent=tr('Copied','कॉपी हो गया');}catch(e){$('#copy').textContent=tr('Copy blocked','कॉपी नहीं हो सका');}setTimeout(()=>$('#copy').textContent=tr('Copy','कॉपी'),1200);};
+$('#rq').addEventListener('click',e=>{const box=e.target.closest('.rq');if(!box)return;const r=S.review.find(x=>x.id==box.dataset.id);if(!r)return;
+  if(e.target.matches('[data-no]')){S.review=S.review.filter(x=>x!==r);renderSide();}
+  if(e.target.matches('[data-ok]')){const p=box.querySelector('input').value.replace(/[^a-z0-9]/gi,'').toUpperCase();if(!p)return;
+    if(!DB.has(p))DB.set(p,{name:pick(OWNERS),area:pick(AREAS)});S.review=S.review.filter(x=>x!==r);issue(p,r.type,r.img);}});
+$('#play').onclick=()=>{S.run=!S.run;$('#play').textContent=S.run?tr('Pause','रोकें'):tr('Play','चलाएँ');$('#play').classList.toggle('on',S.run);};
+$('#speed').onchange=e=>S.speed=+e.target.value;
+$('#forceRed').onclick=()=>{S.forceRed=!S.forceRed;$('#forceRed').classList.toggle('on',S.forceRed);if(!S.forceRed){S.sig.st='green';S.sig.rem=SIGDUR.green;}};
+$$('[data-inj]').forEach(b=>b.onclick=()=>inject(b.dataset.inj));
+
+let last=performance.now(),uiAcc=0;
+function loop(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(W&&$('#v-detect').classList.contains('on')){
+    if(S.run){for(let k=0;k<S.speed;k++){step(dt);detAcc+=dt;if(detAcc>=.1){detAcc-=.1;detect();}}settle();}
+    drawScene();takeSnaps();
+    uiAcc+=dt;if(uiAcc>.25){uiAcc=0;
+      STEPS.forEach((s,i)=>$('#st'+i+' b').textContent=S.count[s[2]].toLocaleString('en-IN'));
+      $('#kTracked').textContent=S.count.tracked;
+      $('#clock').textContent=fmt(new Date()).slice(11);
+      const sc={green:C.grn,yellow:C.yel,red:C.red}[S.sig.st];$('#sigdot').style.background=sc;
+      $('#sigtxt').textContent=(S.forceRed?tr('Held red','लाल पर रोका'):tr(S.sig.st[0].toUpperCase()+S.sig.st.slice(1),{green:'हरा',yellow:'पीला',red:'लाल'}[S.sig.st]))+(S.forceRed?'':` · ${Math.ceil(S.sig.rem)} s`);}
+  }
+  sigLoop(dt);sosLoop(dt);
+  requestAnimationFrame(loop);
+}
+// warm start so the page opens mid-use
+function warm(){if(!W){requestAnimationFrame(warm);return;}
+  for(let i=0;i<4;i++)spawn({lane:i});
+  for(let k=0;k<400;k++){step(.05);detAcc+=.05;if(detAcc>=.1){detAcc-=.1;detect();}if(S.snaps.length){drawScene();takeSnaps();}settle();}
+  setTimeout(()=>inject('helmet'),600);setTimeout(()=>inject('runner'),3000);setTimeout(()=>inject('wrong'),7000);
+  renderSide();}
+
+/* =====================================================
+   2. SIGNAL TIMING (smart traffic management)
+   ===================================================== */
+const AP=['North','East','South','West'],PED=4;
+const SG={rates:[14,8,12,8],t:0,ctl:null,blocked:[false,false,false,false],day:false,ev:[],speed:10};
+const PRE={rush:[22,6,9,5],even:[9,9,9,9],event:[6,22,6,6]};
+// average arrivals per road (veh/min) by hour, for "Play a full day"
+const DAYL=[1,1,.5,.5,1,2,4,7,10,11,8,7,6,6,7,8,9,11,12,10,7,5,3,2];
+const DAYW=h=>h<14?[1.4,1.1,.8,.7]:[.7,.8,1.4,1.1];
+function mkCtl(smart){return{smart,q:[0,0,0,0],ph:0,st:'green',rem:smart?8:30,el:0,carry:0,wait:0,served:0,maxq:0,lastG:[0,0,0,0],
+  log:[],amb:null,ambD:[],ped:null,pedW:[],hw:Array(24).fill(0),hs:Array(24).fill(0)};}
+function sReset(pre=600){SG.t=0;SG.ctl=[mkCtl(false),mkCtl(true)];for(let i=0;i<pre;i++)sTick();}
+const hourNow=()=>SG.day?Math.floor(SG.t/3600)%24:null;
+function evLog(msg){SG.ev.unshift(`<li><span>${msg}</span></li>`);SG.ev=SG.ev.slice(0,6);$('#evLog').innerHTML=SG.ev.join('');}
+
+function nextPhase(c){
+  if(c.smart){
+    if(c.amb)return c.amb.ap;
+    if(c.ped)return PED;
+    let best=(c.ph+1)%4,bs=-1;
+    for(let i=0;i<4;i++){if(i===c.ph&&c.q.some((q,j)=>j!==i&&q>0))continue;const s=c.q[i]+(SG.t-c.lastG[i])/15;if(s>bs){bs=s;best=i;}}
+    return best;}
+  if(c.ph===3&&c.ped)return PED;          // fixed timer: crossing only at the end of a full cycle
+  return c.ph===PED?0:(c.ph+1)%4;
+}
+function greenFor(c,ph){
+  if(ph===PED)return 12;
+  if(!c.smart)return 30;
+  if(c.amb&&c.amb.ap===ph)return 60;
+  const rate=SG.blocked[ph]?.5:1;return clamp(Math.ceil(c.q[ph]/rate)+3,8,60);
+}
+function sTick(){ // one simulated second
+  SG.t++;const h=hourNow();
+  if(SG.day){const w=DAYW(h);SG.rates=w.map(x=>Math.min(40,Math.round(DAYL[h]*x)));}
+  const arr=SG.rates.map(r=>{let n=0,p=r/60;while(R()<p&&n<4){n++;p*=.5;}return n;});
+  for(const c of SG.ctl){
+    arr.forEach((n,i)=>c.q[i]+=n);
+    // discharge
+    if(c.st==='green'&&c.ph!==PED){c.carry+=SG.blocked[c.ph]?.5:1;while(c.carry>=1&&c.q[c.ph]>0){c.q[c.ph]--;c.served++;if(h!==null)c.hs[h]++;c.carry--;}if(c.q[c.ph]===0)c.carry=0;}
+    const tot=c.q.reduce((a,b)=>a+b,0);c.wait+=tot;if(h!==null)c.hw[h]+=tot;c.maxq=Math.max(c.maxq,...c.q);
+    if(c.ped)c.ped.w++;
+    // ambulance
+    if(c.amb){const a=c.amb;
+      if(a.eta>0)a.eta--;
+      else if(c.st==='green'&&c.ph===a.ap){c.ambD.push(a.w);if(c.smart)evLog(`Smart controller: ambulance through after waiting ${a.w} s.`);else evLog(`Fixed timer: ambulance waited ${a.w} s at red.`);c.amb=null;if(c.smart&&c.el>=8)c.rem=Math.min(c.rem,2);}
+      else a.w++;}
+    c.rem--;c.el++;
+    if(c.smart&&c.st==='green'){
+      const forAmb=c.amb&&c.amb.ap===c.ph;
+      if(c.amb&&!forAmb&&c.el>=4)c.rem=0;                                         // green corridor: cut the current green short
+      if(c.ph===PED&&c.amb)c.rem=Math.min(c.rem,1);
+      if(!forAmb&&c.ph!==PED&&c.el>=7&&c.q[c.ph]===0&&(c.ped||c.q.some((q,i)=>i!==c.ph&&q>0)))c.rem=0; // queue cleared: move on
+      if(c.el>=60)c.rem=0;}
+    if(c.rem<=0){
+      if(c.st==='green'){c.log.push([c.ph,c.el]);if(c.log.length>12)c.log.shift();c.st='amber';c.rem=c.ph===PED?2:3;}
+      else{if(c.ph<4)c.lastG[c.ph]=SG.t;
+        c.ph=nextPhase(c);
+        if(c.ph===PED){c.pedW.push(c.ped?c.ped.w:0);c.ped=null;}
+        c.rem=greenFor(c,c.ph);c.st='green';c.el=0;}
+    }
+  }
+}
+sReset();
+const APn=i=>tr(AP[i],HI['ap'+i]);
+$('#sl').innerHTML=AP.map((a,i)=>`<label for="r${i}"><span data-i18n="ap${i}">${a}</span>: <b id="rv${i}">${SG.rates[i]}</b> <span data-i18n="vpm">veh/min</span><input id="r${i}" type="range" min="0" max="40" value="${SG.rates[i]}"></label>`).join('');
+const showRates=()=>AP.forEach((a,i)=>{$('#r'+i).value=SG.rates[i];$('#rv'+i).textContent=SG.rates[i];});
+AP.forEach((a,i)=>$('#r'+i).oninput=e=>{stopDay();SG.rates[i]=+e.target.value;$('#rv'+i).textContent=e.target.value;});
+function stopDay(){if(SG.day){SG.day=false;SG.speed=10;dayLabel();}}
+const dayLabel=()=>$('#dayBtn').textContent=SG.day?tr('Stop the day','दिन रोकें'):tr('Play a full day','पूरा दिन चलाएँ');
+const accLabel=()=>$('#evAcc').textContent=SG.blocked.some(Boolean)?tr('Clear accident','दुर्घटना हटाएँ')+` (${AP.map((a,i)=>i).filter(i=>SG.blocked[i]).map(APn).join(', ')})`:tr('Accident blocks a lane','दुर्घटना से एक लेन बंद');
+$$('[data-pre]').forEach(b=>b.onclick=()=>{stopDay();SG.rates=[...PRE[b.dataset.pre]];showRates();sReset();});
+$('#sReset').onclick=()=>{stopDay();sReset();};
+$('#dayBtn').onclick=()=>{if(SG.day){stopDay();return;}SG.day=true;SG.speed=360;sReset(0);$('#dayBox').hidden=false;dayLabel();
+  evLog('Playing 24 hours from midnight, 6 simulated minutes every real second. Traffic follows a normal city day: morning rush into town, evening rush out.');};
+$('#evAmb').onclick=()=>{const ap=+$('#evAp').value;SG.ctl.forEach(c=>{if(!c.amb)c.amb={ap,eta:12,w:0};});
+  evLog(`Ambulance coming from ${AP[ap]}, 12 s away. The camera spots it and the smart controller clears a path.`);};
+$('#evPed').onclick=()=>{SG.ctl.forEach(c=>{if(!c.ped)c.ped={w:0};});evLog('Pedestrian pressed the crossing button.');};
+$('#evAcc').onclick=()=>{const ap=+$('#evAp').value;SG.blocked[ap]=!SG.blocked[ap];
+  evLog(SG.blocked[ap]?`Accident on ${AP[ap]}: one lane blocked, so that road moves at half speed. The smart controller gives it longer greens.`:`${AP[ap]} cleared, both lanes open again.`);
+  accLabel();};
+$('#evAp').onchange=()=>{};
+
+function drawJunction(cnv,c){
+  const r=cnv.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;
+  if(cnv.width!==Math.round(r.width*d)){cnv.width=Math.round(r.width*d);cnv.height=Math.round(r.width*d);}
+  const g=cnv.getContext('2d'),s=r.width;g.setTransform(d,0,0,d,0,0);
+  g.fillStyle='#0f1a12';g.fillRect(0,0,s,s);
+  const rw=s*.22,m=s/2;g.fillStyle='#2a2e33';g.fillRect(m-rw/2,0,rw,s);g.fillRect(0,m-rw/2,s,rw);
+  g.strokeStyle=C.yel;g.lineWidth=2;g.beginPath();g.moveTo(m,0);g.lineTo(m,m-rw/2);g.moveTo(m,m+rw/2);g.lineTo(m,s);g.moveTo(0,m);g.lineTo(m-rw/2,m);g.moveTo(m+rw/2,m);g.lineTo(s,m);g.stroke();
+  // zebra crossings
+  const walk=c.ph===PED&&c.st==='green';g.fillStyle=walk?'#f4f4f0':'#8a9096';
+  for(let k=0;k<6;k++){const o=m-rw/2+4+k*(rw-8)/6;g.fillRect(o,m-rw/2-14,(rw-8)/12,10);g.fillRect(o,m+rw/2+4,(rw-8)/12,10);g.fillRect(m-rw/2-14,o,10,(rw-8)/12);g.fillRect(m+rw/2+4,o,10,(rw-8)/12);}
+  if(walk){g.fillStyle=C.ink;for(let k=0;k<5;k++){const p=((SG.t*.15+k*.2)%1);g.beginPath();g.arc(m-rw/2+p*rw,m-rw/2-9,3,0,7);g.fill();g.beginPath();g.arc(m+rw/2+9,m+rw/2-p*rw,3,0,7);g.fill();}}
+  const cl=s*.035,cw=rw*.34,gap=cl*.4;
+  const Q=[(k)=>[m+rw*.06,m-rw/2-18-(k+1)*(cl+gap),cw,cl],(k)=>[m+rw/2+18+k*(cl+gap),m+rw*.06,cl,cw],(k)=>[m-rw*.06-cw,m+rw/2+18+k*(cl+gap),cw,cl],(k)=>[m-rw/2-18-(k+1)*(cl+gap),m-rw*.06-cw,cl,cw]];
+  const cols=['#d9dde2','#2e6fb7','#c0392b','#f2c418','#7f8c8d'];
+  for(let i=0;i<4;i++){
+    const n=Math.min(c.q[i],Math.floor((m-rw/2-24)/(cl+gap)));
+    for(let k=0;k<n;k++){const[x,y,w,h]=Q[i](k);g.fillStyle=cols[(k*7+i)%5];g.fillRect(x,y,w,h);}
+    if(c.amb&&c.amb.ap===i){const k=c.amb.eta>0?Math.min(n+2+Math.round(c.amb.eta/2),Math.floor((m-rw/2-24)/(cl+gap))-1):Math.min(n,2);
+      const[x,y,w,h]=Q[i](Math.max(0,k));g.fillStyle='#fff';g.fillRect(x-1,y-1,w+2,h+2);g.fillStyle=C.red;
+      const cx2=x+w/2,cy2=y+h/2,a=Math.min(w,h)*.35;g.fillRect(cx2-a,cy2-a/3,2*a,2*a/3);g.fillRect(cx2-a/3,cy2-a,2*a/3,2*a);
+      if(Math.floor(SG.t*2)%2){g.fillStyle=C.blue;g.fillRect(x,y,4,4);}}
+    if(SG.blocked[i]){const[x,y,w,h]=Q[i](-0.2);g.strokeStyle=C.red;g.lineWidth=3;const bx=i%2?x:x-rw*.36,by=i%2?y-rw*.36:y;
+      g.beginPath();g.moveTo(bx,by);g.lineTo(bx+(i%2?h:w),by+(i%2?w:h));g.moveTo(bx+(i%2?h:w),by);g.lineTo(bx,by+(i%2?w:h));g.stroke();}
+    const on=c.ph===i, col=on?(c.st==='green'?C.grn:C.yel):C.red;
+    const pos=[[m+rw*.62,m-rw*.62],[m+rw*.62,m+rw*.62],[m-rw*.62,m+rw*.62],[m-rw*.62,m-rw*.62]][i];
+    g.beginPath();g.arc(pos[0],pos[1],s*.025,0,7);g.fillStyle=col;g.fill();
+    g.fillStyle=SG.blocked[i]?C.red:C.ink;g.font=`600 ${Math.max(13,s*.035)}px Barlow, "Noto Sans Devanagari", sans-serif`;g.textAlign='center';
+    const lp=[[m-rw*1.1,s*.08],[s*.88,m-rw*.95],[m+rw*1.1,s*.94],[s*.12,m+rw*1.05]][i];
+    g.fillText(`${APn(i)} ${c.q[i]}${SG.blocked[i]?tr(' · accident',' · दुर्घटना'):''}`,lp[0],lp[1]);
+  }
+  g.textAlign='center';g.font=`700 ${Math.max(14,s*.045)}px "Barlow Semi Condensed", "Noto Sans Devanagari", sans-serif`;
+  const label=c.ph===PED?tr('Pedestrians walk','पैदल यात्री पार करें'):`${APn(c.ph)} ${c.st==='green'?tr('green','हरा'):tr('amber','पीला')}`;
+  const tw=g.measureText(label+' · 00 s').width+16;g.fillStyle='rgba(8,10,12,.8)';g.fillRect(m-tw/2,m-14,tw,26);
+  g.fillStyle=c.amb&&c.amb.ap===c.ph?C.yel:C.ink;g.fillText(`${label} · ${Math.max(0,c.rem)} s`,m,m+6);g.textAlign='start';
+}
+const PLC=['#4c9bff','#f2c418','#c0392b','#a37cf0','#f4f4f0'];
+function phaseStrip(c){const tot=c.log.reduce((a,p)=>a+p[1],0)||1;
+  return c.log.map(([ph,d])=>`<i style="flex:${d} 1 0;background:${PLC[ph]};color:${ph===4?'#111':'#fff'}" title="${ph===PED?'Pedestrians':AP[ph]} ${d} s">${d/tot>.06?(ph===PED?'Walk':AP[ph][0])+' '+d:''}</i>`).join('');}
+let sigAcc=0,sigUi=0;
+function sigLoop(dt){
+  if(!$('#v-signals').classList.contains('on'))return;
+  gwLoop(dt);
+  sigAcc+=dt*SG.speed;let n=0;while(sigAcc>=1&&n<2000){sigAcc--;n++;sTick();
+    if(SG.day&&SG.t>=86400){stopDay();evLog('Day finished. See the hour-by-hour chart.');break;}}
+  drawJunction($('#jf'),SG.ctl[0]);drawJunction($('#ja'),SG.ctl[1]);
+  sigUi+=dt;if(sigUi<.3)return;sigUi=0;
+  if(SG.day)showRates();
+  const [f,a]=SG.ctl,aw=x=>x.served?x.wait/x.served:0,avg=l=>l.length?l.reduce((x,y)=>x+y,0)/l.length:null;
+  const wf=aw(f),wa=aw(a);
+  $('#saving').textContent=SG.t>120&&wf>0?Math.max(0,Math.round((1-wa/wf)*100))+'%':'…';
+  const hh=Math.floor(SG.t/3600),mm=Math.floor(SG.t/60)%60;
+  $('#sClock').textContent=SG.day?tr(`Time of day ${pad(hh%24)}:${pad(mm)}`,`दिन का समय ${pad(hh%24)}:${pad(mm)}`):tr(`Simulated ${hh?hh+' h ':''}${mm} min`,`सिमुलेशन में ${hh?hh+' घंटे ':''}${mm} मिनट`);
+  const rows=[[tr('Average wait per vehicle','प्रति वाहन औसत इंतज़ार'),wf,wa,v=>v.toFixed(0)+' s'],[tr('Longest queue','सबसे लंबी कतार'),f.maxq,a.maxq,v=>v+tr(' vehicles',' वाहन')],[tr('Vehicles let through','निकले वाहन'),f.served,a.served,v=>v.toLocaleString('en-IN')]];
+  const af=avg(f.ambD),aa=avg(a.ambD);if(af!==null&&aa!==null)rows.push([tr('Ambulance wait at the signal','सिग्नल पर एम्बुलेंस का इंतज़ार'),af,aa,v=>v.toFixed(0)+' s']);
+  const pf=avg(f.pedW),pa=avg(a.pedW);if(pf!==null&&pa!==null)rows.push([tr('Pedestrian wait to cross','पैदल यात्री का पार करने का इंतज़ार'),pf,pa,v=>v.toFixed(0)+' s']);
+  $('#cmp').innerHTML=rows.map(([nm,x,y,fm])=>{const mx=Math.max(1,x,y);return `<h3 style="margin-top:12px">${nm}</h3>
+    <div class="bar"><span>${tr('Fixed','फ़िक्स्ड')}</span><i class="f" style="width:${x/mx*100}%"></i><em>${fm(x)}</em></div>
+    <div class="bar"><span>${tr('Smart','स्मार्ट')}</span><i class="a" style="width:${y/mx*100}%"></i><em>${fm(y)}</em></div>`;}).join('');
+  const idle=Math.max(0,f.wait-a.wait),litres=idle*.8/3600,co2=litres*2.3;
+  $('#eco').innerHTML=`<div><b>${litres.toFixed(1)} L</b><span class="muted">${tr('fuel not burnt idling','खड़े-खड़े जलने से बचा ईंधन')}</span></div><div><b>${co2.toFixed(1)} kg</b><span class="muted">${tr('CO₂ avoided','CO₂ कम निकली')}</span></div><div><b>${(idle/3600).toFixed(1)} h</b><span class="muted">${tr("of people's time saved",'लोगों का समय बचा')}</span></div>`;
+  $('#plF').innerHTML=phaseStrip(f);$('#plA').innerHTML=phaseStrip(a);
+  if(!$('#dayBox').hidden){const v=x=>x[0]?x[1]/x[0]:0;const vals=[];for(let i=0;i<24;i++)vals.push([v([f.hs[i],f.hw[i]]),v([a.hs[i],a.hw[i]])]);
+    const mx=Math.max(1,...vals.flat());
+    $('#dayChart').innerHTML=vals.map(([x,y],i)=>`<div title="${pad(i)}:00 fixed ${x.toFixed(0)} s, smart ${y.toFixed(0)} s"><span><i style="height:${x/mx*100}%;background:var(--mute)"></i><i style="height:${y/mx*100}%;background:var(--grn)"></i></span><em>${i%3===0?pad(i):''}</em></div>`).join('');}
+}
+
+/* ---------- green wave: four signals along one road ---------- */
+// junction: name, Hindi name, stop line position (m from the start of the corridor)
+const GJ=[['Charbagh','चारबाग',250],['Hazratganj','हज़रतगंज',650],['Sikandarbagh','सिकंदरबाग',1000],['Gomti Nagar','गोमती नगर',1450]];
+const GV=40/3.6,GL=1600,GCY=50,GG=22,GA=3,GMAX=60;   // speed m/s, length m, cycle, green, amber (s), car cap
+const GW={mode:'ind',t:0,cars:[],off:[0,0,0,0],cy:[GCY,GCY,GCY,GCY],spawn:0,ep:0,st:{ind:[],wave:[]}};
+const GCOL=['#d9dde2','#2e6fb7','#c0392b','#f2c418','#7f8c8d','#f1f1f1'];
+// green wave: each signal starts green when a car leaving the corridor start at green reaches it (offset = distance ÷ speed)
+// independent: every signal keeps its own cycle (42–60 s, same share of green) from a random start
+function gwOffsets(){const w=GW.mode==='wave';GW.cy=GJ.map(()=>w?GCY:42+Math.floor(R()*19));GW.off=GJ.map((j,i)=>w?(j[2]/GV)%GCY:R()*GW.cy[i]);}
+function gwSig(j){const cy=GW.cy[j],gg=Math.round(cy*GG/GCY),p=((GW.t-GW.off[j])%cy+cy)%cy;return p<gg?['g',gg-p]:p<gg+GA?['a',gg+GA-p]:['r',cy-p];}
+function gwStep(dt){
+  GW.t+=dt;GW.spawn-=dt;
+  if(GW.spawn<=0){GW.spawn=1.5+(-Math.log(R()))*3.5;const back=GW.cars[GW.cars.length-1];
+    if(GW.cars.length<GMAX&&(!back||back.x>14))GW.cars.push({x:0,v:GV,stops:0,sj:-1,t0:GW.t,ep:GW.ep,col:pick(GCOL)});}
+  const sig=GJ.map((j,i)=>gwSig(i)[0]);
+  GW.cars.forEach((c,i)=>{const ld=GW.cars[i-1];
+    let room=Infinity,tgt=GV;
+    if(ld){room=ld.x-c.x-11;tgt=Math.min(tgt,Math.sqrt(ld.v*ld.v+6*Math.max(0,room)));}   // 11 m: a car plus the gap when queued
+    const j=GJ.findIndex(g=>g[2]>c.x);
+    if(j>=0){const d=GJ[j][2]-c.x,s=sig[j];
+      if(s==='r'||(s==='a'&&(c.v<3||d>c.v*c.v/7))){room=Math.min(room,d-.5);tgt=Math.min(tgt,Math.sqrt(6*Math.max(0,d-.5)));}}  // stop at red, and at amber if there is room to brake
+    c.v=clamp(tgt,Math.max(0,c.v-6*dt),c.v+2*dt);
+    c.x+=Math.max(0,Math.min(c.v*dt,room));
+    if(c.v<.5&&j>=0&&c.sj!==j){c.sj=j;c.stops++;}});    // one stop counted per signal, however often the queue creeps
+  while(GW.cars.length&&GW.cars[0].x>=GL){const c=GW.cars.shift();
+    if(c.ep===GW.ep){const a=GW.st[GW.mode];a.push([c.stops,GW.t-c.t0]);if(a.length>60)a.shift();}}
+}
+function gwSet(m){if(GW.mode===m)return;GW.mode=m;GW.ep++;gwOffsets();
+  $('#gwInd').classList.toggle('on',m==='ind');$('#gwWave').classList.toggle('on',m==='wave');gwUi();}
+// warm start: fill both modes' averages so the comparison shows straight away
+GW.mode='wave';gwOffsets();for(let k=0;k<4500;k++)gwStep(.1);
+GW.mode='ind';GW.ep++;gwOffsets();for(let k=0;k<4500;k++)gwStep(.1);
+$('#gwInd').onclick=()=>gwSet('ind');$('#gwWave').onclick=()=>gwSet('wave');
+
+const gwc=$('#gw');let GWW=0,GWH=0,gwDirty=true;
+new ResizeObserver(()=>gwDirty=true).observe(gwc);   // resize on the next drawn frame, not inside the observer
+function gwDraw(){
+  const d=devicePixelRatio||1;
+  if(gwDirty||gwc.width!==Math.round(gwc.clientWidth*d)){const w=gwc.clientWidth,h=gwc.clientHeight;if(!w)return;gwDirty=false;
+    GWW=w;GWH=h;gwc.width=Math.round(w*d);gwc.height=Math.round(h*d);}
+  const g=gwc.getContext('2d');g.setTransform(d,0,0,d,0,0);
+  const p0=18,sc=(GWW-2*p0)/GL,sx=x=>p0+x*sc,ry=Math.round(GWH*.6),rh=28,narrow=GWW<640,fs=narrow?11:13;
+  const font=w=>`${w} ${fs}px Barlow, "Noto Sans Devanagari", sans-serif`;
+  g.fillStyle='#0f1a12';g.fillRect(0,0,GWW,GWH);
+  // cross streets and main road
+  g.fillStyle='#2a2e33';GJ.forEach(j=>g.fillRect(sx(j[2])+3,0,16,GWH));g.fillRect(0,ry-rh/2,GWW,rh);
+  g.strokeStyle='#cfd3d6';g.lineWidth=1;g.setLineDash([]);g.beginPath();g.moveTo(0,ry-rh/2+.5);g.lineTo(GWW,ry-rh/2+.5);g.moveTo(0,ry+rh/2-.5);g.lineTo(GWW,ry+rh/2-.5);g.stroke();
+  // green wave band: where a car driving at 40 km/h will meet green at every signal
+  if(GW.mode==='wave'){g.fillStyle=C.grn;g.globalAlpha=.17;
+    for(let px=p0;px<GWW-p0;px+=3){const x=(px-p0)/sc,ph=((GW.t-x/GV)%GCY+GCY)%GCY;if(ph<GG)g.fillRect(px,ry-rh/2+1,3,rh-2);}g.globalAlpha=1;}
+  // junctions: stop line, name, signal head, countdown
+  GJ.forEach((j,i)=>{const x=sx(j[2]),[s,rem]=gwSig(i),col=s==='g'?C.grn:s==='a'?C.yel:C.red;
+    g.fillStyle='#f4f4f0';g.fillRect(x-1,ry-rh/2,2,rh);
+    g.textAlign='center';g.fillStyle=C.ink;g.font=font(600);const ny=narrow&&i%2?32:16;g.fillText(tr(j[0],j[1]),x+11,ny);
+    const hx=x-11,hy=ry-rh/2-56;g.fillStyle='#0a0a0a';g.beginPath();g.roundRect?g.roundRect(hx-8,hy,16,48,4):g.rect(hx-8,hy,16,48);g.fill();
+    ['r','a','g'].forEach((k,n)=>{g.beginPath();g.arc(hx,hy+9+n*15,5.5,0,7);const on=k===s;g.fillStyle=on?col:'#333';
+      if(on&&!RM){g.shadowColor=col;g.shadowBlur=10;}g.fill();g.shadowBlur=0;});
+    g.fillStyle=col;g.font=font(600);g.textAlign='right';g.fillText(Math.ceil(rem)+' s',hx-12,hy+28);});
+  // cars (front at c.x, driving left to right)
+  const cl=Math.max(5,8*sc);
+  for(const c of GW.cars){const x=sx(c.x);g.fillStyle=c.col;g.fillRect(x-cl,ry-5,cl,10);
+    if(c.v<.5){g.fillStyle=C.red;g.fillRect(x-cl,ry-5,2,10);}}
+  // scale and legend
+  g.textAlign='center';g.fillStyle=C.mute;g.font=font(500);
+  for(const m of[0,500,1000,1500]){const x=sx(m);g.fillRect(x,ry+rh/2+4,1,5);g.fillText(m?m/1000+' km':'0',x,ry+rh/2+22);}
+  g.textAlign='left';const la=tr('Traffic → 40 km/h','ट्रैफ़िक → 40 km/h'),lb=GW.mode==='wave'?tr('Green shade: a car here at 40 km/h meets green at every signal','हरी छाया: यहाँ 40 km/h पर चल रही गाड़ी को हर सिग्नल हरा मिलेगा'):'';
+  if(lb&&g.measureText(la+'  ·  '+lb).width>GWW-2*p0){g.fillText(la,p0,GWH-26);g.fillText(lb,p0,GWH-8);}else g.fillText(lb?la+'  ·  '+lb:la,p0,GWH-8);
+}
+function gwStat(m){const a=GW.st[m];return a.length?[a.reduce((s,x)=>s+x[0],0)/a.length,a.reduce((s,x)=>s+x[1],0)/a.length,a.length]:null;}
+function gwUi(){
+  const cur=gwStat(GW.mode),S2={ind:gwStat('ind'),wave:gwStat('wave')},nm={ind:tr('Independent','अलग-अलग'),wave:tr('Green wave','ग्रीन वेव')};
+  $('#gwStops').textContent=cur?cur[0].toFixed(1):'–';$('#gwTime').textContent=cur?Math.round(cur[1])+' s':'–';
+  $('#gwN').textContent=tr(`${nm[GW.mode]}: last ${cur?cur[2]:0} cars. Without a single stop the drive takes ${Math.round(GL/GV)} s.`,
+    `${nm[GW.mode]}: आख़िरी ${cur?cur[2]:0} गाड़ियाँ। बिना रुके यह सफ़र ${Math.round(GL/GV)} s का है।`);
+  const rows=[[tr('Average stops per car','प्रति गाड़ी औसत ठहराव'),0,v=>v.toFixed(1)],[tr('Average time across the corridor','सड़क पार करने का औसत समय'),1,v=>Math.round(v)+' s']];
+  $('#gwBars').innerHTML=rows.map(([h,k,fm])=>{const x=S2.ind?S2.ind[k]:0,y=S2.wave?S2.wave[k]:0,mx=Math.max(.1,x,y);
+    return `<h3 style="margin-top:4px">${h}</h3>
+    <div class="bar"${GW.mode==='ind'?' style="font-weight:600"':''}><span>${nm.ind}</span><i class="f" style="width:${x/mx*100}%"></i><em>${S2.ind?fm(x):'–'}</em></div>
+    <div class="bar"${GW.mode==='wave'?' style="font-weight:600"':''}><span>${nm.wave}</span><i class="a" style="width:${y/mx*100}%"></i><em>${S2.wave?fm(y):'–'}</em></div>`;}).join('');
+}
+let gwAcc=0,gwUiT=1;
+function gwLoop(dt){
+  gwAcc+=dt*4;let n=0;while(gwAcc>=.1&&n<40){gwAcc-=.1;n++;gwStep(.1);}
+  gwDraw();gwUiT+=dt;if(gwUiT>.4){gwUiT=0;gwUi();}
+}
+
+/* =====================================================
+   3. WOMEN SAFETY
+   ===================================================== */
+// zone: name, x, y, day safety score (sample)
+const Z=[['Hazratganj',320,210,86],['Alambagh',150,330,66],['Indira Nagar',500,130,78],['Gomti Nagar',540,280,82],['Charbagh',220,250,58],['Aliganj',300,70,74],['Mahanagar',430,60,76],['Aminabad',250,160,62],['Krishna Nagar',110,420,60],['Transport Nagar',300,410,50]];
+// edges: a, b, well lit at night?
+const E=[[0,7,1],[0,4,1],[0,2,1],[0,3,1],[0,9,0],[7,5,0],[5,6,1],[6,2,1],[2,3,1],[4,1,1],[1,8,0],[8,9,0],[9,3,0],[4,7,0],[1,9,1]];
+const HAV=[['Hazratganj police station','Police',0,22,-26],['Civil Hospital','Hospital',0,-30,22],['Charbagh railway station women help desk','Help desk',4,-34,-18],['Gomti Nagar 24×7 pharmacy','Pharmacy',3,28,-24],['Alambagh bus station help desk','Help desk',1,-34,14],['Aliganj police outpost','Police',5,30,16],['Indira Nagar metro station','Metro',2,30,20]];
+const ADJ=Z.map(()=>[]);E.forEach(([a,b,lit],k)=>{const d=Math.hypot(Z[a][1]-Z[b][1],Z[a][2]-Z[b][2]);ADJ[a].push([b,d,k]);ADJ[b].push([a,d,k]);});
+const SO={user:0,units:[],active:false,t:0,tl:[],target:null,hold:0,holding:false,ci:0,night:true,mode:'safe',route:null,alt:null,
+  trip:null,ok:0,silent:false,siren:true,reports:[],contacts:[],st:'mon',pinBad:false};
+for(let i=0;i<5;i++){const n=[2,1,9,5,3][i];SO.units.push({name:'PRV '+(101+i*7),at:n,to:null,p:0,path:[],speed:38});}
+SO.contacts=store.get('sj-contacts',[['Priya','Sister','+91 555 010 2201'],['Rahul','Friend','+91 555 010 2202'],['Meera','Roommate','+91 555 010 2203']]);
+SO.reports=store.get('sj-reports',[{z:9,type:'Poor street lighting',t:'21:40'},{z:4,type:'Unsafe bus or auto stand',t:'22:05'}]);
+
+/* safety scores */
+function zScore(i){let s=Z[i][3];if(SO.night)s-=12;s-=SO.reports.filter(r=>r.z===i).length*8;
+  // a patrol unit nearby makes a zone safer
+  if(SO.units.some(u=>(u.to===null?u.at:(u.p<.5?u.at:u.to))===i))s+=6;return clamp(Math.round(s),5,99);}
+function eScore(k){const[a,b,lit]=E[k];let s=Math.min(zScore(a),zScore(b));if(SO.night&&!lit)s-=15;return clamp(s,5,99);}
+const sCol=s=>s>=70?C.grn:s>=50?C.yel:C.red;
+function dijkstra(src,mode){const n=Z.length,dist=Array(n).fill(Infinity),prev=Array(n).fill(-1),done=Array(n).fill(false);dist[src]=0;
+  for(let k=0;k<n;k++){let u=-1;for(let i=0;i<n;i++)if(!done[i]&&(u<0||dist[i]<dist[u]))u=i;done[u]=true;
+    for(const[v,d,e]of ADJ[u]){const w=mode==='safe'?d*(1+((100-eScore(e))/22)**2):d;if(dist[u]+w<dist[v]){dist[v]=dist[u]+w;prev[v]=u;}}}return{dist,prev};}
+function pathTo(prev,dst){const p=[];let c=dst;while(c!==-1){p.unshift(c);c=prev[c];}return p;}
+function routeStats(p){let len=0,min=99,dark=0;for(let i=1;i<p.length;i++){const k=ADJ[p[i-1]].find(a=>a[0]===p[i]);len+=k[1];min=Math.min(min,eScore(k[2]));if(SO.night&&!E[k[2]][2])dark++;}
+  return{km:(len/55).toFixed(1),min,dark};}
+function planRoute(){const a=+$('#rFrom').value,b=+$('#rTo').value;
+  const safe=pathTo(dijkstra(a,'safe').prev,b),fast=pathTo(dijkstra(a,'fast').prev,b);
+  SO.route=SO.mode==='safe'?safe:fast;SO.alt=SO.mode==='safe'?fast:safe;
+  const s=routeStats(safe),f=routeStats(fast);
+  if(a===b){$('#rInfo').textContent='Pick two different places.';SO.route=null;return;}
+  const same=safe.join()===fast.join();
+  $('#rInfo').innerHTML=same?`Shortest route is also the safest: ${s.km} km, lowest safety score on the way ${s.min}.`:
+    `<b style="color:var(--yel)">Safest</b>: ${s.km} km via ${esc(safe.slice(1,-1).map(i=>Z[i][0]).join(', ')||'direct')}, lowest score ${s.min}${s.dark?`, ${s.dark} dark stretch${s.dark>1?'es':''}`:', all lit'}. `+
+    `<b>Shortest</b>: ${f.km} km, lowest score ${f.min}${f.dark?`, ${f.dark} dark stretch${f.dark>1?'es':''}`:''}.`;}
+
+/* map */
+function upos(u){if(u.to===null)return[Z[u.at][1],Z[u.at][2]];return[Z[u.at][1]+(Z[u.to][1]-Z[u.at][1])*u.p,Z[u.at][2]+(Z[u.to][2]-Z[u.at][2])*u.p];}
+function userPos(){const t=SO.trip;if(t&&t.i<t.path.length-1){const a=Z[t.path[t.i]],b=Z[t.path[t.i+1]];return[a[1]+(b[1]-a[1])*t.p+(t.off||0),a[2]+(b[2]-a[2])*t.p+(t.off||0)];}return[Z[SO.user][1],Z[SO.user][2]];}
+const pts=p=>p.map(i=>Z[i][1]+','+Z[i][2]).join(' ');
+function drawMap(){
+  let h=E.map(([a,b,lit],k)=>`<line x1="${Z[a][1]}" y1="${Z[a][2]}" x2="${Z[b][1]}" y2="${Z[b][2]}" stroke="${sCol(eScore(k))}" stroke-opacity=".35" stroke-width="7" stroke-linecap="round" ${SO.night&&!lit?'stroke-dasharray="2 10"':''}/>`).join('');
+  if(SO.alt&&SO.route&&SO.alt.join()!==SO.route.join())h+=`<polyline points="${pts(SO.alt)}" fill="none" stroke="#c7ccd2" stroke-width="3" stroke-dasharray="6 6" opacity=".7"/>`;
+  if(SO.route)h+=`<polyline points="${pts(SO.route)}" fill="none" stroke="${C.yel}" stroke-width="5" stroke-linejoin="round"/>`;
+  if(SO.dispatch)h+=`<polyline points="${pts(SO.dispatch)}" fill="none" stroke="${C.blue}" stroke-width="3" stroke-dasharray="8 6"/>`;
+  h+=HAV.map(([n,ty,z,dx,dy])=>{const x=Z[z][1]+dx,y=Z[z][2]+dy;return `<g><title>${n}</title><rect x="${x-7}" y="${y-7}" width="14" height="14" rx="2" transform="rotate(45 ${x} ${y})" fill="#f4f4f0"/><text x="${x}" y="${y+4}" font-size="10" text-anchor="middle" font-family="Barlow" font-weight="700" fill="#111">${ty[0]}</text></g>`;}).join('');
+  h+=Z.map((z,i)=>{const s=zScore(i);return `<g data-z="${i}" style="cursor:pointer"><circle cx="${z[1]}" cy="${z[2]}" r="15" fill="#1b1f24" stroke="${sCol(s)}" stroke-width="4"/><text x="${z[1]}" y="${z[2]+4}" fill="${C.ink}" font-size="12" text-anchor="middle" font-family="Barlow" font-weight="700">${s}</text><text x="${z[1]}" y="${z[2]+32}" fill="${C.mute}" font-size="14" text-anchor="middle" font-family="Barlow">${z[0]}</text></g>`;}).join('');
+  h+=SO.units.map(u=>{const[x,y]=upos(u);const hot=SO.target===u;return `<g><rect x="${x-17}" y="${y-10}" width="34" height="20" rx="5" fill="${hot?C.yel:C.blue}"/><text x="${x}" y="${y+5}" font-size="12" text-anchor="middle" font-family="Barlow" font-weight="600" fill="#0b0d10">${u.name.slice(4)}</text></g>`;}).join('');
+  const[ux,uy]=userPos();
+  if(SO.active)h+=`<circle cx="${ux}" cy="${uy}" r="${22+8*Math.sin(SO.t*5)}" fill="none" stroke="${C.red}" stroke-width="3" opacity=".8"/>`;
+  h+=`<circle cx="${ux}" cy="${uy}" r="9" fill="${SO.active?C.red:'#f4f4f0'}" stroke="#111" stroke-width="2"/>`;
+  $('#map').innerHTML=h;
+}
+
+/* lists */
+function renderLists(){
+  $('#contacts').innerHTML=SO.contacts.map((c,i)=>`<li><span><b>${esc(c[0])}</b> <span class="muted">${esc(c[1])} · ${esc(c[2])}</span></span><button data-rm="${i}" aria-label="${tr('Remove','हटाएँ')} ${esc(c[0])}">${tr('Remove','हटाएँ')}</button></li>`).join('')||`<li class="muted">${tr('Add at least one person to alert.','अलर्ट के लिए कम से कम एक व्यक्ति जोड़ें।')}</li>`;
+  $('#reps').innerHTML=SO.reports.slice().reverse().map(r=>`<li><span><b>${esc(Z[r.z][0])}</b> <span class="muted">${esc(trm(REPT,r.type))} · ${esc(r.t)}</span></span><span class="tag wait">${tr('−8 score','−8 स्कोर')}</span></li>`).join('');
+  const[ux,uy]=userPos();
+  $('#havens').innerHTML=HAV.map(h=>({h,d:Math.hypot(Z[h[2]][1]+h[3]-ux,Z[h[2]][2]+h[4]-uy)})).sort((a,b)=>a.d-b.d)
+    .map(({h,d},i)=>`<li><span><b>${esc(h[0])}</b> <span class="muted">${esc(trm(HTY,h[1]))} · ${tr('about','लगभग')} ${(d/55).toFixed(1)} km</span></span>${i===0?`<span class="tag ok">${tr('Nearest','सबसे पास')}</span>`:''}</li>`).join('');
+}
+function nearestHaven(){const[ux,uy]=userPos();return HAV.slice().sort((a,b)=>Math.hypot(Z[a[2]][1]+a[3]-ux,Z[a[2]][2]+a[4]-uy)-Math.hypot(Z[b[2]][1]+b[3]-ux,Z[b[2]][2]+b[4]-uy))[0];}
+const names=()=>SO.contacts.map(c=>`${c[0]} (${c[1].toLowerCase()})`).join(', ')||'no contacts saved';
+function log(msg){SO.tl.push(`<li><b>+${SO.t.toFixed(0)} s</b><span>${msg}</span></li>`);$('#tl').innerHTML=SO.tl.join('');}
+
+/* siren (Web Audio, started from a click) */
+let AC=null,sirenOsc=null;
+function sirenOn(){try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();
+  o.type='sawtooth';o.frequency.value=900;l.frequency.value=1.6;lg.gain.value=350;l.connect(lg);lg.connect(o.frequency);g.gain.value=.12;o.connect(g);g.connect(AC.destination);o.start();l.start();sirenOsc=[o,l];}catch(e){}}
+function sirenOff(){try{sirenOsc&&sirenOsc.forEach(o=>o.stop());}catch(e){}sirenOsc=null;}
+
+/* status texts that change with state (and language) */
+const SST={mon:['Monitoring','निगरानी चालू'],trip:['Trip in progress','यात्रा जारी'],sos:['SOS active','SOS चालू'],sil:['Silent SOS active','साइलेंट SOS चालू'],help:['Help on scene','मदद पहुँच गई']};
+function setSt(k){SO.st=k;$('#sosState').textContent=tr(...SST[k]);}
+const ciIdle=()=>tr('If a check-in timer runs out without a tap, SOS fires on its own.','अगर चेक-इन टाइमर बिना टैप के ख़त्म हो जाए, तो SOS अपने आप चला जाता है।');
+const ciLabel=()=>$('#ciBtn').textContent=SO.ci>0?tr("I'm OK",'मैं ठीक हूँ'):tr('Start check-in','चेक-इन शुरू करें');
+const pinLabel=()=>$('#pinMsg').textContent=SO.pinBad?tr('Wrong PIN. The alert stays on, and a wrong PIN is reported to the control room.','गलत PIN। अलर्ट चालू रहेगा और गलत PIN की सूचना कंट्रोल रूम को जाती है।')
+  :tr('Demo PIN 1234. Cancelling needs the PIN, so nobody else can switch the alert off.','डेमो PIN 1234। रद्द करने के लिए PIN चाहिए, ताकि कोई और अलर्ट बंद न कर सके।');
+const sirenLabel=()=>$('#sirenBtn').textContent=SO.siren?tr('Loud siren on','तेज़ सायरन चालू'):tr('Loud siren off','तेज़ सायरन बंद');
+
+/* SOS */
+function trigger(src){
+  if(SO.active)return;SO.active=true;SO.t=0;SO.tl=[];SO.ci=0;SO.ok=0;$('#okBox').hidden=true;ciLabel();
+  $('#ciTxt').textContent=ciIdle();
+  setSt(SO.silent?'sil':'sos');$('#sosState').style.color=C.red;$('#pinBox').hidden=false;$('#pin').value='';SO.pinBad=false;pinLabel();
+  if(SO.trip){const t=SO.trip;SO.user=t.p>.5&&t.path[t.i+1]!==undefined?t.path[t.i+1]:t.path[t.i];t.paused=true;}
+  const[ux,uy]=userPos();const z=Z[SO.user][0];
+  const why={btn:'SOS button held',ci:'Check-in missed',stop:'No reply after an unexpected stop',off:'No reply after going off route'}[src]||'SOS raised';
+  log(`${why}. Alert raised at ${esc(z)}, live location shared.${SO.silent?' Silent mode: the phone shows nothing and makes no sound.':''}`);
+  if(SO.siren&&!SO.silent){sirenOn();log('Loud siren playing to draw attention nearby.');}
+  const{dist,prev}=dijkstra(SO.user,'fast');let best=null,bd=Infinity;
+  for(const u of SO.units){const n=u.to!==null&&u.p>.5?u.to:u.at;if(dist[n]<bd){bd=dist[n];best=u;}}
+  const start=best.to!==null&&best.p>.5?best.to:best.at;best.at=start;best.to=null;best.p=0;
+  const path=pathTo(prev,start).reverse(); // start → user
+  best.path=path.slice(1);best.speed=32;SO.target=best;SO.dispatch=path;
+  const eta=Math.max(1,Math.round(bd/32/1.5)),hv=nearestHaven();
+  setTimeout(()=>SO.active&&log(`SMS with live location sent to ${esc(names())}.`),700);
+  setTimeout(()=>SO.active&&log(`Alert sent to Lucknow Traffic Police Zone ${SO.user+1} control room and the 112 desk.`),1400);
+  setTimeout(()=>SO.active&&log(`Nearest unit ${best.name} dispatched from ${esc(Z[start][0])}, about ${eta} min away.`),2100);
+  setTimeout(()=>SO.active&&log(`Nearest safe place: ${esc(hv[0])}. Directions sent.`),2800);
+}
+function stand(msg){log(msg);SO.active=false;SO.dispatch=null;sirenOff();
+  if(SO.target){SO.target.path=[];SO.target.speed=38;SO.target.arrived=false;}SO.target=null;$('#pinBox').hidden=true;
+  setSt(SO.trip?'trip':'mon');$('#sosState').style.color='';if(SO.trip)SO.trip.paused=false;}
+
+/* trip guard */
+function startTrip(){planRoute();if(!SO.route){return;}
+  SO.trip={path:SO.route.slice(),i:0,p:0,paused:false,stopT:0,off:0};SO.user=SO.route[0];$('#where').value=SO.user;
+  $('#tripCtl').hidden=false;$('#tripBtn').hidden=true;setSt('trip');SO.tl=[];SO.t=0;
+  log(`Trip started to ${esc(Z[SO.route[SO.route.length-1]][0])}. ${esc(names())} can follow your live location.`);}
+function endTrip(msg){if(msg)log(msg);SO.trip=null;SO.ok=0;$('#okBox').hidden=true;$('#tripCtl').hidden=true;$('#tripBtn').hidden=false;if(!SO.active)setSt('mon');}
+function askOk(kind){if(SO.ok>0||SO.active)return;SO.ok=20;SO.okKind=kind;$('#okBox').hidden=false;
+  log(kind==='stop'?'You stopped for longer than expected. Asking if you are OK.':'You left the planned route. Asking if you are OK.');}
+
+function sosLoop(dt){
+  if(!$('#v-sos').classList.contains('on'))return;
+  if(SO.holding){SO.hold+=dt;$('.sos .ring').style.setProperty('--p',Math.min(1,SO.hold/1.5));if(SO.hold>=1.5){SO.holding=false;SO.hold=0;$('.sos .ring').style.setProperty('--p',0);trigger('btn');}}
+  if(SO.ci>0){SO.ci-=dt;$('#ciTxt').textContent=tr(`Check-in due in ${Math.ceil(SO.ci)} s. Tap “I'm OK” to reset.`,`${Math.ceil(SO.ci)} s में चेक-इन। टाइमर फिर से शुरू करने के लिए “मैं ठीक हूँ” दबाएँ।`);if(SO.ci<=0){SO.ci=0;ciLabel();trigger('ci');}}
+  if(SO.ok>0){SO.ok-=dt;$('#okTxt').textContent=tr(`SOS goes out in ${Math.ceil(SO.ok)} s unless you answer.`,`जवाब न मिलने पर ${Math.ceil(SO.ok)} s में SOS चला जाएगा।`);if(SO.ok<=0){SO.ok=0;$('#okBox').hidden=true;trigger(SO.okKind);}}
+  SO.t+=dt;
+  const t=SO.trip;
+  if(t&&!t.paused&&!t.stopped){const a=Z[t.path[t.i]],b=Z[t.path[t.i+1]];const len=Math.hypot(b[1]-a[1],b[2]-a[2]);
+    t.p+=dt*22/len;if(t.p>=1){t.i++;t.p=0;SO.user=t.path[t.i];$('#where').value=SO.user;
+      if(t.i>=t.path.length-1){endTrip(`Arrived safely at ${esc(Z[SO.user][0])}. Contacts told the trip is over.`);}
+      else log(`Passed ${esc(Z[SO.user][0])}. Location update sent to contacts.`);}}
+  for(const u of SO.units){
+    if(u.to===null){
+      if(u===SO.target){if(u.path.length){u.to=u.path.shift();}else if(!u.arrived){u.arrived=true;log(`${u.name} reached ${esc(Z[u.at][0])}. Officers are with you.`);setSt('help');$('#sosState').style.color=C.grn;}continue;}
+      if(R()<dt*.4){u.to=pick(ADJ[u.at])[0];}continue;}
+    const len=Math.hypot(Z[u.to][1]-Z[u.at][1],Z[u.to][2]-Z[u.at][2]);
+    u.p+=dt*u.speed/len;if(u.p>=1){u.at=u.to;u.to=null;u.p=0;}
+  }
+  drawMap();
+  SO.lt=(SO.lt||0)+dt;if(SO.lt>1){SO.lt=0;renderLists();}
+}
+
+/* wiring */
+const zOpts=Z.map((z,i)=>`<option value="${i}">${z[0]}</option>`).join('');
+['#where','#rFrom','#rTo','#repZone'].forEach(s=>$(s).innerHTML=zOpts);$('#rTo').value=9;$('#rFrom').value=5;
+$('#where').onchange=e=>{if(!SO.active&&!SO.trip){SO.user=+e.target.value;renderLists();}};
+$('#map').addEventListener('click',e=>{const g=e.target.closest('[data-z]');if(g&&!SO.active&&!SO.trip){SO.user=+g.dataset.z;$('#where').value=SO.user;renderLists();}});
+const setN=n=>{SO.night=n;$('#tNight').classList.toggle('on',n);$('#tDay').classList.toggle('on',!n);planRoute();};
+$('#tNight').onclick=()=>setN(true);$('#tDay').onclick=()=>setN(false);
+$('#rSafe').onclick=()=>{SO.mode='safe';$('#rSafe').classList.add('on');$('#rFast').classList.remove('on');planRoute();};
+$('#rFast').onclick=()=>{SO.mode='fast';$('#rFast').classList.add('on');$('#rSafe').classList.remove('on');planRoute();};
+$('#rFrom').onchange=planRoute;$('#rTo').onchange=planRoute;
+$('#tripBtn').onclick=startTrip;
+$('#simStop').onclick=()=>{if(SO.trip){SO.trip.stopped=true;askOk('stop');}};
+$('#simOff').onclick=()=>{if(SO.trip){SO.trip.off=26;askOk('off');}};
+$('#tripEnd').onclick=()=>endTrip('Trip ended by you.');
+$('#okYes').onclick=()=>{SO.ok=0;$('#okBox').hidden=true;log('You confirmed you are OK. Trip continues.');if(SO.trip){SO.trip.stopped=false;SO.trip.off=0;}};
+const sb=$('#sosBtn');
+const hs=e=>{e.preventDefault();if(!SO.active){SO.holding=true;SO.hold=0;}},he=()=>{SO.holding=false;SO.hold=0;$('.sos .ring').style.setProperty('--p',0);};
+sb.addEventListener('pointerdown',hs);['pointerup','pointerleave','pointercancel'].forEach(t=>sb.addEventListener(t,he));
+sb.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)hs(e);});sb.addEventListener('keyup',he);
+$('#sirenBtn').onclick=()=>{SO.siren=!SO.siren;$('#sirenBtn').classList.toggle('on',SO.siren);sirenLabel();if(!SO.siren)sirenOff();else if(SO.active&&!SO.silent)sirenOn();};
+$('#silentBtn').onclick=()=>{SO.silent=!SO.silent;$('#silentBtn').classList.toggle('on',SO.silent);if(SO.silent)sirenOff();};
+$('#safe').onclick=()=>{if($('#pin').value==='1234')stand('Caller cancelled with the safety PIN. Units stood down, contacts told you are safe.');
+  else{SO.pinBad=true;pinLabel();if(SO.active)log('Wrong PIN entered to cancel. Alert kept active.');}};
+$('#ciBtn').onclick=()=>{SO.ci=+$('#ci').value;ciLabel();};
+$('#contacts').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){SO.contacts.splice(+b.dataset.rm,1);store.set('sj-contacts',SO.contacts);renderLists();}});
+$('#cForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#cName').value.trim(),p=$('#cPhone').value.trim();if(!n||!p)return;
+  SO.contacts.push([n,'Contact',p]);store.set('sj-contacts',SO.contacts);$('#cName').value='';$('#cPhone').value='';renderLists();});
+$('#repForm').addEventListener('submit',e=>{e.preventDefault();const d=new Date();
+  SO.reports.push({z:+$('#repZone').value,type:$('#repType').value,t:`${pad(d.getHours())}:${pad(d.getMinutes())}`});store.set('sj-reports',SO.reports);planRoute();renderLists();});
+/* fake call */
+let fkT=null;
+const fkLabels=()=>{$('#fkState').textContent=tr('Incoming call…','कॉल आ रही है…');$('#fkSub').textContent=tr('mobile','मोबाइल');$('#fkNo').textContent=tr('Decline','काटें');};
+$('#fakeBtn').onclick=()=>{$('#fake').hidden=false;fkLabels();$('#fkYes').hidden=false;
+  try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=440;g.gain.value=0;o.connect(g);g.connect(AC.destination);o.start();
+    for(let i=0;i<6;i++){g.gain.setValueAtTime(.08,AC.currentTime+i*1.2);g.gain.setValueAtTime(0,AC.currentTime+i*1.2+.6);}o.stop(AC.currentTime+7.2);SO.ringO=o;}catch(e){}};
+$('#fkYes').onclick=()=>{try{SO.ringO&&SO.ringO.stop();}catch(e){}let s=0;$('#fkYes').hidden=true;$('#fkNo').textContent=tr('End call','कॉल ख़त्म करें');
+  const lines=lang==='hi'?['“कहाँ हो? मैं बाहर इंतज़ार कर रही हूँ।”','“फ़ोन पर बनी रहो, मुझे तुम्हारी लोकेशन दिख रही है।”','“तुम्हारा भाई तुम्हें लेने आ रहा है।”']
+    :['“Where are you? I’m waiting outside.”','“Stay on the line, I can see your location.”','“Your brother is coming to pick you up.”'];
+  fkT=setInterval(()=>{s++;$('#fkState').textContent=tr('On call','कॉल पर')+` · 0:${pad(s)}`;$('#fkSub').textContent=lines[Math.floor(s/4)%lines.length];},1000);};
+$('#fkNo').onclick=()=>{try{SO.ringO&&SO.ringO.stop();}catch(e){}clearInterval(fkT);fkT=null;$('#fake').hidden=true;fkLabels();};
+planRoute();renderLists();
+
+/* ---------- language switch ---------- */
+function relabel(){
+  document.title=tr('Smart junction prototype','स्मार्ट जंक्शन प्रोटोटाइप');
+  $$('#langBtn span').forEach(s=>s.classList.toggle('cur',s.lang===lang));
+  $('#play').textContent=S.run?tr('Pause','रोकें'):tr('Play','चलाएँ');$('#copy').textContent=tr('Copy','कॉपी');
+  dayLabel();accLabel();sirenLabel();ciLabel();pinLabel();setSt(SO.st);
+  if(!(SO.ci>0))$('#ciTxt').textContent=ciIdle();
+  if(!fkT)fkLabels();
+  renderPipe();renderSide();renderLists();gwUi();sigUi=1;
+}
+$('#langBtn').onclick=()=>{lang=lang==='hi'?'en':'hi';store.set('sj-lang',lang);applyLang();};
+
+/* ---------- start ---------- */
+applyLang();route();warm();drawMap();requestAnimationFrame(t=>{last=t;loop(t);});
+}
+</script>
+</body>
+</html>
