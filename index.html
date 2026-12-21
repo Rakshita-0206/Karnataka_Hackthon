@@ -218,6 +218,28 @@ details.tech{background:var(--panel);border:1px solid var(--line);border-radius:
 details.tech>summary{font-size:15.5px;font-weight:600;color:var(--ink);min-height:36px}
 details.tech[open]{padding-bottom:20px}
 table.t{font-size:14px}table.t th{font-size:12.5px;text-transform:none;letter-spacing:.01em}
+.tip{margin-top:12px;background:#2b2410;border:1px solid #6b5a1e;border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.55}
+.tip b{color:var(--yel);font-weight:600}
+.netq{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--panel2);border-radius:12px;padding:8px 12px;margin:0 0 14px;font-size:13.5px}
+.netq span{display:inline-flex;align-items:center;gap:8px}.netq .dot{width:9px;height:9px}
+.netq button{min-height:32px;font-size:13px;padding:0 10px}
+.privacy{margin-top:10px;background:#15202b;border:1px solid #27425e;border-radius:12px;padding:10px 14px;font-size:13.5px}
+.privacy .muted{display:block;margin-top:4px;font-size:12.5px}
+.tiers{display:grid;gap:8px;margin-top:12px}
+.tier{border-radius:10px;padding:10px 12px;font-size:14px;border-left:4px solid}
+.tier.hi{background:#173d2722;border-color:var(--grn)}.tier.un{background:#3d331722;border-color:var(--yel)}.tier.lo{background:#3d171422;border-color:var(--red)}
+.exits{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:10px}
+.exits div{background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--mute)}
+.exits b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+#revStats h3{margin-top:12px}
+.sbar{margin:12px 0}
+.sbar .sl{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:5px}
+.sbar .sl b{font-variant-numeric:tabular-nums}
+.sbar .st{height:12px;border-radius:6px;background:var(--panel2);overflow:hidden}
+.sbar .st i{display:block;height:100%;border-radius:6px;transition:width .4s}
+.clist2{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+table.cmpt td:first-child{font-weight:600;white-space:nowrap}
+code{font:13px ui-monospace,Consolas,monospace;background:var(--panel2);padding:1px 5px;border-radius:5px}
 @media(max-width:760px){
   .hnav{width:100%}
   nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%;padding-bottom:2px}
@@ -229,7 +251,7 @@ table.t{font-size:14px}table.t th{font-size:12.5px;text-transform:none;letter-sp
 </head>
 <body>
 <header class="band">
-  <div><small data-i18n="hSub">Tech Vanguard · evidence-first traffic enforcement, no-plate checks and signal timing</small><h1 data-i18n="hTitle">Silk Board smart junction</h1></div>
+  <div><small data-i18n="hSub">Evidence-first traffic enforcement, no-plate checks and signal timing</small><h1 data-i18n="hTitle">Silk Board smart junction</h1></div>
   <div class="hnav">
     <nav aria-label="Modules" data-i18n-al="navAl">
       <a href="#detect" data-v="detect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span data-i18n="navDet">Violation detection</span></a>
@@ -301,6 +323,7 @@ table.t{font-size:14px}table.t th{font-size:12.5px;text-transform:none;letter-sp
         <button data-inj="triple" data-i18n="injTriple">Triple riding</button>
         <button data-inj="noplate" data-i18n="injNoplate">Bike with no plate</button>
       </div>
+      <div class="tip" id="condTip" hidden></div>
     </div>
     <aside class="card">
       <div class="kpis">
@@ -310,6 +333,7 @@ table.t{font-size:14px}table.t th{font-size:12.5px;text-transform:none;letter-sp
         <div class="kpi"><b id="kReview">0</b><span data-i18n="kReview">waiting for review</span></div>
       </div>
       <p class="muted" id="plateStates" style="margin:-4px 0 12px"></p>
+      <div class="netq"><span id="netTxt"></span><button id="netBtn"></button></div>
       <h2 data-i18n="challans">Cases (evidence packages)</h2>
       <ol id="feed"></ol>
       <p class="muted" id="feedEmpty" data-i18n="feedEmpty">Cases appear here. Nothing is sent until an officer approves.</p>
@@ -330,6 +354,7 @@ table.t{font-size:14px}table.t th{font-size:12.5px;text-transform:none;letter-sp
         </div>
         <div class="tabs"><button id="tOwner" class="on" data-i18n="tOwner">Owner notice</button><button id="tAuth" data-i18n="tAuth">Authority notice</button><button id="copy">Copy</button></div>
         <pre id="dText"></pre>
+        <div class="privacy" data-i18n="privBox"><b>Privacy:</b> everything except the flagged vehicle is blurred. Kept 90 days, visible only to authorised roles. <span class="muted">Roadmap: VisionGuard-style dual-YOLOv8 encryption of faces and plates, keeping over 95% of the road scene usable.</span></div>
       </div>
     </div>
     <div class="card">
@@ -371,6 +396,16 @@ table.t{font-size:14px}table.t th{font-size:12.5px;text-transform:none;letter-sp
       <span class="muted" id="sClock"></span>
     </div>
     <div class="sliders" id="sl"></div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2 data-i18n="frH">Results from real hardware trials (published)</h2>
+    <p class="muted" style="margin:6px 0 0" data-i18n="frP">IoT + edge-AI adaptive signals tested on real hardware reported these gains. They are published results, not results of the simulator on this page.</p>
+    <div class="eco">
+      <div><b>−27.2%</b><span class="muted" data-i18n="frA">vehicle idle time</span></div>
+      <div><b>+21.1%</b><span class="muted" data-i18n="frB">vehicles let through</span></div>
+      <div><b>−18.1%</b><span class="muted" data-i18n="frC">CO₂ emissions</span></div>
+    </div>
   </div>
 
   <div class="lower" style="margin-top:18px">
@@ -555,6 +590,31 @@ table.t{font-size:14px}table.t th{font-size:12.5px;text-transform:none;letter-sp
       <p class="muted" style="margin:6px 0 0" data-i18n="doneP">Owners can appeal. A different officer decides the appeal.</p>
       <div id="caseDone" class="scroll"></div></div>
   </div>
+  <div class="two" style="margin-top:18px">
+    <div class="card">
+      <h2 data-i18n="triH">How the computer decides who sees a case</h2>
+      <div class="tiers">
+        <div class="tier hi" data-i18n="triHi"><b>High confidence (0.75 and above)</b> → goes to an officer.</div>
+        <div class="tier un" data-i18n="triUn"><b>Uncertain (0.50 to 0.75)</b> → goes to an officer, marked “uncertain”.</div>
+        <div class="tier lo" data-i18n="triLo"><b>Below 0.50</b> → dropped and counted, never fined.</div>
+      </div>
+      <p style="margin:12px 0 0" data-i18n="triHarm"><b>Why these limits?</b> They cap the harm of a wrong fine (a false-positive harm bound). If the queue gets long, we add reviewer time or defer cases; we never lower the bar to clear the queue.</p>
+      <h3 style="margin-top:16px" data-i18n="exH">Four exits for an uncertain case</h3>
+      <div class="exits">
+        <div data-i18n="ex1"><b>Review now</b>an officer decides today</div>
+        <div data-i18n="ex2"><b>Aggregate</b>group repeat events from one vehicle</div>
+        <div data-i18n="ex3"><b>Defer / re-score</b>wait for a clearer frame or plate read</div>
+        <div data-i18n="ex4"><b>Escalate to policy</b>the rule itself needs a decision</div>
+      </div>
+      <p class="muted" style="margin:8px 0 0" data-i18n="exNote">In this demo every uncertain case uses “Review now”. The other three exits are part of the design for busy days.</p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="anH">Reviewer analytics</h2>
+      <p class="muted" style="margin:6px 0 0" data-i18n="anP">Where the camera gets it wrong, from officer decisions in this session (MIRS-style tracking).</p>
+      <div id="revStats"></div>
+    </div>
+  </div>
+
   <div class="card" style="margin-top:18px">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:end">
       <div><h2 data-i18n="audH">Audit log</h2><p class="muted" style="margin:6px 0 0" data-i18n="audP">Who did what, and when. Only officers and the supervisor can see it.</p></div>
@@ -615,8 +675,23 @@ table.t{font-size:14px}table.t th{font-size:12.5px;text-transform:none;letter-sp
     <li data-i18n="gBm2"><b>Try it:</b> press <b>Run benchmark</b>, then move the slider and watch the numbers change.</li>
     <li data-i18n="gBm3">Lower down, the <b>hotspot map</b> shows which junctions and hours have the most violations, and whether police enforcement or better signal timing would help more.</li>
   </ul></details>
-  <div class="banner"><b data-i18n="bmB">Read this first:</b> <span data-i18n="bmBT">these figures are measured on the simulated camera scene against the simulator's own ground truth. They show how the benchmark will be reported, per condition and including weak spots. They are not real-world accuracy. Real figures will come from our own labelled Indian-road footage, and we will not compare them with other papers' headline numbers.</span></div>
-  <div class="card">
+  <div class="banner"><b data-i18n="bmB">Read this first:</b> <span data-i18n="bmBT">these figures are measured on the simulated camera scene against the simulator's own ground truth. They show how the benchmark will be reported, per condition and including weak spots. They are not real-world accuracy. Real figures will come from our own labelled Indian-road footage, and we will not present other papers' figures as our own.</span></div>
+  <div class="card stress" id="stressCard">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:end">
+      <div><h2 data-i18n="stH">Night &amp; rain stress test</h2>
+        <p class="muted" style="margin:6px 0 0" data-i18n="stP">Why the camera hands more cases to people in bad weather. <b>Figures from published studies, not measured by this prototype.</b></p></div>
+      <div class="tabs" style="margin:0"><button id="stPlate" class="on" data-i18n="stBP">Plate detection</button><button id="stOcr" data-i18n="stBO">Plate reading (OCR)</button></div>
+    </div>
+    <div id="stChart"></div>
+    <div class="cards3">
+      <div><h3 data-i18n="sn1h">Majority vote</h3><p class="muted" data-i18n="sn1p">A plate is accepted only after 3 matching reads of the same tracked vehicle (one ByteTrack ID). One blurry frame cannot fine anyone.</p></div>
+      <div><h3 data-i18n="sn2h">Lower confidence, a person checks</h3><p class="muted" data-i18n="sn2p">At night and in rain scores drop, so more cases are marked uncertain and an officer reviews them.</p></div>
+      <div><h3 data-i18n="sn3h">Unreadable, manual queue</h3><p class="muted" data-i18n="sn3p">If no plate wins the vote, the case waits for an officer to type the plate. It is never guessed.</p></div>
+    </div>
+    <p class="muted" style="margin:12px 0 0" data-i18n="stSim">See the same effect in our own simulator: run the benchmark below and compare Day with Night and Rain.</p>
+  </div>
+
+  <div class="card" style="margin-top:18px">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:end">
       <div><h2 data-i18n="bmH">Accuracy report by condition (simulated scene)</h2>
         <p class="muted" style="margin:6px 0 0" data-i18n="bmP">How often the camera is right in day, night, rain and heavy traffic, and how many alerts reach an officer.</p></div>
@@ -677,11 +752,12 @@ table.t{font-size:14px}table.t th{font-size:12.5px;text-transform:none;letter-sp
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center"><h2 data-i18n="dmH">The 2-minute demo</h2><button id="wAgain" data-i18n="wAgain">Show the welcome panel again</button></div>
     <p class="muted" style="margin:6px 0 0" data-i18n="dmP">Press Go on each step in order. Each one opens the right tab and tells you what to click.</p>
     <ol>
-      <li><span data-i18n="dm1">Play a junction clip: the system flags a helmetless rider and a no-plate bike.</span> <button data-demo="1" data-i18n="go">Go</button></li>
-      <li><span data-i18n="dm2">Open the review queue: approve one case, reject one; show the timer and the audit log.</span> <button data-demo="2" data-i18n="go">Go</button></li>
-      <li><span data-i18n="dm3">No-plate bike: confirm the checkpoint alert, open the chassis tool, show a mismatch result.</span> <button data-demo="3" data-i18n="go">Go</button></li>
-      <li><span data-i18n="dm4">Show the accuracy table by condition, including the weak spots.</span> <button data-demo="4" data-i18n="go">Go</button></li>
-      <li><span data-i18n="dm5">Show the hotspot chart, then fixed against adaptive signal results with the simulation label visible.</span> <button data-demo="5" data-i18n="go">Go</button></li>
+      <li><span data-i18n="dm1">Inject a violation: a rider without a helmet and a bike with a muddy plate.</span> <button data-demo="1" data-i18n="go">Go</button></li>
+      <li><span data-i18n="dm2">Switch the camera to Night and watch confidence drop and more cases get marked uncertain.</span> <button data-demo="2" data-i18n="go">Go</button></li>
+      <li><span data-i18n="dm3">Open the evidence package: only the flagged vehicle is sharp, everything else is blurred.</span> <button data-demo="3" data-i18n="go">Go</button></li>
+      <li><span data-i18n="dm4">The officer decides: approve the case, or type the muddy plate in the manual queue.</span> <button data-demo="4" data-i18n="go">Go</button></li>
+      <li><span data-i18n="dm5">Show the night &amp; rain stress test and the accuracy table by condition.</span> <button data-demo="5" data-i18n="go">Go</button></li>
+      <li><span data-i18n="dm6">Finish with fixed against smart signals (simulation label visible).</span> <button data-demo="6" data-i18n="go">Go</button></li>
     </ol>
   </div>
 
@@ -714,6 +790,50 @@ table.t{font-size:14px}table.t th{font-size:12.5px;text-transform:none;letter-sp
         <li data-i18n="f3f"><span class="who off">OFFICER</span> Engineer reads the recommendation on a dashboard</li></ol></div></div>
     </div>
     <p class="muted" style="margin:12px 0 0" data-i18n="flShared"><b>Shared layer:</b> audit log · hotspot analytics · accuracy report by condition · rejected cases feed retraining.</p>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2 data-i18n="bpH">Browser simulation vs. real-video Python pipeline</h2>
+    <p class="muted" style="margin:6px 0 0" data-i18n="bpP">Same rules and the same evidence-first flow; only the input changes.</p>
+    <div class="scroll" style="max-height:none"><table class="t cmpt">
+      <tr><th data-i18n="bpS">Step</th><th data-i18n="bpB">In this browser demo</th><th data-i18n="bpR">In the Python pipeline (real video)</th></tr>
+      <tr><td data-i18n="bp1a">Detect</td><td data-i18n="bp1b">Simulated detector with set error rates per condition</td><td data-i18n="bp1c">YOLOv8 on CCTV frames</td></tr>
+      <tr><td data-i18n="bp2a">Track</td><td data-i18n="bp2b">One ID per simulated vehicle</td><td data-i18n="bp2c">ByteTrack stable IDs</td></tr>
+      <tr><td data-i18n="bp3a">Read plate</td><td data-i18n="bp3b">Simulated OCR; 3 matching reads to accept</td><td data-i18n="bp3c">EasyOCR with the same 3-read majority vote</td></tr>
+      <tr><td data-i18n="bp4a">Red-light rule</td><td data-i18n="bp4b"><code>RedLight ∧ VehicleCrossesStopLine</code> on a virtual stop line</td><td data-i18n="bp4c">Same rule on the real stop line; 94.5% accuracy and 95.2% precision reported in simulation benchmarks</td></tr>
+      <tr><td data-i18n="bp5a">Evidence &amp; review</td><td data-i18n="bp5b">Blurred snapshot, officer approval, audit log</td><td data-i18n="bp5c">The same evidence package, built from real video clips</td></tr>
+    </table></div>
+  </div>
+
+  <div class="lower" style="margin-top:18px">
+    <div class="card">
+      <h2 data-i18n="egH">Upgrade path for CPUs and edge devices</h2>
+      <h3 style="margin-top:12px" data-i18n="egAh">Faster plate reading on a normal CPU</h3>
+      <ul class="clist2">
+        <li data-i18n="egA1">Today: EasyOCR, about 400 ms per plate crop on CPU</li>
+        <li data-i18n="egA2">Next: ONNX <b>fast-plate-ocr</b>, about 12.5 ms per crop, over 35 FPS on CPU</li>
+        <li data-i18n="egA3">Projection-profile deskewing straightens tilted plates in 2.1 ms</li>
+      </ul>
+      <h3 style="margin-top:12px" data-i18n="egBh">Edge box at the junction</h3>
+      <ul class="clist2">
+        <li data-i18n="egB1">Jetson Orin NX (Edge-AI.DE-style deployment)</li>
+        <li data-i18n="egB2">30+ FPS, under 200 ms latency, 95% accuracy reported</li>
+        <li data-i18n="egB3">Video stays at the junction; only flagged evidence leaves the box</li>
+      </ul>
+      <p class="note" data-i18n="egN">Published or vendor-reported figures. We will measure our own before quoting them as ours.</p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="gvH">Privacy &amp; governance</h2>
+      <p class="muted" style="margin:6px 0 0" data-i18n="gvP">Deployment policy, following an SF.gov-style surveillance technology policy.</p>
+      <ul class="clist2">
+        <li data-i18n="gv1"><b>Limited use:</b> traffic rules only; no general tracking of people.</li>
+        <li data-i18n="gv2"><b>Blur now, encrypt next:</b> bystanders are blurred today; VisionGuard-style dual-YOLOv8 encryption of faces and plates is on the roadmap, keeping over 95% of the road scene usable.</li>
+        <li data-i18n="gv3"><b>Encryption:</b> evidence encrypted in storage and in transit.</li>
+        <li data-i18n="gv4"><b>Role-based access:</b> officers decide, the supervisor views, the city planner sees totals only.</li>
+        <li data-i18n="gv5"><b>Defined retention:</b> flagged clips 90 days; temporary chassis photos deleted when the alert closes.</li>
+        <li data-i18n="gv6"><b>Offline-safe evidence queue:</b> if the network drops, cases wait on the edge box and are re-sent with their case ID, so nothing is lost or duplicated. Try it on the Violation detection tab.</li>
+      </ul>
+    </div>
   </div>
 
   <details class="more tech"><summary data-i18n="techS">Technical details: setup, failure handling, architecture</summary>
@@ -776,10 +896,9 @@ table.t{font-size:14px}table.t th{font-size:12.5px;text-transform:none;letter-sp
 </div></main>
 
 <footer class="band"><div class="wrap">
-  <span data-i18n="foot">Prototype of the Tech Vanguard project. Code:</span>
+  <span data-i18n="foot">Yuva Spark prototype · all data shown is simulated. Code:</span>
   <a href="https://github.com/pawankushwahh/Traffic-management-and-women-safety" data-i18n="footDet">violation detection</a> ·
   <a href="https://github.com/pawankushwahh/Signal_Automation" data-i18n="footSig">signal automation</a>.
-  <!-- women safety SOS repo link (hidden with the SOS tab): <a href="https://github.com/RAVI-RAJPUT-UMATH/Women_Safety" data-i18n="footSos">women safety SOS</a> -->
 </div></footer>
 
 <script>
@@ -794,7 +913,7 @@ let RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches;}catc
 /* ---------- language (English / Kannada) ---------- */
 let lang=store.get('sj-lang','en')==='kn'?'kn':'en';
 const tr=(en,kn)=>lang==='kn'?kn:en, trm=(m,s)=>lang==='kn'&&m[s]||s;
-const KN={hSub:'Tech Vanguard · ಸಾಕ್ಷ್ಯ-ಮೊದಲು ಸಂಚಾರ ಜಾರಿ, ಪ್ಲೇಟ್ ಇಲ್ಲದ ವಾಹನ ತಪಾಸಣೆ ಮತ್ತು ಸಿಗ್ನಲ್ ಸಮಯ',hTitle:'ಸಿಲ್ಕ್ ಬೋರ್ಡ್ ಸ್ಮಾರ್ಟ್ ಜಂಕ್ಷನ್',navAl:'ಮಾಡ್ಯೂಲ್‌ಗಳು',
+const KN={hSub:'ಸಾಕ್ಷ್ಯ-ಮೊದಲು ಸಂಚಾರ ಜಾರಿ, ಪ್ಲೇಟ್ ಇಲ್ಲದ ವಾಹನ ತಪಾಸಣೆ ಮತ್ತು ಸಿಗ್ನಲ್ ಸಮಯ',hTitle:'ಸಿಲ್ಕ್ ಬೋರ್ಡ್ ಸ್ಮಾರ್ಟ್ ಜಂಕ್ಷನ್',navAl:'ಮಾಡ್ಯೂಲ್‌ಗಳು',
   navDet:'ಉಲ್ಲಂಘನೆ ಪತ್ತೆ',navRev:'ಅಧಿಕಾರಿ ಪರಿಶೀಲನೆ',navNp:'ಪ್ಲೇಟ್ ಇಲ್ಲ & ಚಾಸಿಸ್ ತಪಾಸಣೆ',navSig:'ಸಿಗ್ನಲ್ ಸಮಯ',navBench:'ನಿಖರತೆ & ಹಾಟ್‌ಸ್ಪಾಟ್',navAbout:'ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ',
   roleL:'ಲಾಗ್ ಇನ್ ಆದವರು',roleTip:'ಡೆಮೊ ಸ್ವಿಚ್. ಅಧಿಕಾರಿಗಳು ಅನುಮೋದಿಸಬಹುದು ಮತ್ತು ತಿರಸ್ಕರಿಸಬಹುದು; ಮೇಲ್ವಿಚಾರಕರು ನೋಡಬಹುದು ಮಾತ್ರ; ನಗರ ಯೋಜಕರು ಆಡಿಟ್ ಲಾಗ್ ನೋಡಲಾಗದು. ಮೇಲ್ಮನವಿಯನ್ನು ಪ್ರಕರಣ ಅನುಮೋದಿಸಿದ ಅಧಿಕಾರಿಗಿಂತ ಬೇರೆ ಅಧಿಕಾರಿ ತೀರ್ಮಾನಿಸಬೇಕು.',
   stMods:'ಒಂದೇ ಕ್ಯಾಮೆರಾ ಫೀಡ್‌ನಲ್ಲಿ ಮಾಡ್ಯೂಲ್‌ಗಳು',stAuto:'ಸ್ವಯಂಚಾಲಿತ ದಂಡ',stHuman:'ಪ್ರತಿ ಪ್ರಕರಣವನ್ನು ಮನುಷ್ಯ ಅನುಮೋದಿಸುತ್ತಾರೆ',stPend:'ಅಧಿಕಾರಿಗಾಗಿ ಕಾಯುತ್ತಿರುವ ಪ್ರಕರಣಗಳು',
@@ -860,7 +979,7 @@ const KN={hSub:'Tech Vanguard · ಸಾಕ್ಷ್ಯ-ಮೊದಲು ಸಂಚ
   regH:'ಮಾದರಿ ನೋಂದಣಿ ದಾಖಲೆ',regP:'ಕೇವಲ ಮಾದರಿ ದಾಖಲೆಗಳು, ಕಳವಾದ ಮತ್ತು ಹೋಲುವ ಪ್ರಕರಣಗಳೂ ಸೇರಿ. ನಿಜವಾದ ಅಳವಡಿಕೆ ಅನುಮೋದಿತ ಸಂಯೋಜನೆಯ ಮೂಲಕ ಅಧಿಕೃತ ನೋಂದಣಿ ದಾಖಲೆಗೆ ಸಂಪರ್ಕಗೊಳ್ಳುತ್ತದೆ.',regDown:'ನೋಂದಣಿ ದಾಖಲೆ ಲಭ್ಯವಿಲ್ಲದ ಸ್ಥಿತಿಯನ್ನು ಅನುಕರಿಸಿ',
   clH:'ಪ್ಲೇಟ್ ನಕಲು ಪರಿಶೀಲನೆ',clP:'ನಕಲಿ ಪ್ಲೇಟ್ ಹಿಡಿಯಲು, ಪ್ಲೇಟ್ ಅನ್ನು ಕ್ಯಾಮೆರಾ ಕಂಡ ವಾಹನದೊಂದಿಗೆ ಹೋಲಿಸುತ್ತದೆ.',clBtn:'ಪ್ಲೇಟ್ ಪರಿಶೀಲಿಸಿ',
   npNote:'ಸಿಮ್ಯುಲೇಶನ್: ಎಚ್ಚರಿಕೆಗಳು, ಚಾಸಿಸ್ ಫೋಟೋಗಳು ಮತ್ತು ನೋಂದಣಿ ದಾಖಲೆಗಳು ಮಾದರಿ ಡೇಟಾ. ತಾತ್ಕಾಲಿಕ ಡೇಟಾ (ಚಾಸಿಸ್ ಫೋಟೋಗಳು) ಎಚ್ಚರಿಕೆ ಮುಚ್ಚಿದಾಗ ಅಳಿಸಲಾಗುತ್ತದೆ; ಫಲಿತಾಂಶ ಆಡಿಟ್ ಲಾಗ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.',
-  bmB:'ಮೊದಲು ಇದನ್ನು ಓದಿ:',bmBT:'ಈ ಅಂಕಿಗಳನ್ನು ಸಿಮ್ಯುಲೇಟ್ ಮಾಡಿದ ಕ್ಯಾಮೆರಾ ದೃಶ್ಯದಲ್ಲಿ, ಸಿಮ್ಯುಲೇಟರ್‌ನ ಸ್ವಂತ ನಿಜಸ್ಥಿತಿಯೊಂದಿಗೆ ಹೋಲಿಸಿ ಅಳೆಯಲಾಗಿದೆ. ಬೆಂಚ್‌ಮಾರ್ಕ್ ಅನ್ನು ಪ್ರತಿ ಪರಿಸ್ಥಿತಿಗೆ ಮತ್ತು ದುರ್ಬಲ ಅಂಶಗಳನ್ನೂ ಒಳಗೊಂಡು ಹೇಗೆ ವರದಿ ಮಾಡಲಾಗುವುದು ಎಂಬುದನ್ನು ಅವು ತೋರಿಸುತ್ತವೆ. ಇವು ನಿಜ ಪ್ರಪಂಚದ ನಿಖರತೆ ಅಲ್ಲ. ನಿಜವಾದ ಅಂಕಿಅಂಶಗಳು ನಮ್ಮದೇ ಲೇಬಲ್ ಮಾಡಿದ ಭಾರತೀಯ ರಸ್ತೆ ವೀಡಿಯೊದಿಂದ ಬರುತ್ತವೆ, ಮತ್ತು ಅವನ್ನು ಇತರ ಪ್ರಬಂಧಗಳ ಪ್ರಮುಖ ಅಂಕಿಗಳೊಂದಿಗೆ ಹೋಲಿಸುವುದಿಲ್ಲ.',
+  bmB:'ಮೊದಲು ಇದನ್ನು ಓದಿ:',bmBT:'ಈ ಅಂಕಿಗಳನ್ನು ಸಿಮ್ಯುಲೇಟ್ ಮಾಡಿದ ಕ್ಯಾಮೆರಾ ದೃಶ್ಯದಲ್ಲಿ, ಸಿಮ್ಯುಲೇಟರ್‌ನ ಸ್ವಂತ ನಿಜಸ್ಥಿತಿಯೊಂದಿಗೆ ಹೋಲಿಸಿ ಅಳೆಯಲಾಗಿದೆ. ಬೆಂಚ್‌ಮಾರ್ಕ್ ಅನ್ನು ಪ್ರತಿ ಪರಿಸ್ಥಿತಿಗೆ ಮತ್ತು ದುರ್ಬಲ ಅಂಶಗಳನ್ನೂ ಒಳಗೊಂಡು ಹೇಗೆ ವರದಿ ಮಾಡಲಾಗುವುದು ಎಂಬುದನ್ನು ಅವು ತೋರಿಸುತ್ತವೆ. ಇವು ನಿಜ ಪ್ರಪಂಚದ ನಿಖರತೆ ಅಲ್ಲ. ನಿಜವಾದ ಅಂಕಿಅಂಶಗಳು ನಮ್ಮದೇ ಲೇಬಲ್ ಮಾಡಿದ ಭಾರತೀಯ ರಸ್ತೆ ವೀಡಿಯೊದಿಂದ ಬರುತ್ತವೆ, ಮತ್ತು ಇತರ ಪ್ರಬಂಧಗಳ ಅಂಕಿಗಳನ್ನು ನಮ್ಮದೆಂದು ತೋರಿಸುವುದಿಲ್ಲ.',
   bmH:'ಪರಿಸ್ಥಿತಿಯ ಪ್ರಕಾರ ನಿಖರತೆ ವರದಿ (ಸಿಮ್ಯುಲೇಟೆಡ್ ದೃಶ್ಯ)',bmP:'ಹಗಲು, ರಾತ್ರಿ, ಮಳೆ ಮತ್ತು ದಟ್ಟ ಸಂಚಾರದಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಎಷ್ಟು ಸರಿ, ಮತ್ತು ಎಷ್ಟು ಎಚ್ಚರಿಕೆಗಳು ಅಧಿಕಾರಿಯನ್ನು ತಲುಪುತ್ತವೆ.',
   bmRun:'ಬೆಂಚ್‌ಮಾರ್ಕ್ ಓಡಿಸಿ (ಪ್ರತಿ ಪರಿಸ್ಥಿತಿಗೆ 30 ಸಿಮ್ಯುಲೇಟೆಡ್ ನಿಮಿಷ)',thrL:'ಇದಕ್ಕಿಂತ ಕಡಿಮೆ ವಿಶ್ವಾಸದ ಘಟನೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ',thrP:'ಹೆಚ್ಚಿಸಿದರೆ = ಅಧಿಕಾರಿಗಳಿಗೆ ಕಡಿಮೆ ತಪ್ಪು ಎಚ್ಚರಿಕೆ, ಆದರೆ ಹೆಚ್ಚು ನಿಜ ಉಲ್ಲಂಘನೆಗಳು ತಪ್ಪುತ್ತವೆ.',
   bmV:'ಉಲ್ಲಂಘನೆಗಳು: ಸಿಮ್ಯುಲೇಟೆಡ್ ದೃಶ್ಯ (ಹೆಲ್ಮೆಟ್ ಇಲ್ಲ, ಮೂವರ ಸವಾರಿ)',bmPS:'ಪ್ಲೇಟ್ ಸ್ಥಿತಿ: ಸಿಮ್ಯುಲೇಟೆಡ್ ದೃಶ್ಯ (ಪ್ಲೇಟ್ ಇಲ್ಲ)',bmOcr:'OCR ನಿಖರತೆ: ಸಿಮ್ಯುಲೇಟೆಡ್ ದೃಶ್ಯ',bmWeak:'ದುರ್ಬಲ ಅಂಶಗಳು ಮತ್ತು ವೈಫಲ್ಯ ಪ್ರಕರಣಗಳು (ಸಿಮ್ಯುಲೇಟೆಡ್)',bmSplit:'ವಿಶ್ವಾಸದ ವಿಭಜನೆ (ಲೈವ್ ಸಿಮ್ಯುಲೇಟೆಡ್ ಕ್ಯಾಮೆರಾ)',
@@ -874,9 +993,9 @@ const KN={hSub:'Tech Vanguard · ಸಾಕ್ಷ್ಯ-ಮೊದಲು ಸಂಚ
   mD:'ಬೆಂಚ್‌ಮಾರ್ಕ್ + ವಿಶ್ಲೇಷಣೆ',mDp:'ಪ್ರತಿ ಪರಿಸ್ಥಿತಿಯ ನಿಖರತೆ, ಅಧಿಕಾರಿಯ ಕೆಲಸದ ಹೊರೆ, ಜಂಕ್ಷನ್ ಮತ್ತು ಗಂಟೆಯ ಪ್ರಕಾರ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು.',
   open:'ತೆರೆಯಿರಿ',build:'<b>ನಿರ್ಮಾಣ ಕ್ರಮ:</b> A + D, ನಂತರ B, ನಂತರ C. ಸಮಯ ಕಡಿಮೆಯಾದರೆ ಕೆಳಗಿನಿಂದ ಕತ್ತರಿಸಿ; A, B ಅಥವಾ D ಅನ್ನು ಎಂದಿಗೂ ಕತ್ತರಿಸಬೇಡಿ.',
   dmH:'ಎರಡು ನಿಮಿಷದ ಡೆಮೊ',dmP:'ಪ್ರತಿ ಹಂತದಲ್ಲಿ “ಹೋಗಿ” ಅನ್ನು ಕ್ರಮವಾಗಿ ಒತ್ತಿ. ಪ್ರತಿಯೊಂದೂ ಸರಿಯಾದ ಟ್ಯಾಬ್ ತೆರೆದು ಏನು ಕ್ಲಿಕ್ ಮಾಡಬೇಕೆಂದು ಹೇಳುತ್ತದೆ.',go:'ಹೋಗಿ',
-  dm1:'ಜಂಕ್ಷನ್ ಕ್ಲಿಪ್ ಓಡಿಸಿ: ವ್ಯವಸ್ಥೆ ಹೆಲ್ಮೆಟ್ ಇಲ್ಲದ ಸವಾರ ಮತ್ತು ಪ್ಲೇಟ್ ಇಲ್ಲದ ಬೈಕ್ ಅನ್ನು ಗುರುತಿಸುತ್ತದೆ.',dm2:'ಪರಿಶೀಲನೆ ಸಾಲು ತೆರೆಯಿರಿ: ಒಂದು ಪ್ರಕರಣ ಅನುಮೋದಿಸಿ, ಒಂದನ್ನು ತಿರಸ್ಕರಿಸಿ; ಟೈಮರ್ ಮತ್ತು ಆಡಿಟ್ ಲಾಗ್ ತೋರಿಸಿ.',
-  dm3:'ಪ್ಲೇಟ್ ಇಲ್ಲದ ಬೈಕ್: ತಪಾಸಣಾ ಕೇಂದ್ರದ ಎಚ್ಚರಿಕೆ ಖಚಿತಪಡಿಸಿ, ಚಾಸಿಸ್ ಉಪಕರಣ ತೆರೆಯಿರಿ, ಹೊಂದಾಣಿಕೆ ಇಲ್ಲದ ಫಲಿತಾಂಶ ತೋರಿಸಿ.',dm4:'ಪರಿಸ್ಥಿತಿಯ ಪ್ರಕಾರ ನಿಖರತೆ ಕೋಷ್ಟಕವನ್ನು, ದುರ್ಬಲ ಅಂಶಗಳೂ ಸೇರಿ, ತೋರಿಸಿ.',
-  dm5:'ಹಾಟ್‌ಸ್ಪಾಟ್ ಚಾರ್ಟ್ ತೋರಿಸಿ, ನಂತರ ಸಿಮ್ಯುಲೇಶನ್ ಲೇಬಲ್ ಕಾಣುವಂತೆ ನಿಗದಿತ ಮತ್ತು ಹೊಂದಿಕೊಳ್ಳುವ ಸಿಗ್ನಲ್ ಫಲಿತಾಂಶಗಳನ್ನು ತೋರಿಸಿ.',
+  dm1:'ಉಲ್ಲಂಘನೆ ಸೇರಿಸಿ: ಹೆಲ್ಮೆಟ್ ಇಲ್ಲದ ಸವಾರ ಮತ್ತು ಕೆಸರಾದ ಪ್ಲೇಟ್‌ನ ಬೈಕ್.',dm2:'ಕ್ಯಾಮೆರಾವನ್ನು ರಾತ್ರಿಗೆ ಬದಲಿಸಿ, ವಿಶ್ವಾಸ ಇಳಿಯುವುದು ಮತ್ತು ಹೆಚ್ಚು ಪ್ರಕರಣಗಳು ಅನಿಶ್ಚಿತವಾಗುವುದನ್ನು ನೋಡಿ.',
+  dm3:'ಸಾಕ್ಷ್ಯ ಪ್ಯಾಕೇಜ್ ತೆರೆಯಿರಿ: ಗುರುತಿಸಿದ ವಾಹನ ಮಾತ್ರ ಸ್ಪಷ್ಟ, ಉಳಿದೆಲ್ಲವೂ ಮಸುಕು.',dm4:'ಅಧಿಕಾರಿ ತೀರ್ಮಾನಿಸುತ್ತಾರೆ: ಪ್ರಕರಣ ಅನುಮೋದಿಸಿ, ಅಥವಾ ಕೈಪಿಡಿ ಸಾಲಿನಲ್ಲಿ ಕೆಸರಾದ ಪ್ಲೇಟ್ ಟೈಪ್ ಮಾಡಿ.',
+  dm5:'ರಾತ್ರಿ &amp; ಮಳೆ ಒತ್ತಡ ಪರೀಕ್ಷೆ ಮತ್ತು ಪರಿಸ್ಥಿತಿಯ ಪ್ರಕಾರ ನಿಖರತೆ ಕೋಷ್ಟಕ ತೋರಿಸಿ.',
   flH:'ಆರಂಭದಿಂದ ಕೊನೆಯವರೆಗಿನ ಹರಿವು',flLegend:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಸ್ವಯಂಚಾಲಿತ · <span class="who off">ಅಧಿಕಾರಿ</span> ವ್ಯಕ್ತಿ ಬೇಕು · <span class="who sim">ಸಿಮ್ಯುಲೇಶನ್</span> ಸಿಮ್ಯುಲೇಶನ್ ಮಾತ್ರ · <span class="who cit">ನಾಗರಿಕ</span> ನಾಗರಿಕರ ಕ್ರಮ',
   flLoop:'<b>ಪ್ರತಿ ಫ್ರೇಮ್‌ನಲ್ಲಿ:</b> ವಾಹನಗಳನ್ನು ಹುಡುಕಿ → ಪ್ರತಿಯೊಂದನ್ನೂ ಹಿಂಬಾಲಿಸಿ → ನಿಯಮ ಪರಿಶೀಲಿಸಿ → ವಿಶ್ವಾಸ ಅಂಕ (ಹೆಚ್ಚಿನದು ಅಧಿಕಾರಿಗೆ; ಕಡಿಮೆಯದನ್ನು ಗುರುತಿಸಲಾಗುತ್ತದೆ ಅಥವಾ ಕೈಬಿಡಲಾಗುತ್ತದೆ).',
   f1:'ಹರಿವು 1 · ಉಲ್ಲಂಘನೆಗಳು',f2:'ಹರಿವು 2 · ನಂಬರ್ ಪ್ಲೇಟ್ ಇಲ್ಲ',f3:'ಹರಿವು 3 · ಸಿಗ್ನಲ್‌ಗಳು',
@@ -903,7 +1022,76 @@ const KN={hSub:'Tech Vanguard · ಸಾಕ್ಷ್ಯ-ಮೊದಲು ಸಂಚ
   id2h:'ಮುಂದಿನ ಯೋಜನೆ',id2p:'<b>ತಪ್ಪು ದಿಕ್ಕಿನ ಎಚ್ಚರಿಕೆ</b> (ಮೊದಲ ವಿಸ್ತರಣೆ; ಈ ಡೆಮೊ ಕ್ಯಾಮೆರಾದಲ್ಲಿ ಈಗಾಗಲೇ ತೋರಿಸಲಾಗಿದೆ, ಅಳವಡಿಸಲು ಪ್ರತಿ ಕ್ಯಾಮೆರಾದ ಲೇನ್ ನಕ್ಷೆ ಬೇಕು) · <b>ಮಹಿಳಾ ಸುರಕ್ಷತಾ SOS</b> (ಪ್ರತ್ಯೇಕ ಮಾಡ್ಯೂಲ್, ಸದ್ಯಕ್ಕೆ ತೆಗೆದಿರಿಸಲಾಗಿದೆ; ಅದರ ಕೋಡ್ ಈ ಫೈಲ್‌ನಲ್ಲಿ ಫ್ಲ್ಯಾಗ್ ಹಿಂದೆ ಉಳಿದಿದೆ) · ಶಾಲಾ ವಲಯ ಸುರಕ್ಷತಾ ಮಾನಿಟರ್ · ಕೈಬಿಟ್ಟ / ಹಾಟ್‌ಲಿಸ್ಟ್ ವಾಹನ ನಿಗಾ · ರಸ್ತೆ ಅಪಾಯ ಮತ್ತು ಗುಂಡಿ ನಕ್ಷೆ.',
   id3h:'ಕೈಬಿಟ್ಟಿದ್ದು',id3p:'<b>ಓವರ್‌ಲೋಡ್ ವಾಹನ ಗುರುತು</b>: ವೀಡಿಯೊದಿಂದ ನಂಬಲರ್ಹವಲ್ಲ. <b>ಜಂಕ್ಷನ್‌ಗಳ ನಡುವೆ ಹಿಂಬಾಲಿಸುವಿಕೆ</b>: ಹೋಲುವ ವಾಹನಗಳು ಮತ್ತು ಕಣ್ಗಾವಲಿನ ಆತಂಕ; ತಪಾಸಣಾ ಕೇಂದ್ರದ ನಿಲುಗಡೆಯಿಂದ ಬದಲಾಯಿಸಲಾಗಿದೆ.',
   ceir:'<b>“ವಾಹನಗಳಿಗೆ CEIR” ಏಕಿಲ್ಲ?</b> ಫೋನಿನ IMEI ಸಾಧನದ ಒಳಗೆ ಇರುತ್ತದೆ ಮತ್ತು ಆಪರೇಟರ್‌ಗಳು ನಿರ್ಬಂಧವನ್ನು ಜಾರಿಗೊಳಿಸುತ್ತಾರೆ. ಪ್ಲೇಟ್ ಅನ್ನು ನಕಲಿಸಬಹುದು ಮತ್ತು ಚಾಸಿಸ್ ಸಂಖ್ಯೆ ಕ್ಯಾಮೆರಾಗೆ ಕಾಣುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಪರಿಶೀಲನೆ ಮನುಷ್ಯರ ಕೈಯಲ್ಲೇ ಉಳಿಯುತ್ತದೆ: ಮುಂದಿನ ತಪಾಸಣಾ ಕೇಂದ್ರದಲ್ಲಿ ನಿಲ್ಲಿಸಿ, ನಂತರ ಚಾಸಿಸ್ ಸಂಖ್ಯೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.',
-  foot:'Tech Vanguard ಯೋಜನೆಯ ಮಾದರಿ. ಕೋಡ್:',footDet:'ಉಲ್ಲಂಘನೆ ಪತ್ತೆ',footSig:'ಸಿಗ್ನಲ್ ಸ್ವಯಂಚಾಲನೆ',tyM:'ಮೋಟಾರ್‌ಸೈಕಲ್',tyC:'ಕಾರ್',tyA:'ಆಟೋ ರಿಕ್ಷಾ',moreSim:'ಈ ಸಿಮ್ಯುಲೇಶನ್ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ',techS:'ತಾಂತ್ರಿಕ ವಿವರಗಳು: ಸೆಟಪ್, ವೈಫಲ್ಯ ನಿರ್ವಹಣೆ, ವಾಸ್ತುಶಿಲ್ಪ'};
+  foot:'ಯುವ ಸ್ಪಾರ್ಕ್ ಮಾದರಿ · ತೋರಿಸಿರುವ ಎಲ್ಲಾ ಡೇಟಾ ಸಿಮ್ಯುಲೇಟೆಡ್. ಕೋಡ್:',footDet:'ಉಲ್ಲಂಘನೆ ಪತ್ತೆ',footSig:'ಸಿಗ್ನಲ್ ಸ್ವಯಂಚಾಲನೆ',tyM:'ಮೋಟಾರ್‌ಸೈಕಲ್',tyC:'ಕಾರ್',tyA:'ಆಟೋ ರಿಕ್ಷಾ',moreSim:'ಈ ಸಿಮ್ಯುಲೇಶನ್ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ',techS:'ತಾಂತ್ರಿಕ ವಿವರಗಳು: ಸೆಟಪ್, ವೈಫಲ್ಯ ನಿರ್ವಹಣೆ, ವಾಸ್ತುಶಿಲ್ಪ',
+  privBox:'<b>ಗೌಪ್ಯತೆ:</b> ಗುರುತಿಸಿದ ವಾಹನ ಹೊರತುಪಡಿಸಿ ಎಲ್ಲವೂ ಮಸುಕು. 90 ದಿನ ಉಳಿಕೆ, ಅಧಿಕೃತ ಪಾತ್ರಗಳಿಗೆ ಮಾತ್ರ ಕಾಣುತ್ತದೆ. <span class="muted">ಮುಂದಿನ ಯೋಜನೆ: VisionGuard ಮಾದರಿಯ ಡ್ಯುಯಲ್-YOLOv8 ಮೂಲಕ ಮುಖ ಮತ್ತು ಪ್ಲೇಟ್‌ಗಳ ಎನ್‌ಕ್ರಿಪ್ಶನ್, ರಸ್ತೆ ದೃಶ್ಯದ 95% ಕ್ಕಿಂತ ಹೆಚ್ಚು ಬಳಕೆಗೆ ಉಳಿಯುತ್ತದೆ.</span>',
+  triH:'ಪ್ರಕರಣವನ್ನು ಯಾರು ನೋಡಬೇಕು ಎಂದು ಕಂಪ್ಯೂಟರ್ ಹೇಗೆ ನಿರ್ಧರಿಸುತ್ತದೆ',
+  triHi:'<b>ಹೆಚ್ಚಿನ ವಿಶ್ವಾಸ (0.75 ಮತ್ತು ಮೇಲೆ)</b> → ಅಧಿಕಾರಿಗೆ ಹೋಗುತ್ತದೆ.',
+  triUn:'<b>ಅನಿಶ್ಚಿತ (0.50 ರಿಂದ 0.75)</b> → ಅಧಿಕಾರಿಗೆ ಹೋಗುತ್ತದೆ, “ಅನಿಶ್ಚಿತ” ಎಂದು ಗುರುತಿಸಿ.',
+  triLo:'<b>0.50 ಕ್ಕಿಂತ ಕಡಿಮೆ</b> → ಕೈಬಿಟ್ಟು ಎಣಿಸಲಾಗುತ್ತದೆ, ಎಂದಿಗೂ ದಂಡ ಇಲ್ಲ.',
+  triHarm:'<b>ಈ ಮಿತಿಗಳು ಏಕೆ?</b> ತಪ್ಪು ದಂಡದ ಹಾನಿಯನ್ನು ಮಿತಿಗೊಳಿಸುತ್ತವೆ (ತಪ್ಪು-ಧನಾತ್ಮಕ ಹಾನಿ ಮಿತಿ). ಸಾಲು ಉದ್ದವಾದರೆ ಪರಿಶೀಲಕರ ಸಮಯ ಹೆಚ್ಚಿಸುತ್ತೇವೆ ಅಥವಾ ಮುಂದೂಡುತ್ತೇವೆ; ಸಾಲು ಖಾಲಿ ಮಾಡಲು ಮಿತಿಯನ್ನು ಎಂದಿಗೂ ಇಳಿಸುವುದಿಲ್ಲ.',
+  exH:'ಅನಿಶ್ಚಿತ ಪ್ರಕರಣಕ್ಕೆ ನಾಲ್ಕು ದಾರಿಗಳು',
+  ex1:'<b>ಈಗ ಪರಿಶೀಲಿಸಿ</b>ಅಧಿಕಾರಿ ಇಂದೇ ತೀರ್ಮಾನಿಸುತ್ತಾರೆ',
+  ex2:'<b>ಒಟ್ಟುಗೂಡಿಸಿ</b>ಒಂದೇ ವಾಹನದ ಪುನರಾವರ್ತಿತ ಘಟನೆಗಳನ್ನು ಒಟ್ಟಿಗೆ',
+  ex3:'<b>ಮುಂದೂಡಿ / ಮರು-ಅಂಕ</b>ಸ್ಪಷ್ಟ ಫ್ರೇಮ್ ಅಥವಾ ಪ್ಲೇಟ್ ಓದಿಗಾಗಿ ಕಾಯಿರಿ',
+  ex4:'<b>ನೀತಿಗೆ ಕಳುಹಿಸಿ</b>ನಿಯಮದ ಬಗ್ಗೆಯೇ ತೀರ್ಮಾನ ಬೇಕು',
+  exNote:'ಈ ಡೆಮೊದಲ್ಲಿ ಪ್ರತಿ ಅನಿಶ್ಚಿತ ಪ್ರಕರಣ “ಈಗ ಪರಿಶೀಲಿಸಿ” ದಾರಿ ಬಳಸುತ್ತದೆ. ಉಳಿದ ಮೂರು ದಾರಿಗಳು ಒತ್ತಡದ ದಿನಗಳಿಗಾಗಿ ವಿನ್ಯಾಸದ ಭಾಗ.',
+  anH:'ಪರಿಶೀಲಕರ ವಿಶ್ಲೇಷಣೆ',
+  anP:'ಈ ಅಧಿವೇಶನದ ಅಧಿಕಾರಿ ತೀರ್ಮಾನಗಳಿಂದ, ಕ್ಯಾಮೆರಾ ಎಲ್ಲಿ ತಪ್ಪುತ್ತದೆ (MIRS ಮಾದರಿಯ ನಿಗಾ).',
+  stH:'ರಾತ್ರಿ &amp; ಮಳೆ ಒತ್ತಡ ಪರೀಕ್ಷೆ',
+  stP:'ಕೆಟ್ಟ ಹವಾಮಾನದಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಹೆಚ್ಚು ಪ್ರಕರಣಗಳನ್ನು ಜನರಿಗೆ ಏಕೆ ಒಪ್ಪಿಸುತ್ತದೆ. <b>ಅಂಕಿಗಳು ಪ್ರಕಟಿತ ಅಧ್ಯಯನಗಳಿಂದ, ಈ ಮಾದರಿ ಅಳೆದದ್ದಲ್ಲ.</b>',
+  stBP:'ಪ್ಲೇಟ್ ಪತ್ತೆ',
+  stBO:'ಪ್ಲೇಟ್ ಓದು (OCR)',
+  sn1h:'ಬಹುಮತದ ಮತ',
+  sn1p:'ಒಂದೇ ಹಿಂಬಾಲಿಸಿದ ವಾಹನದ (ಒಂದು ByteTrack ಐಡಿ) 3 ಸಮಾನ ಓದುಗಳ ನಂತರವೇ ಪ್ಲೇಟ್ ಸ್ವೀಕಾರ. ಒಂದು ಮಸುಕಾದ ಫ್ರೇಮ್ ಯಾರಿಗೂ ದಂಡ ಹಾಕಲಾರದು.',
+  sn2h:'ಕಡಿಮೆ ವಿಶ್ವಾಸ, ವ್ಯಕ್ತಿ ಪರಿಶೀಲನೆ',
+  sn2p:'ರಾತ್ರಿ ಮತ್ತು ಮಳೆಯಲ್ಲಿ ಅಂಕ ಇಳಿಯುತ್ತದೆ, ಆದ್ದರಿಂದ ಹೆಚ್ಚು ಪ್ರಕರಣಗಳನ್ನು ಅನಿಶ್ಚಿತ ಎಂದು ಗುರುತಿಸಿ ಅಧಿಕಾರಿ ಪರಿಶೀಲಿಸುತ್ತಾರೆ.',
+  sn3h:'ಓದಲಾಗದ್ದು, ಕೈಪಿಡಿ ಸಾಲು',
+  sn3p:'ಯಾವ ಪ್ಲೇಟ್ ಕೂಡ ಮತ ಗೆಲ್ಲದಿದ್ದರೆ, ಅಧಿಕಾರಿ ಪ್ಲೇಟ್ ಟೈಪ್ ಮಾಡುವವರೆಗೆ ಪ್ರಕರಣ ಕಾಯುತ್ತದೆ. ಎಂದಿಗೂ ಊಹಿಸಲಾಗುವುದಿಲ್ಲ.',
+  stSim:'ನಮ್ಮದೇ ಸಿಮ್ಯುಲೇಟರ್‌ನಲ್ಲಿ ಇದೇ ಪರಿಣಾಮ ನೋಡಿ: ಕೆಳಗಿನ ಬೆಂಚ್‌ಮಾರ್ಕ್ ಓಡಿಸಿ ಹಗಲನ್ನು ರಾತ್ರಿ ಮತ್ತು ಮಳೆಯೊಂದಿಗೆ ಹೋಲಿಸಿ.',
+  frH:'ನಿಜ ಹಾರ್ಡ್‌ವೇರ್ ಪ್ರಯೋಗಗಳ ಫಲಿತಾಂಶ (ಪ್ರಕಟಿತ)',
+  frP:'ನಿಜ ಹಾರ್ಡ್‌ವೇರ್‌ನಲ್ಲಿ ಪರೀಕ್ಷಿಸಿದ IoT + ಎಡ್ಜ್-AI ಹೊಂದಿಕೊಳ್ಳುವ ಸಿಗ್ನಲ್‌ಗಳು ಈ ಲಾಭಗಳನ್ನು ವರದಿ ಮಾಡಿವೆ. ಇವು ಪ್ರಕಟಿತ ಫಲಿತಾಂಶಗಳು, ಈ ಪುಟದ ಸಿಮ್ಯುಲೇಟರ್‌ನದಲ್ಲ.',
+  frA:'ವಾಹನ ನಿಷ್ಕ್ರಿಯ ಸಮಯ',
+  frB:'ಹಾದುಹೋದ ವಾಹನಗಳು',
+  frC:'CO₂ ಹೊರಸೂಸುವಿಕೆ',
+  bpH:'ಬ್ರೌಸರ್ ಸಿಮ್ಯುಲೇಶನ್ ಮತ್ತು ನಿಜ-ವೀಡಿಯೊ Python ಪೈಪ್‌ಲೈನ್',
+  bpP:'ಅದೇ ನಿಯಮಗಳು, ಅದೇ ಸಾಕ್ಷ್ಯ-ಮೊದಲು ಹರಿವು; ಇನ್‌ಪುಟ್ ಮಾತ್ರ ಬದಲಾಗುತ್ತದೆ.',
+  bpS:'ಹಂತ',
+  bpB:'ಈ ಬ್ರೌಸರ್ ಡೆಮೊದಲ್ಲಿ',
+  bpR:'Python ಪೈಪ್‌ಲೈನ್‌ನಲ್ಲಿ (ನಿಜ ವೀಡಿಯೊ)',
+  bp1a:'ಪತ್ತೆ',
+  bp1b:'ಪ್ರತಿ ಪರಿಸ್ಥಿತಿಗೆ ನಿಗದಿತ ತಪ್ಪಿನ ದರದ ಸಿಮ್ಯುಲೇಟೆಡ್ ಪತ್ತೆಕಾರಕ',
+  bp1c:'CCTV ಫ್ರೇಮ್‌ಗಳ ಮೇಲೆ YOLOv8',
+  bp2a:'ಹಿಂಬಾಲನೆ',
+  bp2b:'ಪ್ರತಿ ಸಿಮ್ಯುಲೇಟೆಡ್ ವಾಹನಕ್ಕೆ ಒಂದು ಐಡಿ',
+  bp2c:'ByteTrack ಸ್ಥಿರ ಐಡಿಗಳು',
+  bp3a:'ಪ್ಲೇಟ್ ಓದು',
+  bp3b:'ಸಿಮ್ಯುಲೇಟೆಡ್ OCR; ಸ್ವೀಕರಿಸಲು 3 ಸಮಾನ ಓದು',
+  bp3c:'ಅದೇ 3-ಓದಿನ ಬಹುಮತದೊಂದಿಗೆ EasyOCR',
+  bp4a:'ಕೆಂಪು ದೀಪ ನಿಯಮ',
+  bp4b:'<code>RedLight ∧ VehicleCrossesStopLine</code> ವರ್ಚುವಲ್ ಸ್ಟಾಪ್ ಲೈನ್ ಮೇಲೆ',
+  bp4c:'ನಿಜ ಸ್ಟಾಪ್ ಲೈನ್ ಮೇಲೆ ಅದೇ ನಿಯಮ; ಸಿಮ್ಯುಲೇಶನ್ ಬೆಂಚ್‌ಮಾರ್ಕ್‌ಗಳಲ್ಲಿ 94.5% ನಿಖರತೆ ಮತ್ತು 95.2% ಪ್ರಿಸಿಷನ್ ವರದಿಯಾಗಿದೆ',
+  bp5a:'ಸಾಕ್ಷ್ಯ &amp; ಪರಿಶೀಲನೆ',
+  bp5b:'ಮಸುಕಾದ ಚಿತ್ರ, ಅಧಿಕಾರಿ ಅನುಮೋದನೆ, ಆಡಿಟ್ ಲಾಗ್',
+  bp5c:'ನಿಜ ವೀಡಿಯೊ ತುಣುಕುಗಳಿಂದ ಅದೇ ಸಾಕ್ಷ್ಯ ಪ್ಯಾಕೇಜ್',
+  egH:'CPU ಮತ್ತು ಎಡ್ಜ್ ಸಾಧನಗಳಿಗೆ ಮೇಲ್ದರ್ಜೆ ದಾರಿ',
+  egAh:'ಸಾಮಾನ್ಯ CPU ಮೇಲೆ ವೇಗದ ಪ್ಲೇಟ್ ಓದು',
+  egA1:'ಈಗ: EasyOCR, CPU ಮೇಲೆ ಪ್ರತಿ ಪ್ಲೇಟ್ ಚಿತ್ರಕ್ಕೆ ಸುಮಾರು 400 ms',
+  egA2:'ಮುಂದೆ: ONNX <b>fast-plate-ocr</b>, ಪ್ರತಿ ಚಿತ್ರಕ್ಕೆ ಸುಮಾರು 12.5 ms, CPU ಮೇಲೆ 35 FPS ಕ್ಕಿಂತ ಹೆಚ್ಚು',
+  egA3:'ಪ್ರೊಜೆಕ್ಷನ್-ಪ್ರೊಫೈಲ್ ಡೆಸ್ಕ್ಯೂಯಿಂಗ್ ವಾಲಿದ ಪ್ಲೇಟ್‌ಗಳನ್ನು 2.1 ms ನಲ್ಲಿ ನೇರಗೊಳಿಸುತ್ತದೆ',
+  egBh:'ಜಂಕ್ಷನ್‌ನಲ್ಲಿ ಎಡ್ಜ್ ಬಾಕ್ಸ್',
+  egB1:'Jetson Orin NX (Edge-AI.DE ಮಾದರಿಯ ಅಳವಡಿಕೆ)',
+  egB2:'30+ FPS, 200 ms ಕ್ಕಿಂತ ಕಡಿಮೆ ವಿಳಂಬ, 95% ನಿಖರತೆ ವರದಿಯಾಗಿದೆ',
+  egB3:'ವೀಡಿಯೊ ಜಂಕ್ಷನ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ; ಗುರುತಿಸಿದ ಸಾಕ್ಷ್ಯ ಮಾತ್ರ ಹೊರಗೆ ಹೋಗುತ್ತದೆ',
+  egN:'ಪ್ರಕಟಿತ ಅಥವಾ ಮಾರಾಟಗಾರರು ವರದಿ ಮಾಡಿದ ಅಂಕಿಗಳು. ನಮ್ಮದೆಂದು ಹೇಳುವ ಮೊದಲು ನಾವೇ ಅಳೆಯುತ್ತೇವೆ.',
+  gvH:'ಗೌಪ್ಯತೆ &amp; ಆಡಳಿತ',
+  gvP:'ಅಳವಡಿಕೆಯ ನೀತಿ, SF.gov ಮಾದರಿಯ ಕಣ್ಗಾವಲು ತಂತ್ರಜ್ಞಾನ ನೀತಿಯನ್ನು ಅನುಸರಿಸಿ.',
+  gv1:'<b>ಸೀಮಿತ ಬಳಕೆ:</b> ಸಂಚಾರ ನಿಯಮಗಳಿಗೆ ಮಾತ್ರ; ಜನರ ಸಾಮಾನ್ಯ ಹಿಂಬಾಲನೆ ಇಲ್ಲ.',
+  gv2:'<b>ಈಗ ಮಸುಕು, ಮುಂದೆ ಎನ್‌ಕ್ರಿಪ್ಶನ್:</b> ಇಂದು ಇತರರನ್ನು ಮಸುಕುಗೊಳಿಸಲಾಗುತ್ತದೆ; VisionGuard ಮಾದರಿಯ ಡ್ಯುಯಲ್-YOLOv8 ಮುಖ ಮತ್ತು ಪ್ಲೇಟ್ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಮುಂದಿನ ಯೋಜನೆಯಲ್ಲಿದೆ, ರಸ್ತೆ ದೃಶ್ಯದ 95% ಕ್ಕಿಂತ ಹೆಚ್ಚು ಬಳಕೆಗೆ ಉಳಿಯುತ್ತದೆ.',
+  gv3:'<b>ಎನ್‌ಕ್ರಿಪ್ಶನ್:</b> ಸಾಕ್ಷ್ಯವನ್ನು ಸಂಗ್ರಹದಲ್ಲಿ ಮತ್ತು ಸಾಗಣೆಯಲ್ಲಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗುತ್ತದೆ.',
+  gv4:'<b>ಪಾತ್ರಾಧಾರಿತ ಪ್ರವೇಶ:</b> ಅಧಿಕಾರಿಗಳು ತೀರ್ಮಾನಿಸುತ್ತಾರೆ, ಮೇಲ್ವಿಚಾರಕರು ನೋಡುತ್ತಾರೆ, ನಗರ ಯೋಜಕರು ಒಟ್ಟು ಅಂಕಿಗಳನ್ನು ಮಾತ್ರ ನೋಡುತ್ತಾರೆ.',
+  gv5:'<b>ನಿಗದಿತ ಉಳಿಕೆ:</b> ಗುರುತಿಸಿದ ತುಣುಕುಗಳು 90 ದಿನ; ತಾತ್ಕಾಲಿಕ ಚಾಸಿಸ್ ಫೋಟೋಗಳು ಎಚ್ಚರಿಕೆ ಮುಚ್ಚಿದಾಗ ಅಳಿಸಲಾಗುತ್ತವೆ.',
+  gv6:'<b>ಆಫ್‌ಲೈನ್-ಸುರಕ್ಷಿತ ಸಾಕ್ಷ್ಯ ಸಾಲು:</b> ನೆಟ್‌ವರ್ಕ್ ಕಡಿತವಾದರೆ ಪ್ರಕರಣಗಳು ಎಡ್ಜ್ ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಕಾಯುತ್ತವೆ ಮತ್ತು ಪ್ರಕರಣ ಐಡಿಯೊಂದಿಗೆ ಮತ್ತೆ ಕಳುಹಿಸಲ್ಪಡುತ್ತವೆ, ಏನೂ ಕಳೆದುಹೋಗುವುದಿಲ್ಲ ಅಥವಾ ನಕಲಾಗುವುದಿಲ್ಲ. ‘ಉಲ್ಲಂಘನೆ ಪತ್ತೆ’ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಪ್ರಯತ್ನಿಸಿ.',
+  dm6:'ನಿಗದಿತ ಮತ್ತು ಸ್ಮಾರ್ಟ್ ಸಿಗ್ನಲ್ ಹೋಲಿಕೆಯೊಂದಿಗೆ ಮುಗಿಸಿ (ಸಿಮ್ಯುಲೇಶನ್ ಲೇಬಲ್ ಕಾಣುತ್ತದೆ).'};
 const VT={'No Helmet':'ಹೆಲ್ಮೆಟ್ ಇಲ್ಲ','Wrong Side':'ತಪ್ಪು ದಿಕ್ಕು','Signal Jump':'ಕೆಂಪು ದೀಪ ದಾಟಿದ್ದು','Triple Riding':'ಮೂವರ ಸವಾರಿ','No Plate':'ಪ್ಲೇಟ್ ಇಲ್ಲ'};
 const RSN={'plate not readable':'ಪ್ಲೇಟ್ ಓದಲಾಗಲಿಲ್ಲ','plate not in vehicle database':'ಪ್ಲೇಟ್ ವಾಹನ ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿ ಇಲ್ಲ','no plate on vehicle':'ವಾಹನದಲ್ಲಿ ಪ್ಲೇಟ್ ಇಲ್ಲ'};
 const REPT={'Poor street lighting':'ಬೀದಿ ದೀಪ ಕಡಿಮೆ','Harassment':'ಕಿರುಕುಳ','Someone following':'ಯಾರೋ ಹಿಂಬಾಲಿಸುತ್ತಿದ್ದಾರೆ','Deserted stretch':'ನಿರ್ಜನ ರಸ್ತೆ','Unsafe bus or auto stand':'ಅಸುರಕ್ಷಿತ ಬಸ್ ಅಥವಾ ಆಟೋ ನಿಲ್ದಾಣ'};
@@ -933,6 +1121,7 @@ window.addEventListener('hashchange',route);
 // SAMPLE fine amounts only. They are labelled "sample fine" wherever they appear. Replace them here, once, when Karnataka's notified fines are confirmed.
 const FINE_CFG={sample:true,note:'sample amounts, not the notified Karnataka fines',amounts:{'No Helmet':500,'Triple Riding':1000,'Wrong Side':1000,'Signal Jump':1500}};
 const FINES=FINE_CFG.amounts;
+const NET={down:false,q:[]};   // offline-resilient evidence queue (simulated network)
 const fineTxt=n=>'₹'+n+' '+tr('(sample fine)','(ಮಾದರಿ ದಂಡ)');
 /* evidence-first additions: conditions, scoring, benchmark tallies, roles, audit */
 const MODEL='yolov8n + ByteTrack · rules v0.4 (demo)';
@@ -1121,7 +1310,7 @@ function issue(plate,t,img,meta){
   const o=DB.get(plate);const now=new Date();
   const c={id:Math.random().toString(16).slice(2,12),plate,type:t,fine:FINES[t],time:fmt(now),img,owner:o,status:'pending',
     score:meta.score,tier:meta.tier,truth:meta.truth,cond:meta.cond||S.cond,model:MODEL,cam:'CAM-03',loc:CFG.junction,day0:DAYS};
-  S.challans.unshift(c);S.count.ch++;S.byType[t]=(S.byType[t]||0)+1;flash(4);
+  S.challans.unshift(c);S.count.ch++;if(NET.down)NET.q.push(c.id);S.byType[t]=(S.byType[t]||0)+1;flash(4);
   audit('system',`Case created: ${t}, evidence saved (confidence ${c.score!=null?c.score.toFixed(2):'n/a, plate corrected by officer'})`,c.id);
   if(!S.sel)S.sel=c.id;
   touch();
@@ -1261,7 +1450,7 @@ function renderSide(){
   $('#feed').innerHTML=S.challans.slice(0,40).map(c=>`<li data-id="${c.id}" class="${c.id===S.sel?'sel':''}" tabindex="0">
     <img ${c.img?`src="${c.img}"`:''} alt=""><div><span class="plate">${esc(c.plate)}</span><div class="muted">${esc(trm(VT,c.type))} · ${fineTxt(c.fine)} · ${esc(c.time.slice(11))}${c.tier==='uncertain'?' · '+tr('uncertain','ಅನಿಶ್ಚಿತ'):''}</div></div>
     <div class="fact">${statTag(c)}${c.status==='pending'?`<span class="qb"><button class="on" data-q="approve">${tr('Approve','ಅನುಮೋದಿಸಿ')}</button><button data-q="reject">${tr('Reject','ತಿರಸ್ಕರಿಸಿ')}</button></span>`:''}</div></li>`).join('');
-  renderBadges();
+  renderBadges();renderNet();
   const max=Math.max(1,...Object.values(S.byType));
   $('#bars').innerHTML=Object.keys(FINES).map(t=>{const n=S.byType[t]||0;return `<div class="bar"><span>${trm(VT,t)}</span><i style="width:${n/max*100}%"></i><em>${n} · ₹${(n*FINES[t]).toLocaleString('en-IN')}</em></div>`;}).join('')+`<p class="muted" style="margin:4px 0 0">${tr('Amounts are sample fines, not the notified Karnataka fines.','ಮೊತ್ತಗಳು ಮಾದರಿ ದಂಡಗಳು, ಕರ್ನಾಟಕದ ಅಧಿಸೂಚಿತ ದಂಡಗಳಲ್ಲ.')}</p>`;
   $('#rq').innerHTML=S.review.length?S.review.slice(0,8).map(r=>`<div class="rq" data-id="${r.id}"><img ${r.img?`src="${r.img}"`:''} alt=""><div><b>${esc(trm(VT,r.type))}</b><div class="muted">${esc(trm(RSN,r.reason))}${r.guess?` · ${tr('OCR guess','OCR ಊಹೆ')} ${esc(r.guess)}`:''}</div></div>
@@ -1877,7 +2066,7 @@ function renderCases(){
     (pend.length?pend.slice(0,30).map(c=>caseCard(c,true)).join(''):`<p class="muted">${tr('Nothing waiting. Cases arrive from the Violation detection tab.','ಏನೂ ಬಾಕಿ ಇಲ್ಲ. ಪ್ರಕರಣಗಳು ‘ಉಲ್ಲಂಘನೆ ಪತ್ತೆ’ ಟ್ಯಾಬ್‌ನಿಂದ ಬರುತ್ತವೆ.')}</p>`);
   const done=S.challans.filter(c=>c.status!=='pending');
   $('#caseDone').innerHTML=done.length?done.slice(0,40).map(c=>caseCard(c,false)).join(''):`<p class="muted">${tr('No decisions yet.','ಇನ್ನೂ ಯಾವುದೇ ತೀರ್ಮಾನ ಆಗಿಲ್ಲ.')}</p>`;
-  renderAudit();
+  renderAudit();renderRevStats();
 }
 const whoName=w=>w==='system'?tr('System','ವ್ಯವಸ್ಥೆ'):w==='citizen'?tr('Citizen','ನಾಗರಿಕ'):roleName(w);
 const rolK=n=>{const k=Object.keys(ROLES).find(k=>ROLES[k].n===n);return k?roleName(k):n;};
@@ -1885,6 +2074,8 @@ const resK=en=>{const k=Object.keys(RES).find(k=>RES[k][0]===en);return k?RES[k]
 const rsnK=en=>{const r=REASONS.find(x=>x[0]===en);return r?r[1]:en;};
 const cvK=s=>{const p=s.split(' '),ty=p.pop();return cK(p.join(' '))+' '+tK(ty);};
 const AUDK=[
+ [/^Network dropped: new cases are held on the edge box$/,()=>'ನೆಟ್‌ವರ್ಕ್ ಕಡಿತ: ಹೊಸ ಪ್ರಕರಣಗಳನ್ನು ಎಡ್ಜ್ ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಹಿಡಿದಿಡಲಾಗಿದೆ'],
+ [/^Network restored: (\d+) held case\(s\) uploaded; retries use the case ID, so duplicates are ignored$/,m=>`ನೆಟ್‌ವರ್ಕ್ ಮರುಸ್ಥಾಪನೆ: ${m[1]} ಪ್ರಕರಣ ಅಪ್‌ಲೋಡ್; ಮರುಪ್ರಯತ್ನಗಳು ಪ್ರಕರಣ ಐಡಿ ಬಳಸುತ್ತವೆ, ನಕಲುಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸಲಾಗುತ್ತದೆ`],
  [/^Case created: (.+?), evidence saved \((?:confidence )?(.+)\)$/,m=>`ಪ್ರಕರಣ ರಚಿಸಲಾಗಿದೆ: ${trm(VT,m[1])}, ಸಾಕ್ಷ್ಯ ಉಳಿಸಲಾಗಿದೆ (ವಿಶ್ವಾಸ ${m[2].replace('n/a, plate corrected by officer','ಇಲ್ಲ, ಪ್ಲೇಟ್ ಅನ್ನು ಅಧಿಕಾರಿ ಸರಿಪಡಿಸಿದ್ದಾರೆ')})`],
  [/^Approved (.+); notice sent to owner and Zone 1$/,m=>`${trm(VT,m[1])} ಅನುಮೋದಿಸಲಾಗಿದೆ; ಮಾಲೀಕರಿಗೆ ಮತ್ತು ವಲಯ 1 ಕ್ಕೆ ನೋಟಿಸ್ ಕಳುಹಿಸಲಾಗಿದೆ`],
  [/^(\d+) of 15 days left$/,m=>`15 ದಿನಗಳಲ್ಲಿ ${m[1]} ದಿನ ಬಾಕಿ`],
@@ -2065,6 +2256,7 @@ function bmTable(rules){
   return `<tr><th>${tr('Condition','ಪರಿಸ್ಥಿತಿ')}</th><th class="n">${tr('Events scored','ಅಂಕ ಹಾಕಿದ ಘಟನೆಗಳು')}</th><th class="n">${tr('Real cases','ನಿಜವಾದ ಪ್ರಕರಣಗಳು')}</th><th class="n">${tr('Precision','ಪ್ರಿಸಿಷನ್')}</th><th class="n">${tr('Recall','ರಿಕಾಲ್')}</th><th class="n">${tr('Sent to officer','ಅಧಿಕಾರಿಗೆ ಕಳುಹಿಸಿದ್ದು')}</th><th class="n">${tr('Alerts / hr','ಎಚ್ಚರಿಕೆ / ಗಂಟೆ')}</th></tr>`+rows;
 }
 function renderBench(){
+  renderStress();
   $('#thrV').textContent=BM.T.toFixed(2);$('#thr').value=BM.T;
   const any=BM.events.length>0;
   $('#bmT1').innerHTML=bmTable(['No Helmet','Triple Riding'])+(any?'':`<tr><td colspan="7" class="muted">${tr('No data yet. Run the benchmark, or let the camera run.','ಇನ್ನೂ ಡೇಟಾ ಇಲ್ಲ. ಬೆಂಚ್‌ಮಾರ್ಕ್ ಓಡಿಸಿ, ಅಥವಾ ಕ್ಯಾಮೆರಾ ಓಡಲು ಬಿಡಿ.')}</td></tr>`);
@@ -2161,12 +2353,12 @@ $('#useCam').onclick=()=>{const f=clamp(camCounts.flow||0,0,40);stopDay();SG.rat
 function viewEnter(v){
   if(v==='review')renderCases();
   if(v==='noplate'){renderNp();renderCh();renderReg();}
-  if(v==='bench'){renderBench();renderHeat();}
+  if(v==='bench'){renderBench();renderHeat();renderStress();}
   if(v==='about')$('#cfg').textContent=JSON.stringify(CFG,null,2);
 }
 $('#role').value=ROLE;
 $('#role').onchange=e=>{ROLE=e.target.value;store.set('sj-role',ROLE);audit('system',`Signed in as ${ROLES[ROLE].n}`);toast(tr(`Now signed in as ${roleName(ROLE)}.`,`ಈಗ ${roleName(ROLE)} ಆಗಿ ಲಾಗ್ ಇನ್ ಆಗಿದ್ದೀರಿ.`));viewEnter(curView());renderBadges();};
-$('#cond').onchange=e=>{const prev=S.cond;S.cond=e.target.value;if(S.cond==='dense')$('#dens').value=56;else if(prev==='dense')$('#dens').value=28;};
+$('#cond').onchange=e=>{const prev=S.cond;S.cond=e.target.value;if(S.cond==='dense')$('#dens').value=56;else if(prev==='dense')$('#dens').value=28;updCondTip();};
 let exAcc=0;
 function extraLoop(dt){
   exAcc+=dt;if(exAcc<.5)return;exAcc=0;const now=Date.now();let ch=false;
@@ -2174,14 +2366,67 @@ function extraLoop(dt){
   if(ch){renderBadges();if(isOn('noplate'))renderNp();}
   if(isOn('noplate'))$$('[data-exp]').forEach(b=>b.textContent=Math.max(0,Math.ceil((+b.dataset.exp-now)/1000))+' s');
 }
+/* ---------- offline-resilient evidence queue ---------- */
+function renderNet(){const tx=$('#netTxt'),b=$('#netBtn');if(!tx)return;
+  tx.innerHTML=NET.down?`<span class="dot" style="background:${C.yel}"></span>${tr(`Network down: ${NET.q.length} case(s) held safely on the edge box, will retry`,`ನೆಟ್‌ವರ್ಕ್ ಕಡಿತ: ${NET.q.length} ಪ್ರಕರಣ ಎಡ್ಜ್ ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಸುರಕ್ಷಿತ, ಮತ್ತೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ`)}`
+    :`<span class="dot" style="background:${C.grn}"></span>${tr('Evidence queue: every case uploaded','ಸಾಕ್ಷ್ಯ ಸಾಲು: ಎಲ್ಲಾ ಪ್ರಕರಣಗಳು ಅಪ್‌ಲೋಡ್ ಆಗಿವೆ')}`;
+  b.textContent=NET.down?tr('Restore network','ನೆಟ್‌ವರ್ಕ್ ಮರುಸ್ಥಾಪಿಸಿ'):tr('Simulate network drop','ನೆಟ್‌ವರ್ಕ್ ಕಡಿತ ಅನುಕರಿಸಿ');}
+$('#netBtn').onclick=()=>{
+  if(!NET.down){NET.down=true;audit('system','Network dropped: new cases are held on the edge box');}
+  else{const n=NET.q.length;NET.down=false;NET.q=[];
+    audit('system',`Network restored: ${n} held case(s) uploaded; retries use the case ID, so duplicates are ignored`);
+    toast(tr(`${n} held case(s) uploaded. Nothing lost, no duplicates.`,`${n} ಪ್ರಕರಣ ಅಪ್‌ಲೋಡ್ ಆಯಿತು. ಏನೂ ಕಳೆದುಹೋಗಿಲ್ಲ, ನಕಲು ಇಲ್ಲ.`));}
+  renderNet();if(isOn('review'))renderAudit();};
+
+/* ---------- condition tip under the camera ---------- */
+function updCondTip(){const el=$('#condTip');if(!el)return;
+  const M={night:['Night mode: the camera is less sure, so more cases are marked “uncertain” and go to an officer. Published studies: plate OCR falls from 94.1% (clear) to 83.4% at night.','ರಾತ್ರಿ: ಕ್ಯಾಮೆರಾ ಕಡಿಮೆ ಖಚಿತ, ಆದ್ದರಿಂದ ಹೆಚ್ಚು ಪ್ರಕರಣಗಳು “ಅನಿಶ್ಚಿತ” ಎಂದು ಅಧಿಕಾರಿಗೆ ಹೋಗುತ್ತವೆ. ಪ್ರಕಟಿತ ಅಧ್ಯಯನಗಳು: ಪ್ಲೇಟ್ OCR ಸ್ಪಷ್ಟ ಹವಾಮಾನದಲ್ಲಿ 94.1% ರಿಂದ ರಾತ್ರಿ 83.4% ಕ್ಕೆ ಇಳಿಯುತ್ತದೆ.'],
+    rain:['Rain mode: rain blurs plates and helmets, so confidence drops and an officer checks more cases. Published studies: plate detection falls from 94.8% to 86.8% mAP@50 in bad weather.','ಮಳೆ: ಮಳೆ ಪ್ಲೇಟ್ ಮತ್ತು ಹೆಲ್ಮೆಟ್‌ಗಳನ್ನು ಮಸುಕಾಗಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ವಿಶ್ವಾಸ ಇಳಿಯುತ್ತದೆ ಮತ್ತು ಅಧಿಕಾರಿ ಹೆಚ್ಚು ಪ್ರಕರಣಗಳನ್ನು ಪರಿಶೀಲಿಸುತ್ತಾರೆ. ಪ್ರಕಟಿತ ಅಧ್ಯಯನಗಳು: ಕೆಟ್ಟ ಹವಾಮಾನದಲ್ಲಿ ಪ್ಲೇಟ್ ಪತ್ತೆ 94.8% ರಿಂದ 86.8% mAP@50 ಕ್ಕೆ ಇಳಿಯುತ್ತದೆ.'],
+    dense:['Dense traffic: vehicles overlap, so plates take longer to read. Uncertain cases still go to an officer.','ದಟ್ಟ ಸಂಚಾರ: ವಾಹನಗಳು ಒಂದರ ಮೇಲೊಂದು ಬರುತ್ತವೆ, ಪ್ಲೇಟ್ ಓದಲು ಹೆಚ್ಚು ಸಮಯ. ಅನಿಶ್ಚಿತ ಪ್ರಕರಣಗಳು ಈಗಲೂ ಅಧಿಕಾರಿಗೆ ಹೋಗುತ್ತವೆ.']};
+  const m=M[S.cond];el.hidden=!m;if(m)el.innerHTML=tr(m[0],m[1])+' <b>'+tr('A plate counts only after 3 matching reads.','3 ಸಮಾನ ಓದುಗಳ ನಂತರವೇ ಪ್ಲೇಟ್ ಸ್ವೀಕಾರ.')+'</b>';}
+
+/* ---------- night & rain stress-test chart (published figures) ---------- */
+let STM='plate';
+const STD={plate:{t:['Plate detection, mAP@50','ಪ್ಲೇಟ್ ಪತ್ತೆ, mAP@50'],rows:[[94.8,'Clear weather','ಸ್ಪಷ್ಟ ಹವಾಮಾನ',C.grn],[86.8,'Adverse weather (night, rain, fog)','ಪ್ರತಿಕೂಲ ಹವಾಮಾನ (ರಾತ್ರಿ, ಮಳೆ, ಮಂಜು)',C.yel],[73.9,'Adverse weather, model trained only on clear images','ಪ್ರತಿಕೂಲ ಹವಾಮಾನ, ಸ್ಪಷ್ಟ ಚಿತ್ರಗಳಲ್ಲಿ ಮಾತ್ರ ತರಬೇತಿ ಪಡೆದ ಮಾದರಿ',C.red]]},
+  ocr:{t:['Plate reading (OCR) accuracy, YOLOv9 + OCR','ಪ್ಲೇಟ್ ಓದುವ (OCR) ನಿಖರತೆ, YOLOv9 + OCR'],rows:[[94.1,'Clear','ಸ್ಪಷ್ಟ',C.grn],[83.4,'Night','ರಾತ್ರಿ',C.yel],[41.0,'Night, raw crop before enhancement','ರಾತ್ರಿ, ಸುಧಾರಣೆಗೆ ಮೊದಲು ಕಚ್ಚಾ ಚಿತ್ರ',C.red],[38.6,'Heavy rain, raw crop before enhancement','ಭಾರೀ ಮಳೆ, ಸುಧಾರಣೆಗೆ ಮೊದಲು ಕಚ್ಚಾ ಚಿತ್ರ',C.red]]}};
+function renderStress(){const el=$('#stChart');if(!el)return;const d=STD[STM];
+  $('#stPlate').classList.toggle('on',STM==='plate');$('#stOcr').classList.toggle('on',STM==='ocr');
+  let h=`<p class="muted" style="margin:12px 0 0">${tr(d.t[0],d.t[1])} · ${tr('published studies','ಪ್ರಕಟಿತ ಅಧ್ಯಯನಗಳು')}</p>`+
+    d.rows.map(([v,en,kn,col])=>`<div class="sbar"><div class="sl"><span>${tr(en,kn)}</span><b>${v.toFixed(1)}%</b></div><div class="st"><i style="width:${v}%;background:${col}"></i></div></div>`).join('');
+  if(STM==='ocr'){const o=BM.ocr,ks=['day','night','rain'].filter(x=>o[x].n>0);
+    h+=`<p class="muted" style="margin:4px 0 0">${tr('This prototype’s simulator, plates read correctly','ಈ ಮಾದರಿಯ ಸಿಮ್ಯುಲೇಟರ್, ಸರಿಯಾಗಿ ಓದಿದ ಪ್ಲೇಟ್‌ಗಳು')}: ${ks.length?ks.map(x=>`${tr(CONDN[x][0],CONDN[x][1])} ${pct(o[x].ok/o[x].n)}`).join(' · '):tr('run the benchmark below to fill this in','ಇದನ್ನು ತುಂಬಲು ಕೆಳಗಿನ ಬೆಂಚ್‌ಮಾರ್ಕ್ ಓಡಿಸಿ')}</p>`;}
+  el.innerHTML=h;}
+$('#stPlate').onclick=()=>{STM='plate';renderStress();};$('#stOcr').onclick=()=>{STM='ocr';renderStress();};
+
+/* ---------- reviewer analytics (MIRS-style) ---------- */
+function renderRevStats(){const el=$('#revStats');if(!el)return;
+  const dec=S.challans.filter(c=>c.status!=='pending'&&c.status!=='lapsed'),wrong=c=>c.status==='rejected'||c.status==='overturned';
+  const row=(name,list)=>{const n=list.length,w=list.filter(wrong).length;return `<tr><td>${name}</td><td class="n">${n}</td><td class="n">${w}</td><td class="n">${n?pct(w/n):'—'}</td></tr>`;};
+  const head=h=>`<tr><th>${h}</th><th class="n">${tr('Decided','ತೀರ್ಮಾನಿಸಿದ್ದು')}</th><th class="n">${tr('Rejected','ತಿರಸ್ಕೃತ')}</th><th class="n">${tr('Error rate','ತಪ್ಪಿನ ದರ')}</th></tr>`;
+  const PS={readable:['Readable','ಓದಲು ಸಾಧ್ಯ'],missing:['Missing','ಇಲ್ಲ'],obscured:['Obscured','ಮುಚ್ಚಿದೆ'],'non-standard':['Non-standard','ಪ್ರಮಾಣಿತವಲ್ಲದ']};
+  const man=S.challans.filter(c=>c.tier==='manual').length;
+  el.innerHTML=`<h3>${tr('By condition','ಪರಿಸ್ಥಿತಿಯ ಪ್ರಕಾರ')}</h3><table class="t">${head(tr('Condition','ಪರಿಸ್ಥಿತಿ'))}${Object.keys(COND).map(x=>row(tr(CONDN[x][0],CONDN[x][1]),dec.filter(c=>c.cond===x))).join('')}</table>
+    <h3>${tr('By rule','ನಿಯಮದ ಪ್ರಕಾರ')}</h3><table class="t">${head(tr('Rule','ನಿಯಮ'))}${Object.keys(FINES).map(r=>row(esc(trm(VT,r)),dec.filter(c=>c.type===r))).join('')}</table>
+    <h3>${tr('By plate state','ಪ್ಲೇಟ್ ಸ್ಥಿತಿಯ ಪ್ರಕಾರ')}</h3><p style="margin:8px 0 0;display:flex;gap:6px;flex-wrap:wrap">${Object.entries(S.plates).map(([x,n])=>`<span class="tag grey">${tr(PS[x][0],PS[x][1])} ${n}</span>`).join('')}</p>
+    <p class="muted" style="margin:8px 0 0">${tr(`${S.review.length} waiting in the manual plate queue · ${man} case(s) with a plate typed by an officer`,`${S.review.length} ಕೈಪಿಡಿ ಪ್ಲೇಟ್ ಸಾಲಿನಲ್ಲಿ · ${man} ಪ್ರಕರಣಗಳಲ್ಲಿ ಅಧಿಕಾರಿ ಪ್ಲೇಟ್ ಟೈಪ್ ಮಾಡಿದ್ದಾರೆ`)}</p>`;}
+
+/* ---------- two-minute tour ---------- */
+const go=(sel,blk)=>setTimeout(()=>{const e=$(sel);if(e)e.scrollIntoView({behavior:RM?'auto':'smooth',block:blk||'center'});},180);
 $$('[data-demo]').forEach(b=>b.onclick=()=>{const s=b.dataset.demo;
-  if(s==='1'){location.hash='#detect';setTimeout(()=>{inject('helmet');setTimeout(()=>inject('noplate'),900);},300);
-    toast(tr('Watch the camera: a helmetless rider and a bike with no plate are coming in.','ಕ್ಯಾಮೆರಾ ನೋಡಿ: ಹೆಲ್ಮೆಟ್ ಇಲ್ಲದ ಸವಾರ ಮತ್ತು ಪ್ಲೇಟ್ ಇಲ್ಲದ ಬೈಕ್ ಬರುತ್ತಿವೆ.'));}
-  if(s==='2'){location.hash='#review';toast(tr('Approve one case and reject another, then scroll to the audit log.','ಒಂದು ಪ್ರಕರಣ ಅನುಮೋದಿಸಿ, ಇನ್ನೊಂದನ್ನು ತಿರಸ್ಕರಿಸಿ, ನಂತರ ಆಡಿಟ್ ಲಾಗ್‌ಗೆ ಸ್ಕ್ರೋಲ್ ಮಾಡಿ.'));}
-  if(s==='3'){location.hash='#noplate';toast(NP.alerts.some(a=>a.status==='new'||a.status==='sent')?tr('Confirm the alert, press "Vehicle arrives", then load "a different make or colour" and look it up.','ಎಚ್ಚರಿಕೆಯನ್ನು ಖಚಿತಪಡಿಸಿ, “ವಾಹನ ಬಂತು” ಒತ್ತಿ, ನಂತರ “ಬೇರೆ ಮೇಕ್ ಅಥವಾ ಬಣ್ಣ” ಲೋಡ್ ಮಾಡಿ ಹುಡುಕಿ.'):tr('No open alert yet: run step 1 first.','ಇನ್ನೂ ತೆರೆದ ಎಚ್ಚರಿಕೆ ಇಲ್ಲ: ಮೊದಲು ಹಂತ 1 ಮಾಡಿ.'));}
-  if(s==='4'){location.hash='#bench';if(!BM.events.length)setTimeout(runBench,200);}
-  if(s==='5'){location.hash='#bench';setTimeout(()=>$('#heat').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'}),150);
-    toast(tr('Then open Signal timing: fixed against adaptive, with the simulation label.','ನಂತರ ‘ಸಿಗ್ನಲ್ ಸಮಯ’ ತೆರೆಯಿರಿ: ನಿಗದಿತ ವಿರುದ್ಧ ಹೊಂದಿಕೊಳ್ಳುವ ಸಿಗ್ನಲ್, ಸಿಮ್ಯುಲೇಶನ್ ಲೇಬಲ್‌ನೊಂದಿಗೆ.'));}
+  if(s==='1'){location.hash='#detect';setTimeout(()=>{inject('helmet');setTimeout(()=>inject('dirty'),900);},300);go('#cv');
+    toast(tr('Watch the camera: a helmetless rider and a muddy-plate bike are coming in.','ಕ್ಯಾಮೆರಾ ನೋಡಿ: ಹೆಲ್ಮೆಟ್ ಇಲ್ಲದ ಸವಾರ ಮತ್ತು ಕೆಸರಾದ ಪ್ಲೇಟ್‌ನ ಬೈಕ್ ಬರುತ್ತಿವೆ.'));}
+  if(s==='2'){location.hash='#detect';const c=$('#cond');c.value='night';c.dispatchEvent(new Event('change'));go('#condTip');
+    toast(tr('Night mode on. The confidence split under the camera shows more “uncertain” cases.','ರಾತ್ರಿ ಮೋಡ್ ಆನ್. ಕ್ಯಾಮೆರಾ ಕೆಳಗಿನ ವಿಶ್ವಾಸ ವಿಭಜನೆಯಲ್ಲಿ ಹೆಚ್ಚು “ಅನಿಶ್ಚಿತ” ಪ್ರಕರಣಗಳು ಕಾಣುತ್ತವೆ.'));}
+  if(s==='3'){location.hash='#detect';
+    if(S.challans.length){S.sel=S.challans[0].id;S.tab='owner';renderSide();go('#detail','start');
+      toast(tr('Evidence package: only the flagged vehicle is sharp. No notice is sent until an officer approves.','ಸಾಕ್ಷ್ಯ ಪ್ಯಾಕೇಜ್: ಗುರುತಿಸಿದ ವಾಹನ ಮಾತ್ರ ಸ್ಪಷ್ಟ. ಅಧಿಕಾರಿ ಅನುಮೋದಿಸುವವರೆಗೆ ಯಾವುದೇ ನೋಟಿಸ್ ಹೋಗುವುದಿಲ್ಲ.'));}
+    else toast(tr('No case yet: run step 1 first.','ಇನ್ನೂ ಪ್ರಕರಣ ಇಲ್ಲ: ಮೊದಲು ಹಂತ 1 ಮಾಡಿ.'));}
+  if(s==='4'){if(S.review.length){location.hash='#detect';go('#rq');
+      toast(tr('Type the correct plate here and press “Send to approval”, then approve it on the Officer review tab.','ಇಲ್ಲಿ ಸರಿಯಾದ ಪ್ಲೇಟ್ ಟೈಪ್ ಮಾಡಿ “ಅನುಮೋದನೆಗೆ ಕಳುಹಿಸಿ” ಒತ್ತಿ, ನಂತರ ‘ಅಧಿಕಾರಿ ಪರಿಶೀಲನೆ’ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಅನುಮೋದಿಸಿ.'));}
+    else{location.hash='#review';toast(tr('Approve one case and reject another, then scroll to the audit log.','ಒಂದು ಪ್ರಕರಣ ಅನುಮೋದಿಸಿ, ಇನ್ನೊಂದನ್ನು ತಿರಸ್ಕರಿಸಿ, ನಂತರ ಆಡಿಟ್ ಲಾಗ್‌ಗೆ ಸ್ಕ್ರೋಲ್ ಮಾಡಿ.'));}}
+  if(s==='5'){location.hash='#bench';go('#stressCard','start');if(!BM.events.length)setTimeout(runBench,400);
+    toast(tr('Bad weather lowers accuracy, so more cases go to people.','ಕೆಟ್ಟ ಹವಾಮಾನ ನಿಖರತೆ ಇಳಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಹೆಚ್ಚು ಪ್ರಕರಣಗಳು ಜನರಿಗೆ ಹೋಗುತ್ತವೆ.'));}
+  if(s==='6'){location.hash='#signals';toast(tr('Fixed against smart signals, with the simulation label.','ನಿಗದಿತ ಮತ್ತು ಸ್ಮಾರ್ಟ್ ಸಿಗ್ನಲ್ ಹೋಲಿಕೆ, ಸಿಮ್ಯುಲೇಶನ್ ಲೇಬಲ್‌ನೊಂದಿಗೆ.'));}
 });
 audit('system',`Session started. Signed in as ${ROLES[ROLE].n}`);
 /* first-visit welcome */
@@ -2197,7 +2442,7 @@ function relabel(){
   [...$('#role').options].forEach(o=>o.textContent=roleName(o.value));
   $$('#langBtn span').forEach(s=>s.classList.toggle('cur',s.lang===lang));
   $('#play').textContent=S.run?tr('Pause','ನಿಲ್ಲಿಸಿ'):tr('Play','ಓಡಿಸಿ');$('#copy').textContent=tr('Copy','ನಕಲಿಸಿ');
-  dayLabel();accLabel();SOSX.relabel();
+  dayLabel();accLabel();SOSX.relabel();updCondTip();
   renderPipe();renderSide();gwUi();sigUi=1;
   renderBadges();viewEnter(curView());
 }

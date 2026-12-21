@@ -2,7 +2,7 @@
 
 ### Evidence-first traffic for Bengaluru: violation review, no-plate checks and signal timing, in one interactive prototype
 
-**Team Tech Vanguard · Karnataka Hackathon**
+**Yuva Spark: The Next Big Venture (Karnataka)**
 
 [**▶ Open the live demo**](https://rakshita-0206.github.io/Karnataka_Hackthon/) · No install, no login, works on phone and laptop
 
@@ -115,6 +115,6 @@ This is a **simulation for demonstration**. Vehicles, owners, plates, registry r
 The complete code (YOLOv8 + EasyOCR detection, database, officer dashboard with human approval, real-GPS SOS page, police control room, streetlight and pothole reporting, Docker deployment) is here:
 https://github.com/pawankushwahh/Traffic-management-and-women-safety
 
-## Team Tech Vanguard
+## Team
 
 Pawan Kushwah · Rakshita K Biradar · Neeraj Parmar · Ravi Rajpoot · Nirmal Mewada
