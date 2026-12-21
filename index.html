@@ -7,14 +7,14 @@
 <meta name="claude:search" content="Interactive evidence-first traffic prototype for a Bengaluru junction (Silk Board): one simulated camera does three jobs. It flags helmet, triple-riding, wrong-side and red-light violations for an officer to approve; it spots vehicles with no number plate and supports an officer-run chassis check; and it compares a fixed signal timer with an adaptive controller, including a green-wave corridor. All data is simulated. Switches between English and Kannada.">
 <meta name="description" content="Evidence-first traffic prototype for Bengaluru: violation review by an officer, no-plate and chassis check, signal timing simulation. Simulated data only. English and Kannada.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&family=Barlow:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#111417;--panel:#1a1e23;--panel2:#22272e;--line:#2e353e;--ink:#eef1f4;--mute:#a3acb6;--red:#ff4136;--yel:#ffc928;--grn:#2fd36e;--blue:#4c9bff}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,"Noto Sans Kannada",sans-serif;font-weight:700;line-height:1.05;margin:0}
+body{font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Inter,Inter,"Noto Sans Kannada",sans-serif;font-weight:700;line-height:1.05;margin:0}
 h1{font-size:clamp(30px,4vw,46px)}h2{font-size:22px}h3{font-size:18px}
 a{color:var(--yel)}
 button,select,input{font:inherit;font-size:16px;color:var(--ink)}
@@ -44,7 +44,7 @@ canvas{display:block;width:100%;border-radius:8px;background:#0c0e10}
 .ctrls label{font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .kpi{background:var(--panel2);border-radius:10px;padding:10px 12px}
-.kpi b{font:700 32px/1.1 "Barlow Semi Condensed","Noto Sans Kannada",sans-serif;display:block}
+.kpi b{font:700 32px/1.1 Inter,"Noto Sans Kannada",sans-serif;display:block}
 .kpi span{font-size:14px;color:var(--mute)}
 .kpi.red b{color:var(--red)}
 #feed{list-style:none;margin:10px 0 0;padding:0;max-height:440px;overflow:auto;display:grid;gap:8px}
@@ -54,14 +54,14 @@ canvas{display:block;width:100%;border-radius:8px;background:#0c0e10}
 #feed .fact .qb{display:flex;gap:4px}
 #feed .fact button{min-height:34px;padding:0 10px;font-size:14px}
 #feed img,.rq img{width:76px;height:56px;object-fit:cover;border-radius:6px;background:#000}
-.plate{font:700 16px/1 "Barlow Semi Condensed","Noto Sans Kannada",sans-serif;background:#f4f4f0;color:#111;border:2px solid #111;border-radius:4px;padding:3px 6px;display:inline-block;letter-spacing:.5px}
+.plate{font:700 16px/1 Inter,"Noto Sans Kannada",sans-serif;background:#f4f4f0;color:#111;border:2px solid #111;border-radius:4px;padding:3px 6px;display:inline-block;letter-spacing:.5px}
 .muted{color:var(--mute);font-size:14px}
 .tag{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--line);white-space:nowrap}
 .tag.ok{background:#173d27;color:#7ff0a8}.tag.wait{background:#3d3317;color:#ffd96b}
 .pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:18px 0}
 @media(max-width:700px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.step b{display:block;font:700 26px/1.1 "Barlow Semi Condensed","Noto Sans Kannada",sans-serif}
+.step b{display:block;font:700 26px/1.1 Inter,"Noto Sans Kannada",sans-serif}
 .step span{font-size:14px;color:var(--mute)}
 .step.flash{border-color:var(--yel)}
 .lower{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
@@ -82,29 +82,29 @@ pre{background:#0c0e10;border:1px solid var(--line);border-radius:8px;padding:12
 @media(max-width:700px){.sliders{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sliders label{font-size:14px;color:var(--mute)}
 .cmp .bar i.a{background:var(--grn)}.cmp .bar i.f{background:var(--mute)}
-.big{font:700 clamp(40px,6vw,64px)/1 "Barlow Semi Condensed","Noto Sans Kannada",sans-serif;color:var(--grn)}
+.big{font:700 clamp(40px,6vw,64px)/1 Inter,"Noto Sans Kannada",sans-serif;color:var(--grn)}
 #map{width:100%;height:auto;display:block;background:#0c0e10;border-radius:8px}
-.sos{width:min(220px,60vw);aspect-ratio:1;border-radius:50%;border:none;background:var(--red);color:#fff;font:700 44px/1 "Barlow Semi Condensed","Noto Sans Kannada",sans-serif;display:block;margin:10px auto;position:relative;box-shadow:0 0 0 10px #ff41362a}
-.sos small{display:block;font:500 15px Barlow,"Noto Sans Kannada",sans-serif;margin-top:6px}
+.sos{width:min(220px,60vw);aspect-ratio:1;border-radius:50%;border:none;background:var(--red);color:#fff;font:700 44px/1 Inter,"Noto Sans Kannada",sans-serif;display:block;margin:10px auto;position:relative;box-shadow:0 0 0 10px #ff41362a}
+.sos small{display:block;font:500 15px Inter,"Noto Sans Kannada",sans-serif;margin-top:6px}
 .sos .ring{position:absolute;inset:-10px;border-radius:50%;background:conic-gradient(var(--yel) calc(var(--p,0)*1turn),transparent 0);mask:radial-gradient(circle,transparent 64%,#000 65%);-webkit-mask:radial-gradient(circle,transparent 64%,#000 65%);pointer-events:none}
 #tl{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
 #tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;font-size:15px;background:var(--panel2);border-radius:8px;padding:8px 10px}
 #tl li b{color:var(--yel);font-weight:600}
 .help{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .help div{background:var(--panel2);border-radius:10px;padding:8px 12px}
-.help b{font:700 26px/1 "Barlow Semi Condensed","Noto Sans Kannada",sans-serif;display:block}
+.help b{font:700 26px/1 Inter,"Noto Sans Kannada",sans-serif;display:block}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 .clist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
 .clist li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel2);border-radius:8px;padding:6px 10px;flex-wrap:wrap}
 .okbox{margin-top:12px;background:#3d1714;border:1px solid var(--red);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .fake{position:fixed;inset:0;background:#0b0d10f2;display:grid;place-items:center;z-index:9;padding:16px}
 .fake[hidden]{display:none}.fk{text-align:center;width:min(340px,100%)}
-.fkAv{width:110px;height:110px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font:700 52px "Barlow Semi Condensed","Noto Sans Kannada",sans-serif;margin:24px auto 14px}
+.fkAv{width:110px;height:110px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font:700 52px Inter,"Noto Sans Kannada",sans-serif;margin:24px auto 14px}
 .fk h2{font-size:36px}
 .pl{display:flex;gap:2px;height:30px;margin-top:6px;border-radius:6px;overflow:hidden;background:var(--panel2)}
-.pl i{display:flex;align-items:center;justify-content:center;font:600 13px Barlow,"Noto Sans Kannada",sans-serif;font-style:normal;white-space:nowrap;overflow:hidden}
+.pl i{display:flex;align-items:center;justify-content:center;font:600 13px Inter,"Noto Sans Kannada",sans-serif;font-style:normal;white-space:nowrap;overflow:hidden}
 .eco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
-.eco div{background:var(--panel2);border-radius:10px;padding:10px 12px}.eco b{display:block;font:700 28px/1.1 "Barlow Semi Condensed","Noto Sans Kannada",sans-serif;color:var(--grn)}
+.eco div{background:var(--panel2);border-radius:10px;padding:10px 12px}.eco b{display:block;font:700 28px/1.1 Inter,"Noto Sans Kannada",sans-serif;color:var(--grn)}
 .dc{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;align-items:end;height:170px;margin-top:10px}
 .dc div{display:flex;flex-direction:column;height:100%;justify-content:flex-end}
 .dc span{display:flex;gap:1px;align-items:flex-end;flex:1}.dc i{flex:1;display:block;border-radius:2px 2px 0 0}
@@ -117,7 +117,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* ---- evidence-first additions ---- */
 .strip{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;background:#15191d;border-bottom:1px solid var(--line);padding-top:10px;padding-bottom:10px;font-size:15px;color:var(--mute)}
-.strip b{font:700 22px/1 "Barlow Semi Condensed","Noto Sans Kannada",sans-serif;color:var(--ink);margin-right:4px}
+.strip b{font:700 22px/1 Inter,"Noto Sans Kannada",sans-serif;color:var(--ink);margin-right:4px}
 .strip .pos{flex:1 1 320px;text-align:right}
 @media(max-width:760px){.strip .pos{text-align:left}}
 .nb{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--red);color:#fff;font-size:13px;font-weight:700}
@@ -175,6 +175,56 @@ table.t tr.all td{font-weight:700}
 .guide ul{margin:6px 0 2px;padding-left:20px;display:grid;gap:4px}
 .gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:10px;font-size:14px}
 .gl div{background:var(--panel2);border-radius:8px;padding:8px 10px}.gl b{color:var(--ink)}
+/* ---- typography and UI refresh ---- */
+:root{--bg:#0e1115;--panel:#161a20;--panel2:#1e232b;--line:#2a313b;--ink:#eef1f5;--mute:#9aa4b0;--r:14px}
+body{font:15px/1.6 Inter,"Noto Sans Kannada",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Inter,"Noto Sans Kannada",system-ui,sans-serif;letter-spacing:-.018em;line-height:1.25}
+h1{font-size:clamp(24px,3vw,32px);font-weight:700}
+h2{font-size:19px;font-weight:600}
+h3{font-size:15.5px;font-weight:600}
+header small{font-size:13px;margin-bottom:4px}
+button,select,input{font-size:14.5px}
+button{border-radius:10px;min-height:40px;padding:0 14px;font-weight:500;transition:background .15s,border-color .15s}
+button.on,button.hot{font-weight:600}
+select,input[type=text]{border-radius:10px;min-height:40px}
+nav{gap:6px}
+nav a{border-radius:999px;padding:7px 14px;min-height:38px;font-size:14px;font-weight:500;gap:7px}
+nav a svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.9}
+.card{border-radius:var(--r);padding:20px}
+.muted{font-size:13.5px;line-height:1.55}
+.note{font-size:12.5px;line-height:1.55}
+.kpi{border-radius:12px;padding:12px 14px}
+.kpi b{font:700 28px/1.15 Inter,"Noto Sans Kannada",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi span{font-size:13px}
+.step b{font:700 22px/1.15 Inter,"Noto Sans Kannada",sans-serif;font-variant-numeric:tabular-nums}
+.step span{font-size:12.5px}
+.big{font-weight:700;letter-spacing:-.03em}
+.strip{font-size:13.5px}.strip b{font:700 17px/1 Inter,"Noto Sans Kannada",sans-serif}
+.plate{font:700 15px/1 Inter,"Noto Sans Kannada",sans-serif;letter-spacing:.06em}
+.welcome{padding:20px 22px}.welcome h2{font-size:21px}.welcome .jobs div{font-size:14px}
+.guide{font-size:14px;padding:6px 14px}
+.guide summary{font-size:14px;gap:8px}
+.guide summary::before{content:"?";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#27425e;color:#cfe4ff;font-size:12px;font-weight:700}
+.guide[open] summary{margin-bottom:2px}
+.banner{font-size:13.5px;border-radius:12px}
+.cards3 p{margin:0}
+details.more{margin-top:10px}
+details.more>summary{cursor:pointer;color:var(--mute);font-size:13px;font-weight:500;min-height:30px;display:inline-flex;align-items:center;gap:6px;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid var(--line);border-radius:5px;font-size:13px}
+details.more[open]>summary::before{content:"−"}
+details.more>summary:hover{color:var(--ink)}
+details.tech{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 20px;margin-top:18px}
+details.tech>summary{font-size:15.5px;font-weight:600;color:var(--ink);min-height:36px}
+details.tech[open]{padding-bottom:20px}
+table.t{font-size:14px}table.t th{font-size:12.5px;text-transform:none;letter-spacing:.01em}
+@media(max-width:760px){
+  .hnav{width:100%}
+  nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%;padding-bottom:2px}
+  nav::-webkit-scrollbar{display:none}
+  nav a{flex:none}
+  .card{padding:16px}
+}
 </style>
 </head>
 <body>
@@ -182,15 +232,15 @@ table.t tr.all td{font-weight:700}
   <div><small data-i18n="hSub">Tech Vanguard · evidence-first traffic enforcement, no-plate checks and signal timing</small><h1 data-i18n="hTitle">Silk Board smart junction</h1></div>
   <div class="hnav">
     <nav aria-label="Modules" data-i18n-al="navAl">
-      <a href="#detect" data-v="detect"><span data-i18n="navDet">Violation detection</span></a>
-      <a href="#review" data-v="review"><span data-i18n="navRev">Officer review</span><b class="nb" id="nbRev"></b></a>
-      <a href="#noplate" data-v="noplate"><span data-i18n="navNp">No-plate &amp; chassis check</span><b class="nb" id="nbNp"></b></a>
-      <a href="#signals" data-v="signals"><span data-i18n="navSig">Signal timing</span></a>
-      <a href="#bench" data-v="bench"><span data-i18n="navBench">Accuracy &amp; hotspots</span></a>
+      <a href="#detect" data-v="detect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span data-i18n="navDet">Violation detection</span></a>
+      <a href="#review" data-v="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v3H9z"/><path d="M7 4.5H5V21h14V4.5h-2"/><path d="M9 13.5l2 2 4-4"/></svg><span data-i18n="navRev">Officer review</span><b class="nb" id="nbRev"></b></a>
+      <a href="#noplate" data-v="noplate"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><span data-i18n="navNp">No-plate &amp; chassis check</span><b class="nb" id="nbNp"></b></a>
+      <a href="#signals" data-v="signals"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="20" rx="3"/><circle cx="12" cy="7" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="17" r="1.3"/></svg><span data-i18n="navSig">Signal timing</span></a>
+      <a href="#bench" data-v="bench"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/></svg><span data-i18n="navBench">Accuracy &amp; hotspots</span></a>
       <!-- Women safety SOS tab: hidden for now (scope is three modules on one camera). To bring it back: uncomment this link, the #v-sos section, the footer link, and set SOS_ENABLED=true in the script.
       <a href="#sos" data-v="sos"><span data-i18n="navSos">Women safety SOS</span></a>
       -->
-      <a href="#about" data-v="about"><span data-i18n="navAbout">How it works</span></a>
+      <a href="#about" data-v="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.1"/></svg><span data-i18n="navAbout">How it works</span></a>
     </nav>
     <label class="role" for="role" title="Demo switch. Officers can approve and reject; the supervisor can only view; the city planner cannot see the audit log. An appeal must be decided by a different officer from the one who approved the case."><span data-i18n="roleL">Signed in as</span>
       <select id="role"><option value="o1">Officer 1</option><option value="o2">Officer 2</option><option value="sup">Supervisor</option><option value="plan">City planner</option></select></label>
@@ -202,7 +252,7 @@ table.t tr.all td{font-weight:700}
   <span><b id="stAuto">0</b><span data-i18n="stAuto">automatic fines</span></span>
   <span><b>✓</b><span data-i18n="stHuman">every case approved by a human</span></span>
   <span><b id="stPend">0</b><span data-i18n="stPend">cases waiting for an officer</span></span>
-  <span class="pos" data-i18n="stPos">Evidence-first: the model only suggests, a human approves every action, and every decision is logged.</span>
+  <span class="pos" data-i18n="stPos">The computer only suggests. A person approves every action, and every decision is logged.</span>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
@@ -211,20 +261,20 @@ table.t tr.all td{font-weight:700}
 <!-- ================= DETECTION ================= -->
 <section id="v-detect" class="view">
   <div class="welcome" id="welcome" hidden>
-    <h2 data-i18n="wH">Welcome! This is a traffic camera that helps police, without replacing them.</h2>
-    <p style="margin:6px 0 0" data-i18n="wP">One ordinary CCTV camera at a junction does three jobs. The computer only <b>points things out</b>; a police officer always makes the decision.</p>
+    <h2 data-i18n="wH">Welcome! One camera that helps traffic police, without replacing them.</h2>
+    <p style="margin:6px 0 0" data-i18n="wP">The computer only <b>points things out</b>. An officer always decides.</p>
     <div class="jobs">
-      <div><b data-i18n="wJ1">1 · Catch rule-breakers</b><span data-i18n="wJ1p">Riders without helmets, three on a bike, wrong-side driving, jumping a red light. An officer checks the photo before any fine.</span></div>
-      <div><b data-i18n="wJ2">2 · Spot vehicles with no number plate</b><span data-i18n="wJ2p">The next police checkpoint stops the vehicle and checks the number stamped on its frame against records.</span></div>
-      <div><b data-i18n="wJ3">3 · Smarter traffic lights</b><span data-i18n="wJ3p">The same camera counts cars, so signals can give more green time where queues are long (shown in a simulation).</span></div>
+      <div><b data-i18n="wJ1">1 · Catch rule-breakers</b><span data-i18n="wJ1p">Helmet, triple riding, wrong side, red light. An officer checks every case.</span></div>
+      <div><b data-i18n="wJ2">2 · Spot vehicles with no number plate</b><span data-i18n="wJ2p">The next checkpoint checks the number stamped on the frame.</span></div>
+      <div><b data-i18n="wJ3">3 · Smarter traffic lights</b><span data-i18n="wJ3p">Camera counts give more green where queues are long (simulation).</span></div>
     </div>
     <div class="ctrls" style="margin:0">
       <button class="hot" id="wTour" data-i18n="wTour">Take the 2-minute tour</button>
       <button id="wClose" data-i18n="wClose">I'll explore on my own</button>
-      <span class="muted" data-i18n="wNote">Everything here is a simulation with made-up vehicles and people.</span>
+      <span class="muted" data-i18n="wNote">All vehicles and people here are made up (simulation).</span>
     </div>
   </div>
-  <details class="guide" open><summary data-i18n="gDetS">What am I looking at? (tap to hide)</summary><ul>
+  <details class="guide"><summary data-i18n="gDetS">How to use this page</summary><ul>
     <li data-i18n="gDet1">The big picture is a <b>pretend camera</b> looking down on a road. Each box is a vehicle the computer has found; a <b style="color:var(--red)">red box</b> means it thinks a rule was broken.</li>
     <li data-i18n="gDet2"><b>Try it:</b> press <b>Rider without helmet</b> or <b>Bike with no plate</b> below the camera and watch a case appear on the right.</li>
     <li data-i18n="gDet3">Each case waits for an officer. Press <b>Approve</b> to send the fine notice or <b>Reject</b> if the computer got it wrong. Nothing is sent automatically.</li>
@@ -262,7 +312,7 @@ table.t tr.all td{font-weight:700}
       <p class="muted" id="plateStates" style="margin:-4px 0 12px"></p>
       <h2 data-i18n="challans">Cases (evidence packages)</h2>
       <ol id="feed"></ol>
-      <p class="muted" id="feedEmpty" data-i18n="feedEmpty">Cases appear here when a rule fires. Nothing is sent to anyone until an officer approves it.</p>
+      <p class="muted" id="feedEmpty" data-i18n="feedEmpty">Cases appear here. Nothing is sent until an officer approves.</p>
     </aside>
   </div>
 
@@ -272,7 +322,7 @@ table.t tr.all td{font-weight:700}
   <div class="lower">
     <div class="card" id="detail">
       <h2 data-i18n="detailH">Case detail</h2>
-      <p class="muted" id="dEmpty" data-i18n="dEmpty">Pick a case to see its evidence and, once an officer approves it, the two notices the system sends.</p>
+      <p class="muted" id="dEmpty" data-i18n="dEmpty">Select a case to see its evidence.</p>
       <div id="dBody" hidden>
         <div style="display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:14px;margin-top:10px">
           <img id="dImg" alt="Evidence snapshot" style="width:100%;border-radius:8px">
@@ -286,7 +336,7 @@ table.t tr.all td{font-weight:700}
       <h2 data-i18n="byRule">Violations by rule</h2>
       <div id="bars"></div>
       <h2 style="margin-top:18px" data-i18n="rqH">Manual review queue</h2>
-      <p class="muted" data-i18n="rqP">Unreadable plates and plates missing from the vehicle database wait here instead of being dropped. An officer types the correct plate and the case goes to the approval queue.</p>
+      <p class="muted" data-i18n="rqP">Plates the camera could not read wait here. An officer types the plate to continue.</p>
       <div id="rq"></div>
     </div>
   </div>
@@ -295,7 +345,7 @@ table.t tr.all td{font-weight:700}
 
 <!-- ================= SIGNALS ================= -->
 <section id="v-signals" class="view">
-  <details class="guide" open><summary data-i18n="gSigS">What am I looking at? (tap to hide)</summary><ul>
+  <details class="guide"><summary data-i18n="gSigS">How to use this page</summary><ul>
     <li data-i18n="gSig1">Two copies of the <b>same junction with the same traffic</b>. Left: an ordinary signal that gives every road 30 seconds. Right: a smart signal that gives more green to the longest queue.</li>
     <li data-i18n="gSig2">The small coloured squares are waiting cars. Watch the big green number: <b>how much less waiting</b> the smart signal causes.</li>
     <li data-i18n="gSig3"><b>Try it:</b> press <b>Morning rush</b>, <b>Send an ambulance</b> or <b>Play a full day</b>.</li>
@@ -303,7 +353,7 @@ table.t tr.all td{font-weight:700}
   <div class="banner sim"><b data-i18n="simB">SIMULATION ONLY.</b> <span data-i18n="simBT">The signal module produces a timing recommendation on a dashboard. It never sends a command to a real signal. Adaptive results here come from the simulator below, with its assumptions stated, not from a live junction.</span></div>
   <div class="card">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:end">
-      <div><h2 data-i18n="sigH">Same traffic, two controllers</h2><p class="muted" style="margin:6px 0 0" data-i18n="sigP">Both junctions get identical traffic. Left: an ordinary fixed 30-second timer. Right: the smart controller, which counts the queues from the cameras, serves the longest one, ends green once it clears, gives ambulances a green corridor and serves pedestrians on request.</p></div>
+      <div><h2 data-i18n="sigH">Same traffic, two controllers</h2><p class="muted" style="margin:6px 0 0" data-i18n="sigP">Same traffic, two signals. Left: a fixed 30-second timer. Right: a smart signal that serves the longest queue first and clears a path for ambulances.</p></div>
       <div style="text-align:right"><div class="big" id="saving">–</div><span class="muted" data-i18n="lessWait">less waiting with the smart controller</span></div>
     </div>
     <div class="two" style="margin-top:14px">
@@ -326,12 +376,12 @@ table.t tr.all td{font-weight:700}
   <div class="lower" style="margin-top:18px">
     <div class="card">
       <h2 data-i18n="recH">Timing recommendation (dashboard)</h2>
-      <p class="muted" style="margin:6px 0 0" data-i18n="recP">Used by: traffic engineer. Computed from the adaptive controller's current queues with a max-pressure-style rule: serve the approach with the highest pressure (vehicles waiting, plus time since its last green). An engineer decides whether to apply it.</p>
+      <p class="muted" style="margin:6px 0 0" data-i18n="recP">For the traffic engineer: which road should get green next. A person decides whether to use it.</p>
       <table class="t" id="recT"></table>
     </div>
     <div class="card">
       <h2 data-i18n="camH">Counts from the enforcement camera</h2>
-      <p class="muted" style="margin:6px 0 0" data-i18n="camP">The same CAM-03 detections that feed violations also count vehicles per lane, so the signal module needs no extra sensor.</p>
+      <p class="muted" style="margin:6px 0 0" data-i18n="camP">The same camera counts vehicles per lane, so no extra sensor is needed.</p>
       <div id="camCounts"></div>
       <div class="ctrls"><button id="useCam" data-i18n="useCam">Use camera flow as North road demand</button></div>
     </div>
@@ -350,7 +400,7 @@ table.t tr.all td{font-weight:700}
 
   <div class="card cmp" style="margin-top:18px">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:end">
-      <div><h2 data-i18n="gwH">Green wave along one road</h2><p class="muted" style="margin:6px 0 0" data-i18n="gwP">Four signals on the main road from Madiwala to Hongasandra along Hosur Road (schematic, not to scale). Cars drive at about 40 km/h. Compare signals that each run on their own with signals timed as a green wave.</p></div>
+      <div><h2 data-i18n="gwH">Green wave along one road</h2><p class="muted" style="margin:6px 0 0" data-i18n="gwP">Four signals on Hosur Road, Madiwala to Hongasandra (schematic). Compare signals that run on their own with signals timed as a green wave.</p></div>
       <div class="tabs" style="margin:0"><button id="gwInd" class="on" data-i18n="gwInd">Independent signals</button><button id="gwWave" data-i18n="gwWave">Green wave</button></div>
     </div>
     <canvas id="gw" aria-label="Corridor of four signals with cars driving along the main road" data-i18n-al="gwAl"></canvas>
@@ -361,11 +411,11 @@ table.t tr.all td{font-weight:700}
           <div class="kpi"><b id="gwTime">–</b><span data-i18n="gwTimeL">average time across the corridor</span></div>
         </div>
         <p class="muted" id="gwN" style="margin:8px 0 0"></p>
-        <p style="margin:10px 0 0" data-i18n="gwWhy">In a green wave each signal turns green a little later than the one before it: <b>offset = distance ÷ speed</b>. A group of cars that gets a green at the first junction keeps meeting green all the way down the road, so it hardly ever stops.</p>
+        <p style="margin:10px 0 0" data-i18n="gwWhy">Each signal turns green a little after the one before it (<b>offset = distance ÷ speed</b>), so cars keep meeting green.</p>
       </div>
       <div id="gwBars"></div>
     </div>
-    <p class="note" data-i18n="gwNote">Model: one lane eastbound, 1.6 km, cars at 40 km/h (11 m/s). Main road gets 44% green, then 3 s amber. Independent: each signal keeps its own cycle (42 to 60 s) from a random start. Green wave: all four share one 50 s cycle (22 s green, 3 s amber, 25 s red), shifted along the road. Runs at 4× real time; averages are over the last 60 cars that drove the whole way in one mode.</p>
+    <details class="more"><summary data-i18n="moreSim">How this simulation works</summary><p class="note" data-i18n="gwNote">Model: one lane eastbound, 1.6 km, cars at 40 km/h (11 m/s). Main road gets 44% green, then 3 s amber. Independent: each signal keeps its own cycle (42 to 60 s) from a random start. Green wave: all four share one 50 s cycle (22 s green, 3 s amber, 25 s red), shifted along the road. Runs at 4× real time; averages are over the last 60 cars that drove the whole way in one mode.</p></details>
   </div>
 
   <div class="lower" style="margin-top:18px">
@@ -373,16 +423,16 @@ table.t tr.all td{font-weight:700}
       <h2 data-i18n="resH">Results so far</h2>
       <div id="cmp"></div>
       <div id="eco" class="eco"></div>
-      <p class="note" data-i18n="sigNote">Model: each road has two lanes and lets one vehicle through per second of green (half that with a blocked lane), 3-second amber, 12-second pedestrian walk. Arrivals are random at the rates set above. Runs at 10× real time. Fuel uses a rough figure of about 0.8 litres an hour for an idling vehicle.</p>
+      <details class="more"><summary data-i18n="moreSim">How this simulation works</summary><p class="note" data-i18n="sigNote">Model: each road has two lanes and lets one vehicle through per second of green (half that with a blocked lane), 3-second amber, 12-second pedestrian walk. Arrivals are random at the rates set above. Runs at 10× real time. Fuel uses a rough figure of about 0.8 litres an hour for an idling vehicle.</p></details>
     </div>
     <div class="card">
       <h2 data-i18n="lastH">Last green phases</h2>
-      <p class="muted" data-i18n="lastP">Width is how long each road got green. The fixed timer gives every road 30 s whether anyone is waiting or not.</p>
+      <p class="muted" data-i18n="lastP">Bar width = how long each road got green.</p>
       <h3 style="margin-top:10px" data-i18n="fixedT">Fixed timer</h3><div id="plF" class="pl"></div>
       <h3 style="margin-top:12px" data-i18n="smartC">Smart controller</h3><div id="plA" class="pl"></div>
       <div id="dayBox" hidden>
         <h2 style="margin-top:18px" data-i18n="hourH">Average wait by hour</h2>
-        <p class="muted" data-i18n="hourP">Grey is the fixed timer, green the smart controller. Rush hours are where the smart controller saves the most.</p>
+        <p class="muted" data-i18n="hourP">Grey = fixed timer, green = smart signal.</p>
         <div id="dayChart" class="dc"></div>
       </div>
     </div>
@@ -484,7 +534,7 @@ table.t tr.all td{font-weight:700}
 
 <!-- ================= OFFICER REVIEW ================= -->
 <section id="v-review" class="view">
-  <details class="guide" open><summary data-i18n="gRevS">What am I looking at? (tap to hide)</summary><ul>
+  <details class="guide"><summary data-i18n="gRevS">How to use this page</summary><ul>
     <li data-i18n="gRev1">This is the <b>police officer's desk</b>. Every case the camera flagged waits here with its photo and details.</li>
     <li data-i18n="gRev2"><b>Approve</b> sends the fine notice to the vehicle owner. <b>Reject</b> means the camera was wrong; the photo is kept to teach the computer.</li>
     <li data-i18n="gRev3">The law (as reported) says the notice must go out within <b>15 days</b>. Press <b>Let 5 days pass</b> to see old cases expire.</li>
@@ -493,7 +543,7 @@ table.t tr.all td{font-weight:700}
   <div class="card">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:end">
       <div><h2 data-i18n="revH">Officer review queue</h2>
-        <p class="muted" style="margin:6px 0 0" data-i18n="revP">Used by: officer. The model only suggests. Every case carries its evidence (snapshot, time, place, confidence, model version). Approve sends the notice to the owner; reject closes the case and keeps it as a hard example for retraining. An approved case's notice must go out within 15 days of the offence, so the timer stops cases lapsing.</p></div>
+        <p class="muted" style="margin:6px 0 0" data-i18n="revP">Each case comes with its evidence. <b>Approve</b> sends the notice; <b>Reject</b> closes the case. Notices must go out within 15 days.</p></div>
       <div class="ctrls" style="margin:0"><span class="muted" id="simDay"></span><button id="dayPlus" data-i18n="dayPlus">Let 5 days pass</button></div>
     </div>
     <div class="kp4" id="revK"></div>
@@ -502,12 +552,12 @@ table.t tr.all td{font-weight:700}
   <div class="two" style="margin-top:18px">
     <div class="card"><h2 data-i18n="pendH">Waiting for a decision</h2><div id="caseQ"></div></div>
     <div class="card"><h2 data-i18n="doneH">Decided cases and appeals</h2>
-      <p class="muted" style="margin:6px 0 0" data-i18n="doneP">The owner can appeal an approved case. A second officer, not the one who approved it, reviews the same evidence.</p>
+      <p class="muted" style="margin:6px 0 0" data-i18n="doneP">Owners can appeal. A different officer decides the appeal.</p>
       <div id="caseDone" class="scroll"></div></div>
   </div>
   <div class="card" style="margin-top:18px">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:end">
-      <div><h2 data-i18n="audH">Audit log</h2><p class="muted" style="margin:6px 0 0" data-i18n="audP">Used by: supervisor and appeals. Every decision with who, when, what and which model version. Officers and the supervisor can see it; other roles cannot.</p></div>
+      <div><h2 data-i18n="audH">Audit log</h2><p class="muted" style="margin:6px 0 0" data-i18n="audP">Who did what, and when. Only officers and the supervisor can see it.</p></div>
       <button id="audCsv" data-i18n="audCsv">Download CSV</button>
     </div>
     <div id="audit" class="scroll"></div>
@@ -517,7 +567,7 @@ table.t tr.all td{font-weight:700}
 
 <!-- ================= NO PLATE + CHASSIS ================= -->
 <section id="v-noplate" class="view">
-  <details class="guide" open><summary data-i18n="gNpS">What am I looking at? (tap to hide)</summary><ul>
+  <details class="guide"><summary data-i18n="gNpS">How to use this page</summary><ul>
     <li data-i18n="gNp1">A vehicle with <b>no number plate</b> can't be sent a fine, and might be stolen. Every vehicle also has a unique <b>chassis number</b> stamped into its metal frame, which is hard to fake.</li>
     <li data-i18n="gNp2"><b>Step 1 (left):</b> the camera spots a vehicle with no plate. An officer looks at the photo and presses <b>Confirm</b> to ask the next checkpoint to check it.</li>
     <li data-i18n="gNp3"><b>Step 2 (right):</b> press <b>Vehicle arrives</b>. The checkpoint officer photographs the chassis number, the computer reads it (OCR = reading text from a photo), the officer fixes any wrong letters, and the records say whether it matches, is stolen, or belongs to a different vehicle.</li>
@@ -527,12 +577,12 @@ table.t tr.all td{font-weight:700}
   <div class="two">
     <div class="card">
       <h2 data-i18n="npH">1 · No-plate alerts</h2>
-      <p class="muted" style="margin:6px 0 0" data-i18n="npP">The camera classifies each rear plate as readable, missing, obscured or non-standard. A missing plate raises an event with a snapshot. Only after an officer confirms it is the next checkpoint asked to check the vehicle. If the vehicle never arrives, the alert expires and nothing is escalated.</p>
+      <p class="muted" style="margin:6px 0 0" data-i18n="npP">The camera spots a vehicle with no plate. Once an officer confirms, the next checkpoint is asked to check it. If it never arrives, the alert expires.</p>
       <div id="npList"></div>
     </div>
     <div class="card">
       <h2 data-i18n="chH">2 · Chassis check at the checkpoint</h2>
-      <p class="muted" style="margin:6px 0 0" data-i18n="chP">Used by: checkpoint officer. Photograph the chassis number, let OCR read it, correct the text, then look it up in the registry (mock data in this demo).</p>
+      <p class="muted" style="margin:6px 0 0" data-i18n="chP">Photograph the chassis number, fix any misread letters, then look it up (sample records).</p>
       <div id="chBox"></div>
     </div>
   </div>
@@ -545,7 +595,7 @@ table.t tr.all td{font-weight:700}
     </div>
     <div class="card">
       <h2 data-i18n="clH">Plate cloning check</h2>
-      <p class="muted" style="margin:6px 0 0" data-i18n="clP">Catches clones a plate-only check misses: compare a read plate with the make, type and colour seen on camera.</p>
+      <p class="muted" style="margin:6px 0 0" data-i18n="clP">Compares a plate with the vehicle seen on camera, to catch copied plates.</p>
       <form id="clForm" class="ctrls">
         <select id="clPlate" aria-label="Plate"></select>
         <select id="clType" aria-label="Vehicle type"><option value="motorcycle" data-i18n="tyM">motorcycle</option><option value="car" data-i18n="tyC">car</option><option value="auto-rickshaw" data-i18n="tyA">auto-rickshaw</option></select>
@@ -560,7 +610,7 @@ table.t tr.all td{font-weight:700}
 
 <!-- ================= BENCHMARK + HOTSPOTS ================= -->
 <section id="v-bench" class="view">
-  <details class="guide" open><summary data-i18n="gBmS">What am I looking at? (tap to hide)</summary><ul>
+  <details class="guide"><summary data-i18n="gBmS">How to use this page</summary><ul>
     <li data-i18n="gBm1">This page answers <b>"how often is the camera right?"</b>, separately for day, night, rain and heavy traffic, including where it is weak.</li>
     <li data-i18n="gBm2"><b>Try it:</b> press <b>Run benchmark</b>, then move the slider and watch the numbers change.</li>
     <li data-i18n="gBm3">Lower down, the <b>hotspot map</b> shows which junctions and hours have the most violations, and whether police enforcement or better signal timing would help more.</li>
@@ -569,14 +619,14 @@ table.t tr.all td{font-weight:700}
   <div class="card">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:end">
       <div><h2 data-i18n="bmH">Accuracy report by condition (simulated scene)</h2>
-        <p class="muted" style="margin:6px 0 0" data-i18n="bmP">Used by: everyone, including judges. Precision and recall for helmet and triple-riding detection, share of events sent to a human, and alerts per hour (officer workload).</p></div>
+        <p class="muted" style="margin:6px 0 0" data-i18n="bmP">How often the camera is right in day, night, rain and heavy traffic, and how many alerts reach an officer.</p></div>
       <div class="ctrls" style="margin:0"><button id="bmRun" class="hot" data-i18n="bmRun">Run benchmark (30 simulated min per condition)</button><button id="bmReset" data-i18n="reset">Reset</button></div>
     </div>
     <div class="prog" id="bmProg" hidden><i></i></div>
     <div class="ctrls">
       <label for="thr" style="flex:1 1 320px"><span data-i18n="thrL">Drop events with confidence below</span> <b id="thrV">0.50</b> <input id="thr" type="range" min="0.2" max="0.9" step="0.05" value="0.5"></label>
     </div>
-    <p class="muted" style="margin:0" data-i18n="thrP">Benchmark results set this threshold, and the threshold decides how much work reaches officers. Raise it and officers see fewer false alarms but more real violations are dropped.</p>
+    <p class="muted" style="margin:0" data-i18n="thrP">Higher = fewer false alarms for officers, but more real violations missed.</p>
     <div class="gl">
       <div data-i18n="glP"><b>Precision</b>: of the alerts the camera raised, how many were real. Low precision = officers waste time rejecting false alarms.</div>
       <div data-i18n="glR"><b>Recall</b>: of the real rule-breakers, how many the camera caught. Low recall = violators slip through.</div>
@@ -597,7 +647,7 @@ table.t tr.all td{font-weight:700}
   <div class="card" style="margin-top:18px">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:end">
       <div><h2 data-i18n="hsH">Hotspots by junction and hour</h2>
-        <p class="muted" style="margin:6px 0 0" data-i18n="hsP">Used by: city planner. Violations per hour at each junction. Combined with congestion, this shows where enforcement helps and where the junction's design or timing needs fixing instead.</p></div>
+        <p class="muted" style="margin:6px 0 0" data-i18n="hsP">Violations by junction and hour: where enforcement helps, and where signal timing needs fixing first.</p></div>
       <label class="muted" for="hsMetric"><span data-i18n="show">Show</span> <select id="hsMetric"><option value="v" data-i18n="hsV">Violations</option><option value="c" data-i18n="hsC">Congestion (avg wait)</option></select></label>
     </div>
     <div id="heat" class="heat"></div>
@@ -612,13 +662,13 @@ table.t tr.all td{font-weight:700}
 <section id="v-about" class="view">
   <div class="card">
     <h2 data-i18n="abH">Evidence-first traffic: one camera, three jobs</h2>
-    <p style="margin:8px 0 0" data-i18n="abP"><b>Positioning:</b> enforcement for Tier-2 and Tier-3 cities that cannot afford a city-wide integrator. It runs on CCTV a city already has, it is auditable, and it is honest about accuracy.</p>
+    <p style="margin:8px 0 0" data-i18n="abP"><b>For Tier-2 and Tier-3 cities:</b> runs on CCTV a city already has, every decision is audited, and accuracy is reported honestly.</p>
     <p class="muted" style="margin:6px 0 0" data-i18n="abNot"><b>We do not claim</b> that it stops vehicle theft, that it controls live signals, or any accuracy we have not measured on our own test set.</p>
     <div class="cards3">
-      <div><h3>A · <span data-i18n="mA">Violation detection + review</span></h3><p class="muted" data-i18n="mAp">Helmetless riders, triple riding, wrong side, red light. One ID per vehicle, evidence package, approve / reject, audit log, 15-day timer, appeal.</p><a href="#review" data-i18n="open">Open</a></div>
-      <div><h3>B · <span data-i18n="mB">No-plate stop + chassis check</span></h3><p class="muted" data-i18n="mBp">Plate state per vehicle, officer-confirmed checkpoint alert, chassis OCR with officer correction, registry lookup with four outcomes.</p><a href="#noplate" data-i18n="open">Open</a></div>
-      <div><h3>C · <span data-i18n="mC">Signal automation (simulation)</span></h3><p class="muted" data-i18n="mCp">Lane counts from the same camera; fixed-time against adaptive timing across peak, off-peak and incident demand; emergency green corridor.</p><a href="#signals" data-i18n="open">Open</a></div>
-      <div><h3>D · <span data-i18n="mD">Benchmark + analytics</span></h3><p class="muted" data-i18n="mDp">Precision and recall per condition (day, night, rain, dense), share sent to review, alerts per hour, hotspots by junction and hour.</p><a href="#bench" data-i18n="open">Open</a></div>
+      <div><h3>A · <span data-i18n="mA">Violation detection + review</span></h3><p class="muted" data-i18n="mAp">No helmet, triple riding, wrong side, red light. Evidence, officer approval, appeals, audit log.</p><a href="#review" data-i18n="open">Open</a></div>
+      <div><h3>B · <span data-i18n="mB">No-plate stop + chassis check</span></h3><p class="muted" data-i18n="mBp">Officer-confirmed checkpoint alert and a chassis-number check against records.</p><a href="#noplate" data-i18n="open">Open</a></div>
+      <div><h3>C · <span data-i18n="mC">Signal automation (simulation)</span></h3><p class="muted" data-i18n="mCp">Fixed against smart timing for rush hour, off-peak and accidents; green corridor for ambulances.</p><a href="#signals" data-i18n="open">Open</a></div>
+      <div><h3>D · <span data-i18n="mD">Benchmark + analytics</span></h3><p class="muted" data-i18n="mDp">Accuracy per condition, officer workload, and hotspots by junction and hour.</p><a href="#bench" data-i18n="open">Open</a></div>
     </div>
     <p class="muted" style="margin:12px 0 0" data-i18n="build"><b>Build order:</b> A + D, then B, then C. If time runs short, cut from the bottom; never cut A, B or D.</p>
   </div>
@@ -638,7 +688,7 @@ table.t tr.all td{font-weight:700}
   <div class="card" style="margin-top:18px">
     <h2 data-i18n="flH">End-to-end flow</h2>
     <p class="muted" style="margin:6px 0 0" data-i18n="flLegend"><span class="who sys">SYSTEM</span> automatic · <span class="who off">OFFICER</span> needs a person · <span class="who sim">SIMULATION</span> simulation only · <span class="who cit">CITIZEN</span> citizen action</p>
-    <p style="margin:10px 0 0" data-i18n="flLoop"><b>Every frame:</b> watch (detector finds vehicles, riders, helmets, plates) → track (one ID per vehicle, counted once) → rules (no helmet, three riders, no rear plate, lane counts) → score (high goes to review, low is marked uncertain or dropped, and the split is reported).</p>
+    <p style="margin:10px 0 0" data-i18n="flLoop"><b>Every frame:</b> find vehicles → track each one → check the rules → score confidence (high goes to an officer; low is marked or dropped).</p>
     <div class="flow">
       <div class="cards3" style="margin:0;display:block"><div><h3 data-i18n="f1">Flow 1 · Violations</h3><ol>
         <li data-i18n="f1a"><span class="who sys">SYSTEM</span> Detect and track; rule fires</li>
@@ -666,10 +716,11 @@ table.t tr.all td{font-weight:700}
     <p class="muted" style="margin:12px 0 0" data-i18n="flShared"><b>Shared layer:</b> audit log · hotspot analytics · accuracy report by condition · rejected cases feed retraining.</p>
   </div>
 
-  <div class="lower" style="margin-top:18px">
+  <details class="more tech"><summary data-i18n="techS">Technical details: setup, failure handling, architecture</summary>
+  <div class="lower" style="margin-top:14px">
     <div class="card">
       <h2 data-i18n="cfgH">Set up once per junction</h2>
-      <p class="muted" style="margin:6px 0 0" data-i18n="cfgP">The camera feeds an edge box or server. An admin marks the junction layout once: lanes, stop line, direction of travel per lane, and the next checkpoint for no-plate alerts.</p>
+      <p class="muted" style="margin:6px 0 0" data-i18n="cfgP">Each junction is set up once: lanes, stop line and the next checkpoint.</p>
       <pre id="cfg"></pre>
     </div>
     <div class="card">
@@ -688,7 +739,7 @@ table.t tr.all td{font-weight:700}
 
   <div class="card" style="margin-top:18px">
     <h2 data-i18n="arH">Architecture</h2>
-    <p class="muted" style="margin:6px 0 0" data-i18n="arP">A queue-based pipeline, so slow models never block the system. Every component can be replaced; what matters is the pipeline and the audit trail.</p>
+    <p class="muted" style="margin:6px 0 0" data-i18n="arP">A queue-based pipeline: any part can be replaced, the audit trail stays.</p>
     <div class="arch">
       <span data-i18n="ar1"><b>Video ingest</b>file / RTSP</span><i>→</i><span data-i18n="ar2"><b>Detector + tracker</b>YOLOv8 + ByteTrack</span><i>→</i><span data-i18n="ar3"><b>Rule engine</b>violations, plate state, counts</span><i>→</i><span data-i18n="ar4"><b>Evidence service</b>clips + metadata</span><i>→</i><span data-i18n="ar5"><b>API</b>roles · audit · timer</span><i>→</i><span data-i18n="ar6"><b>Review UI · chassis tool</b>dashboards</span>
     </div>
@@ -697,6 +748,7 @@ table.t tr.all td{font-weight:700}
     </div>
     <p class="muted" style="margin:10px 0 0" data-i18n="arStack">Stack: Python · FastAPI · Postgres · Celery / RQ · React · Docker Compose · GitHub Actions. This page is a browser simulation of the same flows.</p>
   </div>
+  </details>
 
   <div class="card" style="margin-top:18px">
     <h2 data-i18n="sgH">Safeguards built in</h2>
@@ -746,14 +798,14 @@ const KN={hSub:'Tech Vanguard · ಸಾಕ್ಷ್ಯ-ಮೊದಲು ಸಂಚ
   navDet:'ಉಲ್ಲಂಘನೆ ಪತ್ತೆ',navRev:'ಅಧಿಕಾರಿ ಪರಿಶೀಲನೆ',navNp:'ಪ್ಲೇಟ್ ಇಲ್ಲ & ಚಾಸಿಸ್ ತಪಾಸಣೆ',navSig:'ಸಿಗ್ನಲ್ ಸಮಯ',navBench:'ನಿಖರತೆ & ಹಾಟ್‌ಸ್ಪಾಟ್',navAbout:'ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ',
   roleL:'ಲಾಗ್ ಇನ್ ಆದವರು',roleTip:'ಡೆಮೊ ಸ್ವಿಚ್. ಅಧಿಕಾರಿಗಳು ಅನುಮೋದಿಸಬಹುದು ಮತ್ತು ತಿರಸ್ಕರಿಸಬಹುದು; ಮೇಲ್ವಿಚಾರಕರು ನೋಡಬಹುದು ಮಾತ್ರ; ನಗರ ಯೋಜಕರು ಆಡಿಟ್ ಲಾಗ್ ನೋಡಲಾಗದು. ಮೇಲ್ಮನವಿಯನ್ನು ಪ್ರಕರಣ ಅನುಮೋದಿಸಿದ ಅಧಿಕಾರಿಗಿಂತ ಬೇರೆ ಅಧಿಕಾರಿ ತೀರ್ಮಾನಿಸಬೇಕು.',
   stMods:'ಒಂದೇ ಕ್ಯಾಮೆರಾ ಫೀಡ್‌ನಲ್ಲಿ ಮಾಡ್ಯೂಲ್‌ಗಳು',stAuto:'ಸ್ವಯಂಚಾಲಿತ ದಂಡ',stHuman:'ಪ್ರತಿ ಪ್ರಕರಣವನ್ನು ಮನುಷ್ಯ ಅನುಮೋದಿಸುತ್ತಾರೆ',stPend:'ಅಧಿಕಾರಿಗಾಗಿ ಕಾಯುತ್ತಿರುವ ಪ್ರಕರಣಗಳು',
-  stPos:'ಸಾಕ್ಷ್ಯ ಮೊದಲು: ಮಾದರಿ ಸೂಚಿಸುತ್ತದೆ ಮಾತ್ರ, ಪ್ರತಿ ಕ್ರಮವನ್ನೂ ಮನುಷ್ಯ ಅನುಮೋದಿಸುತ್ತಾರೆ, ಪ್ರತಿ ನಿರ್ಧಾರವೂ ದಾಖಲಾಗುತ್ತದೆ.',
-  wH:'ಸ್ವಾಗತ! ಇದು ಪೊಲೀಸರಿಗೆ ಸಹಾಯ ಮಾಡುವ ಸಂಚಾರ ಕ್ಯಾಮೆರಾ, ಅವರ ಸ್ಥಾನವನ್ನು ತೆಗೆದುಕೊಳ್ಳುವುದಿಲ್ಲ.',
-  wP:'ಜಂಕ್ಷನ್‌ನ ಒಂದು ಸಾಮಾನ್ಯ CCTV ಕ್ಯಾಮೆರಾ ಮೂರು ಕೆಲಸ ಮಾಡುತ್ತದೆ. ಕಂಪ್ಯೂಟರ್ ಕೇವಲ <b>ಸೂಚಿಸುತ್ತದೆ</b>; ತೀರ್ಮಾನವನ್ನು ಯಾವಾಗಲೂ ಪೊಲೀಸ್ ಅಧಿಕಾರಿ ತೆಗೆದುಕೊಳ್ಳುತ್ತಾರೆ.',
-  wJ1:'1 · ನಿಯಮ ಮುರಿಯುವವರನ್ನು ಹಿಡಿಯುವುದು',wJ1p:'ಹೆಲ್ಮೆಟ್ ಇಲ್ಲದ ಸವಾರರು, ಬೈಕ್‌ನಲ್ಲಿ ಮೂವರು, ತಪ್ಪು ದಿಕ್ಕಿನ ಚಾಲನೆ, ಕೆಂಪು ದೀಪ ದಾಟುವುದು. ಯಾವುದೇ ದಂಡಕ್ಕೆ ಮೊದಲು ಅಧಿಕಾರಿ ಫೋಟೋ ಪರಿಶೀಲಿಸುತ್ತಾರೆ.',
-  wJ2:'2 · ನಂಬರ್ ಪ್ಲೇಟ್ ಇಲ್ಲದ ವಾಹನಗಳನ್ನು ಗುರುತಿಸುವುದು',wJ2p:'ಮುಂದಿನ ಪೊಲೀಸ್ ತಪಾಸಣಾ ಕೇಂದ್ರವು ವಾಹನವನ್ನು ನಿಲ್ಲಿಸಿ, ಅದರ ಚೌಕಟ್ಟಿನ ಮೇಲೆ ಕೆತ್ತಿದ ಸಂಖ್ಯೆಯನ್ನು ದಾಖಲೆಗಳೊಂದಿಗೆ ಹೋಲಿಸುತ್ತದೆ.',
-  wJ3:'3 · ಚುರುಕಾದ ಸಂಚಾರ ದೀಪಗಳು',wJ3p:'ಅದೇ ಕ್ಯಾಮೆರಾ ವಾಹನಗಳನ್ನು ಎಣಿಸುತ್ತದೆ, ಹೀಗಾಗಿ ಉದ್ದದ ಸಾಲಿರುವ ರಸ್ತೆಗೆ ಹೆಚ್ಚು ಹಸಿರು ಸಮಯ ಸಿಗಬಹುದು (ಸಿಮ್ಯುಲೇಶನ್‌ನಲ್ಲಿ ತೋರಿಸಲಾಗಿದೆ).',
-  wTour:'ಎರಡು ನಿಮಿಷದ ಪ್ರವಾಸ ಮಾಡಿ',wClose:'ನಾನೇ ನೋಡುತ್ತೇನೆ',wNote:'ಇಲ್ಲಿರುವುದೆಲ್ಲವೂ ಸಿಮ್ಯುಲೇಶನ್, ವಾಹನಗಳು ಮತ್ತು ಜನರು ಕಾಲ್ಪನಿಕ.',wAgain:'ಸ್ವಾಗತ ಫಲಕವನ್ನು ಮತ್ತೆ ತೋರಿಸಿ',
-  gDetS:'ನಾನು ಏನನ್ನು ನೋಡುತ್ತಿದ್ದೇನೆ? (ಮುಚ್ಚಲು ಒತ್ತಿ)',gRevS:'ನಾನು ಏನನ್ನು ನೋಡುತ್ತಿದ್ದೇನೆ? (ಮುಚ್ಚಲು ಒತ್ತಿ)',gNpS:'ನಾನು ಏನನ್ನು ನೋಡುತ್ತಿದ್ದೇನೆ? (ಮುಚ್ಚಲು ಒತ್ತಿ)',gSigS:'ನಾನು ಏನನ್ನು ನೋಡುತ್ತಿದ್ದೇನೆ? (ಮುಚ್ಚಲು ಒತ್ತಿ)',gBmS:'ನಾನು ಏನನ್ನು ನೋಡುತ್ತಿದ್ದೇನೆ? (ಮುಚ್ಚಲು ಒತ್ತಿ)',
+  stPos:'ಕಂಪ್ಯೂಟರ್ ಸೂಚಿಸುತ್ತದೆ ಮಾತ್ರ. ಪ್ರತಿ ಕ್ರಮವನ್ನು ವ್ಯಕ್ತಿ ಅನುಮೋದಿಸುತ್ತಾರೆ, ಪ್ರತಿ ನಿರ್ಧಾರ ದಾಖಲಾಗುತ್ತದೆ.',
+  wH:'ಸ್ವಾಗತ! ಸಂಚಾರ ಪೊಲೀಸರಿಗೆ ಸಹಾಯ ಮಾಡುವ ಒಂದು ಕ್ಯಾಮೆರಾ, ಅವರ ಬದಲಿಗೆ ಅಲ್ಲ.',
+  wP:'ಕಂಪ್ಯೂಟರ್ ಕೇವಲ <b>ಸೂಚಿಸುತ್ತದೆ</b>. ತೀರ್ಮಾನ ಯಾವಾಗಲೂ ಅಧಿಕಾರಿಯದು.',
+  wJ1:'1 · ನಿಯಮ ಮುರಿಯುವವರನ್ನು ಹಿಡಿಯುವುದು',wJ1p:'ಹೆಲ್ಮೆಟ್, ಮೂವರ ಸವಾರಿ, ತಪ್ಪು ದಿಕ್ಕು, ಕೆಂಪು ದೀಪ. ಪ್ರತಿ ಪ್ರಕರಣವನ್ನು ಅಧಿಕಾರಿ ಪರಿಶೀಲಿಸುತ್ತಾರೆ.',
+  wJ2:'2 · ನಂಬರ್ ಪ್ಲೇಟ್ ಇಲ್ಲದ ವಾಹನಗಳನ್ನು ಗುರುತಿಸುವುದು',wJ2p:'ಮುಂದಿನ ತಪಾಸಣಾ ಕೇಂದ್ರ ಚೌಕಟ್ಟಿನ ಮೇಲೆ ಕೆತ್ತಿದ ಸಂಖ್ಯೆಯನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ.',
+  wJ3:'3 · ಚುರುಕಾದ ಸಂಚಾರ ದೀಪಗಳು',wJ3p:'ಕ್ಯಾಮೆರಾ ಎಣಿಕೆಯಿಂದ ಉದ್ದದ ಸಾಲಿಗೆ ಹೆಚ್ಚು ಹಸಿರು (ಸಿಮ್ಯುಲೇಶನ್).',
+  wTour:'ಎರಡು ನಿಮಿಷದ ಪ್ರವಾಸ ಮಾಡಿ',wClose:'ನಾನೇ ನೋಡುತ್ತೇನೆ',wNote:'ಇಲ್ಲಿನ ಎಲ್ಲಾ ವಾಹನಗಳು ಮತ್ತು ಜನರು ಕಾಲ್ಪನಿಕ (ಸಿಮ್ಯುಲೇಶನ್).',wAgain:'ಸ್ವಾಗತ ಫಲಕವನ್ನು ಮತ್ತೆ ತೋರಿಸಿ',
+  gDetS:'ಈ ಪುಟವನ್ನು ಹೇಗೆ ಬಳಸುವುದು',gRevS:'ಈ ಪುಟವನ್ನು ಹೇಗೆ ಬಳಸುವುದು',gNpS:'ಈ ಪುಟವನ್ನು ಹೇಗೆ ಬಳಸುವುದು',gSigS:'ಈ ಪುಟವನ್ನು ಹೇಗೆ ಬಳಸುವುದು',gBmS:'ಈ ಪುಟವನ್ನು ಹೇಗೆ ಬಳಸುವುದು',
   gDet1:'ದೊಡ್ಡ ಚಿತ್ರ ರಸ್ತೆಯನ್ನು ಮೇಲಿನಿಂದ ನೋಡುತ್ತಿರುವ <b>ನಕಲಿ ಕ್ಯಾಮೆರಾ</b>. ಪ್ರತಿ ಪೆಟ್ಟಿಗೆ ಕಂಪ್ಯೂಟರ್ ಕಂಡುಹಿಡಿದ ವಾಹನ; <b style="color:var(--red)">ಕೆಂಪು ಪೆಟ್ಟಿಗೆ</b> ಎಂದರೆ ನಿಯಮ ಮುರಿದಿದೆ ಎಂದು ಅದು ಭಾವಿಸುತ್ತದೆ.',
   gDet2:'<b>ಪ್ರಯತ್ನಿಸಿ:</b> ಕ್ಯಾಮೆರಾ ಕೆಳಗಿನ <b>ಹೆಲ್ಮೆಟ್ ಇಲ್ಲದ ಸವಾರ</b> ಅಥವಾ <b>ಪ್ಲೇಟ್ ಇಲ್ಲದ ಬೈಕ್</b> ಒತ್ತಿ, ಬಲಭಾಗದಲ್ಲಿ ಪ್ರಕರಣ ಬರುವುದನ್ನು ನೋಡಿ.',
   gDet3:'ಪ್ರತಿ ಪ್ರಕರಣವೂ ಅಧಿಕಾರಿಗಾಗಿ ಕಾಯುತ್ತದೆ. ನೋಟಿಸ್ ಕಳುಹಿಸಲು <b>ಅನುಮೋದಿಸಿ</b>, ಕಂಪ್ಯೂಟರ್ ತಪ್ಪಾಗಿದ್ದರೆ <b>ತಿರಸ್ಕರಿಸಿ</b> ಒತ್ತಿ. ಏನೂ ತಾನಾಗಿ ಕಳುಹಿಸಲ್ಪಡುವುದಿಲ್ಲ.',
@@ -778,55 +830,55 @@ const KN={hSub:'Tech Vanguard · ಸಾಕ್ಷ್ಯ-ಮೊದಲು ಸಂಚ
   glC:'<b>ವಿಶ್ವಾಸ</b>: ಕಂಪ್ಯೂಟರ್ ಎಷ್ಟು ಖಚಿತವಾಗಿದೆ, 0 ರಿಂದ 1. ಸ್ಲೈಡರ್ ಮೌಲ್ಯಕ್ಕಿಂತ ಕಡಿಮೆ ಇದ್ದರೆ, ಅಧಿಕಾರಿಗೆ ತೊಂದರೆ ಕೊಡದೆ ಎಚ್ಚರಿಕೆಯನ್ನು ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.',
   camNb:'ಉತ್ತರಾಭಿಮುಖ ದಾರಿ',cvAl:'ಮೇಲಿನಿಂದ ಸಂಚಾರ ಕ್ಯಾಮೆರಾದ ಸಿಮ್ಯುಲೇಶನ್, ಪತ್ತೆ ಪೆಟ್ಟಿಗೆಗಳೊಂದಿಗೆ',speedAl:'ವೇಗ',speed1:'1× ವೇಗ',traffic:'ಸಂಚಾರ',forceRed:'ಕೆಂಪು ದೀಪ ಹಾಕಿ',condL:'ಪರಿಸ್ಥಿತಿ',cDay:'ಹಗಲು',cNight:'ರಾತ್ರಿ',cRain:'ಮಳೆ',cDense:'ದಟ್ಟ ಸಂಚಾರ',
   sendIn:'ಕಳುಹಿಸಿ:',injHelmet:'ಹೆಲ್ಮೆಟ್ ಇಲ್ಲದ ಸವಾರ',injWrong:'ತಪ್ಪು ದಿಕ್ಕಿನ ಬೈಕ್',injRunner:'ಕೆಂಪು ದೀಪ ದಾಟುವವರು',injDirty:'ಕೆಸರಾದ ಪ್ಲೇಟ್',injTriple:'ಮೂವರ ಸವಾರಿ',injNoplate:'ಪ್ಲೇಟ್ ಇಲ್ಲದ ಬೈಕ್',
-  kTracked:'ಹಿಂಬಾಲಿಸಿದ ವಾಹನಗಳು',kReview:'ಪರಿಶೀಲನೆಗೆ ಬಾಕಿ',challans:'ಪ್ರಕರಣಗಳು (ಸಾಕ್ಷ್ಯ ಪ್ಯಾಕೇಜ್)',feedEmpty:'ನಿಯಮ ಮುರಿದಾಗ ಪ್ರಕರಣಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ. ಅಧಿಕಾರಿ ಅನುಮೋದಿಸುವವರೆಗೆ ಯಾರಿಗೂ ಏನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.',
-  detailH:'ಪ್ರಕರಣದ ವಿವರ',dEmpty:'ಸಾಕ್ಷ್ಯ ನೋಡಲು, ಮತ್ತು ಅಧಿಕಾರಿ ಅನುಮೋದಿಸಿದ ನಂತರ ವ್ಯವಸ್ಥೆ ಕಳುಹಿಸುವ ಎರಡು ನೋಟಿಸ್‌ಗಳನ್ನು ನೋಡಲು ಒಂದು ಪ್ರಕರಣವನ್ನು ಆರಿಸಿ.',tOwner:'ಮಾಲೀಕರಿಗೆ ನೋಟಿಸ್',tAuth:'ಪೊಲೀಸರಿಗೆ ನೋಟಿಸ್',
-  byRule:'ನಿಯಮದ ಪ್ರಕಾರ ಉಲ್ಲಂಘನೆಗಳು',rqH:'ಕೈಪಿಡಿ ಪರಿಶೀಲನೆ ಸಾಲು',rqP:'ಓದಲಾಗದ ಪ್ಲೇಟ್‌ಗಳು ಮತ್ತು ವಾಹನ ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿ ಇಲ್ಲದ ಪ್ಲೇಟ್‌ಗಳನ್ನು ಬಿಡದೆ ಇಲ್ಲಿ ಕಾಯ್ದಿರಿಸಲಾಗುತ್ತದೆ. ಅಧಿಕಾರಿ ಸರಿಯಾದ ಪ್ಲೇಟ್ ಟೈಪ್ ಮಾಡಿದರೆ ಪ್ರಕರಣ ಅನುಮೋದನೆ ಸಾಲಿಗೆ ಹೋಗುತ್ತದೆ.',
+  kTracked:'ಹಿಂಬಾಲಿಸಿದ ವಾಹನಗಳು',kReview:'ಪರಿಶೀಲನೆಗೆ ಬಾಕಿ',challans:'ಪ್ರಕರಣಗಳು (ಸಾಕ್ಷ್ಯ ಪ್ಯಾಕೇಜ್)',feedEmpty:'ಪ್ರಕರಣಗಳು ಇಲ್ಲಿ ಕಾಣುತ್ತವೆ. ಅಧಿಕಾರಿ ಅನುಮೋದಿಸುವವರೆಗೆ ಏನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.',
+  detailH:'ಪ್ರಕರಣದ ವಿವರ',dEmpty:'ಸಾಕ್ಷ್ಯ ನೋಡಲು ಒಂದು ಪ್ರಕರಣ ಆರಿಸಿ.',tOwner:'ಮಾಲೀಕರಿಗೆ ನೋಟಿಸ್',tAuth:'ಪೊಲೀಸರಿಗೆ ನೋಟಿಸ್',
+  byRule:'ನಿಯಮದ ಪ್ರಕಾರ ಉಲ್ಲಂಘನೆಗಳು',rqH:'ಕೈಪಿಡಿ ಪರಿಶೀಲನೆ ಸಾಲು',rqP:'ಕ್ಯಾಮೆರಾ ಓದಲಾಗದ ಪ್ಲೇಟ್‌ಗಳು ಇಲ್ಲಿ ಕಾಯುತ್ತವೆ. ಮುಂದುವರಿಯಲು ಅಧಿಕಾರಿ ಪ್ಲೇಟ್ ಟೈಪ್ ಮಾಡುತ್ತಾರೆ.',
   detNote:'ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಸಿಮ್ಯುಲೇಶನ್: ವಾಹನಗಳು, ಮಾಲೀಕರು ಮತ್ತು ಪ್ಲೇಟ್‌ಗಳು ಮಾದರಿ ಡೇಟಾ ಮತ್ತು ಯಾವುದೇ ಇಮೇಲ್ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ. ಪ್ರತಿ ಘಟನೆಗೆ ವಿಶ್ವಾಸ ಅಂಕ ಸಿಗುತ್ತದೆ: ಹೆಚ್ಚಿನದು ಅಧಿಕಾರಿಗೆ ಹೋಗುತ್ತದೆ, ಕಡಿಮೆಯದನ್ನು ಅನಿಶ್ಚಿತ ಎಂದು ಗುರುತಿಸಲಾಗುತ್ತದೆ ಅಥವಾ ಕೈಬಿಡಲಾಗುತ್ತದೆ (ಮಿತಿಯನ್ನು ‘ನಿಖರತೆ & ಹಾಟ್‌ಸ್ಪಾಟ್’ನಲ್ಲಿ ಹೊಂದಿಸಲಾಗುತ್ತದೆ). ಸಾಕ್ಷ್ಯ ಚಿತ್ರಗಳಲ್ಲಿ ಗುರುತಿಸಿದ ವಾಹನ ಹೊರತುಪಡಿಸಿ ಉಳಿದೆಲ್ಲವನ್ನೂ ಮಸುಕುಗೊಳಿಸಲಾಗುತ್ತದೆ. ರೆಪೊಸಿಟರಿಯಲ್ಲಿರುವ Python ಪೈಪ್‌ಲೈನ್ ನಿಜವಾದ ವೀಡಿಯೊದ ಮೇಲೆ YOLOv8 ಮತ್ತು EasyOCR ಬಳಸಿ ಇದೇ ನಿಯಮಗಳನ್ನು (ByteTrack ಐಡಿಗಳು, ಪ್ಲೇಟ್ ಮತದಾನ, ಸ್ಟಾಪ್ ಲೈನ್, ಪರಿಶೀಲನೆ ಸಾಲು) ಓಡಿಸುತ್ತದೆ.',
   sigH:'ಒಂದೇ ಸಂಚಾರ, ಎರಡು ನಿಯಂತ್ರಕಗಳು',
-  sigP:'ಎರಡೂ ಜಂಕ್ಷನ್‌ಗಳಿಗೂ ಒಂದೇ ರೀತಿಯ ಸಂಚಾರ ಬರುತ್ತದೆ. ಎಡ: ಸಾಮಾನ್ಯ 30 ಸೆಕೆಂಡ್ ನಿಗದಿತ ಟೈಮರ್. ಬಲ: ಸ್ಮಾರ್ಟ್ ನಿಯಂತ್ರಕ — ಕ್ಯಾಮೆರಾಗಳಿಂದ ಸಾಲುಗಳನ್ನು ಎಣಿಸಿ, ಅತಿ ಉದ್ದದ ಸಾಲಿಗೆ ಮೊದಲು ಅವಕಾಶ ಕೊಡುತ್ತದೆ, ಸಾಲು ಖಾಲಿಯಾದ ಕೂಡಲೇ ಹಸಿರು ಮುಗಿಸುತ್ತದೆ, ಆಂಬ್ಯುಲೆನ್ಸ್‌ಗಳಿಗೆ ಹಸಿರು ಕಾರಿಡಾರ್ ನೀಡುತ್ತದೆ ಮತ್ತು ಕೋರಿಕೆಯ ಮೇರೆಗೆ ಪಾದಚಾರಿಗಳಿಗೆ ಅವಕಾಶ ಕೊಡುತ್ತದೆ.',
+  sigP:'ಒಂದೇ ಸಂಚಾರ, ಎರಡು ಸಿಗ್ನಲ್‌ಗಳು. ಎಡ: ನಿಗದಿತ 30 ಸೆಕೆಂಡ್ ಟೈಮರ್. ಬಲ: ಅತಿ ಉದ್ದದ ಸಾಲಿಗೆ ಮೊದಲು ಅವಕಾಶ ಕೊಡುವ, ಆಂಬ್ಯುಲೆನ್ಸ್‌ಗೆ ದಾರಿ ಮಾಡುವ ಸ್ಮಾರ್ಟ್ ಸಿಗ್ನಲ್.',
   lessWait:'ಸ್ಮಾರ್ಟ್ ನಿಯಂತ್ರಕದಿಂದ ಕಡಿಮೆ ಕಾಯುವಿಕೆ',fixedT:'ನಿಗದಿತ ಟೈಮರ್',smartC:'ಸ್ಮಾರ್ಟ್ ನಿಯಂತ್ರಕ',
   preRush:'ಬೆಳಗಿನ ದಟ್ಟಣೆ (ಉತ್ತರದಲ್ಲಿ ಹೆಚ್ಚು)',preEven:'ಸಮತೋಲಿತ',preEvent:'ಸ್ಟೇಡಿಯಂ ಕಾರ್ಯಕ್ರಮ (ಪೂರ್ವದಲ್ಲಿ ಹೆಚ್ಚಳ)',preOff:'ಕಡಿಮೆ ದಟ್ಟಣೆ',preInc:'ಅಪಘಾತ (ಉತ್ತರದ ಲೇನ್ ಬಂದ್)',reset:'ರೀಸೆಟ್',
   tryH:'ಒಂದು ಸನ್ನಿವೇಶ ಪ್ರಯತ್ನಿಸಿ',road:'ರಸ್ತೆ',ap0:'ಉತ್ತರ',ap1:'ಪೂರ್ವ',ap2:'ದಕ್ಷಿಣ',ap3:'ಪಶ್ಚಿಮ',vpm:'ವಾಹನ/ನಿಮಿಷ',evAmb:'ಆಂಬ್ಯುಲೆನ್ಸ್ ಕಳುಹಿಸಿ',evPed:'ಪಾದಚಾರಿ ಕ್ರಾಸಿಂಗ್ ಬಟನ್ ಒತ್ತುತ್ತಾರೆ',
-  gwH:'ಒಂದು ರಸ್ತೆಯಲ್ಲಿ ಹಸಿರು ಅಲೆ',gwP:'ಹೊಸೂರು ರಸ್ತೆಯಲ್ಲಿ ಮಡಿವಾಳದಿಂದ ಹೊಂಗಸಂದ್ರದವರೆಗಿನ ಮುಖ್ಯ ರಸ್ತೆಯಲ್ಲಿ ನಾಲ್ಕು ಸಿಗ್ನಲ್‌ಗಳು (ಯೋಜನಾ ಚಿತ್ರ, ಅಳತೆಗೆ ಅನುಗುಣವಾಗಿಲ್ಲ). ವಾಹನಗಳು ಸುಮಾರು 40 km/h ವೇಗದಲ್ಲಿ ಚಲಿಸುತ್ತವೆ. ತಮ್ಮದೇ ರೀತಿ ನಡೆಯುವ ಸಿಗ್ನಲ್‌ಗಳನ್ನು ಹಸಿರು ಅಲೆಯಂತೆ ಹೊಂದಿಸಿದ ಸಿಗ್ನಲ್‌ಗಳೊಂದಿಗೆ ಹೋಲಿಸಿ.',
+  gwH:'ಒಂದು ರಸ್ತೆಯಲ್ಲಿ ಹಸಿರು ಅಲೆ',gwP:'ಹೊಸೂರು ರಸ್ತೆಯಲ್ಲಿ ಮಡಿವಾಳದಿಂದ ಹೊಂಗಸಂದ್ರದವರೆಗೆ ನಾಲ್ಕು ಸಿಗ್ನಲ್‌ಗಳು (ಯೋಜನಾ ಚಿತ್ರ). ಪ್ರತ್ಯೇಕ ಸಿಗ್ನಲ್‌ಗಳನ್ನು ಹಸಿರು ಅಲೆಯ ಸಿಗ್ನಲ್‌ಗಳೊಂದಿಗೆ ಹೋಲಿಸಿ.',
   gwInd:'ಪ್ರತ್ಯೇಕ ಸಿಗ್ನಲ್‌ಗಳು',gwWave:'ಹಸಿರು ಅಲೆ',gwAl:'ಮುಖ್ಯ ರಸ್ತೆಯಲ್ಲಿ ನಾಲ್ಕು ಸಿಗ್ನಲ್‌ಗಳು ಮತ್ತು ಚಲಿಸುತ್ತಿರುವ ವಾಹನಗಳು',gwStopsL:'ಪ್ರತಿ ವಾಹನಕ್ಕೆ ಸರಾಸರಿ ನಿಲುಗಡೆ',gwTimeL:'ರಸ್ತೆ ದಾಟಲು ಸರಾಸರಿ ಸಮಯ',
-  gwWhy:'ಹಸಿರು ಅಲೆಯಲ್ಲಿ ಪ್ರತಿ ಸಿಗ್ನಲ್ ಹಿಂದಿನದಕ್ಕಿಂತ ಸ್ವಲ್ಪ ತಡವಾಗಿ ಹಸಿರಾಗುತ್ತದೆ: <b>ಆಫ್‌ಸೆಟ್ = ದೂರ ÷ ವೇಗ</b>. ಮೊದಲ ಜಂಕ್ಷನ್‌ನಲ್ಲಿ ಹಸಿರು ಸಿಕ್ಕ ವಾಹನಗಳ ಗುಂಪು ರಸ್ತೆಯುದ್ದಕ್ಕೂ ಹಸಿರನ್ನೇ ಎದುರಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದು ಅಪರೂಪವಾಗಿ ನಿಲ್ಲುತ್ತದೆ.',
+  gwWhy:'ಪ್ರತಿ ಸಿಗ್ನಲ್ ಹಿಂದಿನದಕ್ಕಿಂತ ಸ್ವಲ್ಪ ತಡವಾಗಿ ಹಸಿರಾಗುತ್ತದೆ (<b>ಆಫ್‌ಸೆಟ್ = ದೂರ ÷ ವೇಗ</b>), ಹೀಗಾಗಿ ವಾಹನಗಳಿಗೆ ಹಸಿರೇ ಸಿಗುತ್ತಾ ಹೋಗುತ್ತದೆ.',
   gwNote:'ಮಾದರಿ: ಪೂರ್ವಾಭಿಮುಖ ಒಂದು ಲೇನ್, 1.6 km, ವಾಹನಗಳು 40 km/h (11 m/s). ಮುಖ್ಯ ರಸ್ತೆಗೆ 44% ಹಸಿರು, ನಂತರ 3 s ಹಳದಿ. ಪ್ರತ್ಯೇಕ: ಪ್ರತಿ ಸಿಗ್ನಲ್ ತನ್ನದೇ ಚಕ್ರ (42 ರಿಂದ 60 s) ಅನ್ನು ಯಾದೃಚ್ಛಿಕ ಆರಂಭದಿಂದ ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ. ಹಸಿರು ಅಲೆ: ನಾಲ್ಕೂ ಒಂದೇ 50 s ಚಕ್ರ (22 s ಹಸಿರು, 3 s ಹಳದಿ, 25 s ಕೆಂಪು) ಹಂಚಿಕೊಂಡು ರಸ್ತೆಯುದ್ದಕ್ಕೂ ಬದಲಾಯಿಸಲ್ಪಡುತ್ತವೆ. ನೈಜ ಸಮಯಕ್ಕಿಂತ 4× ವೇಗದಲ್ಲಿ ಓಡುತ್ತದೆ; ಒಂದೇ ವಿಧಾನದಲ್ಲಿ ಇಡೀ ದಾರಿ ಓಡಿದ ಕೊನೆಯ 60 ವಾಹನಗಳ ಸರಾಸರಿ.',
   resH:'ಇದುವರೆಗಿನ ಫಲಿತಾಂಶ',
   sigNote:'ಮಾದರಿ: ಪ್ರತಿ ರಸ್ತೆಗೆ ಎರಡು ಲೇನ್‌ಗಳಿವೆ ಮತ್ತು ಪ್ರತಿ ಹಸಿರು ಸೆಕೆಂಡ್‌ಗೆ ಒಂದು ವಾಹನ ಹಾದುಹೋಗುತ್ತದೆ (ಲೇನ್ ಬಂದ್ ಆದರೆ ಅರ್ಧ), 3 ಸೆಕೆಂಡ್ ಹಳದಿ, 12 ಸೆಕೆಂಡ್ ಪಾದಚಾರಿ ನಡಿಗೆ. ಮೇಲೆ ಹೊಂದಿಸಿದ ದರದಲ್ಲಿ ವಾಹನಗಳು ಯಾದೃಚ್ಛಿಕವಾಗಿ ಬರುತ್ತವೆ. ನೈಜ ಸಮಯಕ್ಕಿಂತ 10× ವೇಗದಲ್ಲಿ ಓಡುತ್ತದೆ. ಇಂಧನಕ್ಕೆ ಒಂದು ಸ್ಥೂಲ ಅಂದಾಜು: ನಿಂತಿರುವ ಚಾಲೂ ವಾಹನಕ್ಕೆ ಗಂಟೆಗೆ ಸುಮಾರು 0.8 ಲೀಟರ್.',
-  lastH:'ಇತ್ತೀಚಿನ ಹಸಿರು ಹಂತಗಳು',lastP:'ಅಗಲವು ಪ್ರತಿ ರಸ್ತೆಗೆ ಹಸಿರು ಎಷ್ಟು ಹೊತ್ತು ಸಿಕ್ಕಿತು ಎಂಬುದನ್ನು ತೋರಿಸುತ್ತದೆ. ಯಾರಾದರೂ ಕಾಯುತ್ತಿರಲಿ ಇಲ್ಲದಿರಲಿ, ನಿಗದಿತ ಟೈಮರ್ ಪ್ರತಿ ರಸ್ತೆಗೆ 30 s ಕೊಡುತ್ತದೆ.',
-  hourH:'ಗಂಟೆಯ ಪ್ರಕಾರ ಸರಾಸರಿ ಕಾಯುವಿಕೆ',hourP:'ಬೂದು ಬಣ್ಣ ನಿಗದಿತ ಟೈಮರ್, ಹಸಿರು ಸ್ಮಾರ್ಟ್ ನಿಯಂತ್ರಕ. ದಟ್ಟಣೆಯ ಗಂಟೆಗಳಲ್ಲಿ ಸ್ಮಾರ್ಟ್ ನಿಯಂತ್ರಕ ಅತಿ ಹೆಚ್ಚು ಉಳಿಸುತ್ತದೆ.',
+  lastH:'ಇತ್ತೀಚಿನ ಹಸಿರು ಹಂತಗಳು',lastP:'ಪಟ್ಟಿಯ ಅಗಲ = ಪ್ರತಿ ರಸ್ತೆಗೆ ಸಿಕ್ಕ ಹಸಿರು ಸಮಯ.',
+  hourH:'ಗಂಟೆಯ ಪ್ರಕಾರ ಸರಾಸರಿ ಕಾಯುವಿಕೆ',hourP:'ಬೂದು = ನಿಗದಿತ ಟೈಮರ್, ಹಸಿರು = ಸ್ಮಾರ್ಟ್ ಸಿಗ್ನಲ್.',
   simB:'ಸಿಮ್ಯುಲೇಶನ್ ಮಾತ್ರ.',simBT:'ಸಿಗ್ನಲ್ ಮಾಡ್ಯೂಲ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ನಲ್ಲಿ ಸಮಯದ ಶಿಫಾರಸನ್ನು ನೀಡುತ್ತದೆ. ಅದು ನಿಜವಾದ ಸಿಗ್ನಲ್‌ಗೆ ಯಾವುದೇ ಆದೇಶವನ್ನು ಎಂದಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ. ಇಲ್ಲಿನ ಹೊಂದಿಕೊಳ್ಳುವ ಫಲಿತಾಂಶಗಳು ಕೆಳಗಿನ ಸಿಮ್ಯುಲೇಟರ್‌ನಿಂದ, ಅದರ ಊಹೆಗಳನ್ನು ಹೇಳಿ ಬರುತ್ತವೆ, ನೇರ ಜಂಕ್ಷನ್‌ನಿಂದ ಅಲ್ಲ.',
-  recH:'ಸಮಯದ ಶಿಫಾರಸು (ಡ್ಯಾಶ್‌ಬೋರ್ಡ್)',recP:'ಬಳಕೆದಾರರು: ಸಂಚಾರ ಎಂಜಿನಿಯರ್. ಹೊಂದಿಕೊಳ್ಳುವ ನಿಯಂತ್ರಕದ ಈಗಿನ ಸಾಲುಗಳಿಂದ, ಮ್ಯಾಕ್ಸ್-ಪ್ರೆಶರ್ ಮಾದರಿಯ ನಿಯಮದೊಂದಿಗೆ ಲೆಕ್ಕಿಸಲಾಗಿದೆ: ಅತಿ ಹೆಚ್ಚು ಒತ್ತಡವಿರುವ ದಿಕ್ಕಿಗೆ (ಕಾಯುತ್ತಿರುವ ವಾಹನಗಳು ಮತ್ತು ಕೊನೆಯ ಹಸಿರಿನಿಂದ ಕಳೆದ ಸಮಯ) ಅವಕಾಶ ಕೊಡಿ. ಅದನ್ನು ಅನ್ವಯಿಸಬೇಕೇ ಎಂದು ಎಂಜಿನಿಯರ್ ತೀರ್ಮಾನಿಸುತ್ತಾರೆ.',
-  camH:'ಜಾರಿ ಕ್ಯಾಮೆರಾದಿಂದ ಎಣಿಕೆಗಳು',camP:'ಉಲ್ಲಂಘನೆಗಳಿಗೆ ಬಳಸುವ ಅದೇ CAM-03 ಪತ್ತೆಗಳು ಪ್ರತಿ ಲೇನ್‌ನ ವಾಹನಗಳನ್ನೂ ಎಣಿಸುತ್ತವೆ, ಆದ್ದರಿಂದ ಸಿಗ್ನಲ್ ಮಾಡ್ಯೂಲ್‌ಗೆ ಹೆಚ್ಚುವರಿ ಸೆನ್ಸರ್ ಬೇಡ.',useCam:'ಕ್ಯಾಮೆರಾ ಹರಿವನ್ನು ಉತ್ತರ ರಸ್ತೆಯ ಬೇಡಿಕೆಯಾಗಿ ಬಳಸಿ',
-  revH:'ಅಧಿಕಾರಿ ಪರಿಶೀಲನೆ ಸಾಲು',revP:'ಬಳಕೆದಾರರು: ಅಧಿಕಾರಿ. ಮಾದರಿ ಸೂಚಿಸುತ್ತದೆ ಮಾತ್ರ. ಪ್ರತಿ ಪ್ರಕರಣವೂ ತನ್ನ ಸಾಕ್ಷ್ಯದೊಂದಿಗೆ (ಚಿತ್ರ, ಸಮಯ, ಸ್ಥಳ, ವಿಶ್ವಾಸ, ಮಾದರಿ ಆವೃತ್ತಿ) ಬರುತ್ತದೆ. ಅನುಮೋದಿಸಿದರೆ ಮಾಲೀಕರಿಗೆ ನೋಟಿಸ್ ಹೋಗುತ್ತದೆ; ತಿರಸ್ಕರಿಸಿದರೆ ಪ್ರಕರಣ ಮುಚ್ಚಿ ಮರುತರಬೇತಿಗೆ ಕಠಿಣ ಉದಾಹರಣೆಯಾಗಿ ಉಳಿಯುತ್ತದೆ. ಅನುಮೋದಿತ ಪ್ರಕರಣದ ನೋಟಿಸ್ ಅಪರಾಧದಿಂದ 15 ದಿನಗಳೊಳಗೆ ಹೋಗಬೇಕು, ಆದ್ದರಿಂದ ಟೈಮರ್ ಪ್ರಕರಣಗಳು ಅವಧಿ ಮೀರುವುದನ್ನು ತಡೆಯುತ್ತದೆ.',
-  dayPlus:'5 ದಿನ ಕಳೆಯಲಿ',pendH:'ತೀರ್ಮಾನಕ್ಕಾಗಿ ಕಾಯುತ್ತಿವೆ',doneH:'ತೀರ್ಮಾನಿಸಿದ ಪ್ರಕರಣಗಳು ಮತ್ತು ಮೇಲ್ಮನವಿಗಳು',doneP:'ಅನುಮೋದಿತ ಪ್ರಕರಣಕ್ಕೆ ಮಾಲೀಕರು ಮೇಲ್ಮನವಿ ಸಲ್ಲಿಸಬಹುದು. ಅದನ್ನು ಅನುಮೋದಿಸಿದ ಅಧಿಕಾರಿಯಲ್ಲದ ಇನ್ನೊಬ್ಬ ಅಧಿಕಾರಿ ಅದೇ ಸಾಕ್ಷ್ಯವನ್ನು ಪರಿಶೀಲಿಸುತ್ತಾರೆ.',
-  audH:'ಆಡಿಟ್ ಲಾಗ್',audP:'ಬಳಕೆದಾರರು: ಮೇಲ್ವಿಚಾರಕರು ಮತ್ತು ಮೇಲ್ಮನವಿ ಪರಿಶೀಲಕರು. ಪ್ರತಿ ನಿರ್ಧಾರವೂ ಯಾರು, ಯಾವಾಗ, ಏನು ಮತ್ತು ಯಾವ ಮಾದರಿ ಆವೃತ್ತಿಯೊಂದಿಗೆ. ಅಧಿಕಾರಿಗಳು ಮತ್ತು ಮೇಲ್ವಿಚಾರಕರು ಇದನ್ನು ನೋಡಬಹುದು; ಇತರ ಪಾತ್ರಗಳು ನೋಡಲಾಗದು.',audCsv:'CSV ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ',
+  recH:'ಸಮಯದ ಶಿಫಾರಸು (ಡ್ಯಾಶ್‌ಬೋರ್ಡ್)',recP:'ಸಂಚಾರ ಎಂಜಿನಿಯರ್‌ಗಾಗಿ: ಮುಂದೆ ಯಾವ ರಸ್ತೆಗೆ ಹಸಿರು ಕೊಡಬೇಕು. ಬಳಸಬೇಕೇ ಎಂದು ವ್ಯಕ್ತಿ ತೀರ್ಮಾನಿಸುತ್ತಾರೆ.',
+  camH:'ಜಾರಿ ಕ್ಯಾಮೆರಾದಿಂದ ಎಣಿಕೆಗಳು',camP:'ಅದೇ ಕ್ಯಾಮೆರಾ ಪ್ರತಿ ಲೇನ್‌ನ ವಾಹನಗಳನ್ನು ಎಣಿಸುತ್ತದೆ, ಹೆಚ್ಚುವರಿ ಸೆನ್ಸರ್ ಬೇಡ.',useCam:'ಕ್ಯಾಮೆರಾ ಹರಿವನ್ನು ಉತ್ತರ ರಸ್ತೆಯ ಬೇಡಿಕೆಯಾಗಿ ಬಳಸಿ',
+  revH:'ಅಧಿಕಾರಿ ಪರಿಶೀಲನೆ ಸಾಲು',revP:'ಪ್ರತಿ ಪ್ರಕರಣವೂ ಸಾಕ್ಷ್ಯದೊಂದಿಗೆ ಬರುತ್ತದೆ. <b>ಅನುಮೋದಿಸಿ</b> ನೋಟಿಸ್ ಕಳುಹಿಸುತ್ತದೆ; <b>ತಿರಸ್ಕರಿಸಿ</b> ಪ್ರಕರಣ ಮುಚ್ಚುತ್ತದೆ. ನೋಟಿಸ್ 15 ದಿನಗಳೊಳಗೆ ಹೋಗಬೇಕು.',
+  dayPlus:'5 ದಿನ ಕಳೆಯಲಿ',pendH:'ತೀರ್ಮಾನಕ್ಕಾಗಿ ಕಾಯುತ್ತಿವೆ',doneH:'ತೀರ್ಮಾನಿಸಿದ ಪ್ರಕರಣಗಳು ಮತ್ತು ಮೇಲ್ಮನವಿಗಳು',doneP:'ಮಾಲೀಕರು ಮೇಲ್ಮನವಿ ಸಲ್ಲಿಸಬಹುದು. ಬೇರೆ ಅಧಿಕಾರಿ ಅದನ್ನು ತೀರ್ಮಾನಿಸುತ್ತಾರೆ.',
+  audH:'ಆಡಿಟ್ ಲಾಗ್',audP:'ಯಾರು, ಏನು, ಯಾವಾಗ ಮಾಡಿದರು. ಅಧಿಕಾರಿಗಳು ಮತ್ತು ಮೇಲ್ವಿಚಾರಕರು ಮಾತ್ರ ನೋಡಬಹುದು.',audCsv:'CSV ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ',
   revNote:'ಕೇಂದ್ರ ಮೋಟಾರು ವಾಹನ ನಿಯಮಗಳ ನಿಯಮ 167A ರ ಪ್ರಕಾರ 15 ದಿನಗಳ ಮಿತಿ, ವರದಿಯಾದಂತೆ; ನಾವು ಅಧಿಕೃತ ಪಠ್ಯವನ್ನು ಓದಿಲ್ಲ. ವಿನ್ಯಾಸವು ವಿದ್ಯುನ್ಮಾನ ಜಾರಿ ನಿಯಮಗಳನ್ನು ಬೆಂಬಲಿಸಲು ಉದ್ದೇಶಿಸಿದ್ದು, ಕಾನೂನು ಅನುಸರಣೆಯನ್ನು ಹೇಳಿಕೊಳ್ಳುವುದಿಲ್ಲ. ಮೇಲಿನ ಬಟನ್‌ನಿಂದ ದಿನಗಳನ್ನು ಸಿಮ್ಯುಲೇಟ್ ಮಾಡಲಾಗುತ್ತದೆ.',
   safeW:'ಸುರಕ್ಷಿತ ಭಾಷೆ:',safeWT:'ಎಚ್ಚರಿಕೆಗಳು “ಈ ವಾಹನವನ್ನು ಪರಿಶೀಲಿಸಿ” ಎನ್ನುತ್ತವೆ, ಎಂದಿಗೂ “ತಡೆಯಿರಿ” ಎನ್ನುವುದಿಲ್ಲ. ಯಾವುದೇ ಬೆನ್ನಟ್ಟುವ ಪ್ರಕ್ರಿಯೆ ಇಲ್ಲ. ಮುಂದೇನು ಎಂದು ತಪಾಸಣಾ ಅಧಿಕಾರಿ ತೀರ್ಮಾನಿಸುತ್ತಾರೆ, ಸಾಫ್ಟ್‌ವೇರ್ ಅಲ್ಲ.',
-  npH:'1 · ಪ್ಲೇಟ್ ಇಲ್ಲದ ಎಚ್ಚರಿಕೆಗಳು',npP:'ಕ್ಯಾಮೆರಾ ಪ್ರತಿ ಹಿಂಭಾಗದ ಪ್ಲೇಟ್ ಅನ್ನು ಓದಲು ಸಾಧ್ಯ, ಇಲ್ಲ, ಮುಚ್ಚಿದೆ ಅಥವಾ ಪ್ರಮಾಣಿತವಲ್ಲದ್ದು ಎಂದು ವರ್ಗೀಕರಿಸುತ್ತದೆ. ಪ್ಲೇಟ್ ಇಲ್ಲದಿದ್ದರೆ ಚಿತ್ರದೊಂದಿಗೆ ಘಟನೆ ದಾಖಲಾಗುತ್ತದೆ. ಅಧಿಕಾರಿ ಖಚಿತಪಡಿಸಿದ ನಂತರವೇ ಮುಂದಿನ ತಪಾಸಣಾ ಕೇಂದ್ರಕ್ಕೆ ವಾಹನ ಪರಿಶೀಲಿಸಲು ಹೇಳಲಾಗುತ್ತದೆ. ವಾಹನ ಬರದಿದ್ದರೆ ಎಚ್ಚರಿಕೆಯ ಅವಧಿ ಮುಗಿಯುತ್ತದೆ ಮತ್ತು ಮುಂದೆ ಏನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.',
-  chH:'2 · ತಪಾಸಣಾ ಕೇಂದ್ರದಲ್ಲಿ ಚಾಸಿಸ್ ಪರಿಶೀಲನೆ',chP:'ಬಳಕೆದಾರರು: ತಪಾಸಣಾ ಅಧಿಕಾರಿ. ಚಾಸಿಸ್ ಸಂಖ್ಯೆಯ ಫೋಟೋ ತೆಗೆಯಿರಿ, OCR ಓದಲಿ, ಪಠ್ಯ ಸರಿಪಡಿಸಿ, ನಂತರ ನೋಂದಣಿ ದಾಖಲೆಯಲ್ಲಿ ಹುಡುಕಿ (ಈ ಡೆಮೊದಲ್ಲಿ ಮಾದರಿ ಡೇಟಾ).',
+  npH:'1 · ಪ್ಲೇಟ್ ಇಲ್ಲದ ಎಚ್ಚರಿಕೆಗಳು',npP:'ಕ್ಯಾಮೆರಾ ಪ್ಲೇಟ್ ಇಲ್ಲದ ವಾಹನವನ್ನು ಗುರುತಿಸುತ್ತದೆ. ಅಧಿಕಾರಿ ಖಚಿತಪಡಿಸಿದ ನಂತರ ಮುಂದಿನ ತಪಾಸಣಾ ಕೇಂದ್ರಕ್ಕೆ ಪರಿಶೀಲಿಸಲು ಹೇಳಲಾಗುತ್ತದೆ. ವಾಹನ ಬರದಿದ್ದರೆ ಎಚ್ಚರಿಕೆ ಮುಗಿಯುತ್ತದೆ.',
+  chH:'2 · ತಪಾಸಣಾ ಕೇಂದ್ರದಲ್ಲಿ ಚಾಸಿಸ್ ಪರಿಶೀಲನೆ',chP:'ಚಾಸಿಸ್ ಸಂಖ್ಯೆಯ ಫೋಟೋ ತೆಗೆಯಿರಿ, ತಪ್ಪು ಅಕ್ಷರ ಸರಿಪಡಿಸಿ, ನಂತರ ಹುಡುಕಿ (ಮಾದರಿ ದಾಖಲೆಗಳು).',
   regH:'ಮಾದರಿ ನೋಂದಣಿ ದಾಖಲೆ',regP:'ಕೇವಲ ಮಾದರಿ ದಾಖಲೆಗಳು, ಕಳವಾದ ಮತ್ತು ಹೋಲುವ ಪ್ರಕರಣಗಳೂ ಸೇರಿ. ನಿಜವಾದ ಅಳವಡಿಕೆ ಅನುಮೋದಿತ ಸಂಯೋಜನೆಯ ಮೂಲಕ ಅಧಿಕೃತ ನೋಂದಣಿ ದಾಖಲೆಗೆ ಸಂಪರ್ಕಗೊಳ್ಳುತ್ತದೆ.',regDown:'ನೋಂದಣಿ ದಾಖಲೆ ಲಭ್ಯವಿಲ್ಲದ ಸ್ಥಿತಿಯನ್ನು ಅನುಕರಿಸಿ',
-  clH:'ಪ್ಲೇಟ್ ನಕಲು ಪರಿಶೀಲನೆ',clP:'ಕೇವಲ ಪ್ಲೇಟ್ ಪರಿಶೀಲನೆ ತಪ್ಪಿಸಿಕೊಳ್ಳುವ ನಕಲುಗಳನ್ನು ಹಿಡಿಯುತ್ತದೆ: ಓದಿದ ಪ್ಲೇಟ್ ಅನ್ನು ಕ್ಯಾಮೆರಾ ಕಂಡ ಮೇಕ್, ಪ್ರಕಾರ ಮತ್ತು ಬಣ್ಣದೊಂದಿಗೆ ಹೋಲಿಸಿ.',clBtn:'ಪ್ಲೇಟ್ ಪರಿಶೀಲಿಸಿ',
+  clH:'ಪ್ಲೇಟ್ ನಕಲು ಪರಿಶೀಲನೆ',clP:'ನಕಲಿ ಪ್ಲೇಟ್ ಹಿಡಿಯಲು, ಪ್ಲೇಟ್ ಅನ್ನು ಕ್ಯಾಮೆರಾ ಕಂಡ ವಾಹನದೊಂದಿಗೆ ಹೋಲಿಸುತ್ತದೆ.',clBtn:'ಪ್ಲೇಟ್ ಪರಿಶೀಲಿಸಿ',
   npNote:'ಸಿಮ್ಯುಲೇಶನ್: ಎಚ್ಚರಿಕೆಗಳು, ಚಾಸಿಸ್ ಫೋಟೋಗಳು ಮತ್ತು ನೋಂದಣಿ ದಾಖಲೆಗಳು ಮಾದರಿ ಡೇಟಾ. ತಾತ್ಕಾಲಿಕ ಡೇಟಾ (ಚಾಸಿಸ್ ಫೋಟೋಗಳು) ಎಚ್ಚರಿಕೆ ಮುಚ್ಚಿದಾಗ ಅಳಿಸಲಾಗುತ್ತದೆ; ಫಲಿತಾಂಶ ಆಡಿಟ್ ಲಾಗ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.',
   bmB:'ಮೊದಲು ಇದನ್ನು ಓದಿ:',bmBT:'ಈ ಅಂಕಿಗಳನ್ನು ಸಿಮ್ಯುಲೇಟ್ ಮಾಡಿದ ಕ್ಯಾಮೆರಾ ದೃಶ್ಯದಲ್ಲಿ, ಸಿಮ್ಯುಲೇಟರ್‌ನ ಸ್ವಂತ ನಿಜಸ್ಥಿತಿಯೊಂದಿಗೆ ಹೋಲಿಸಿ ಅಳೆಯಲಾಗಿದೆ. ಬೆಂಚ್‌ಮಾರ್ಕ್ ಅನ್ನು ಪ್ರತಿ ಪರಿಸ್ಥಿತಿಗೆ ಮತ್ತು ದುರ್ಬಲ ಅಂಶಗಳನ್ನೂ ಒಳಗೊಂಡು ಹೇಗೆ ವರದಿ ಮಾಡಲಾಗುವುದು ಎಂಬುದನ್ನು ಅವು ತೋರಿಸುತ್ತವೆ. ಇವು ನಿಜ ಪ್ರಪಂಚದ ನಿಖರತೆ ಅಲ್ಲ. ನಿಜವಾದ ಅಂಕಿಅಂಶಗಳು ನಮ್ಮದೇ ಲೇಬಲ್ ಮಾಡಿದ ಭಾರತೀಯ ರಸ್ತೆ ವೀಡಿಯೊದಿಂದ ಬರುತ್ತವೆ, ಮತ್ತು ಅವನ್ನು ಇತರ ಪ್ರಬಂಧಗಳ ಪ್ರಮುಖ ಅಂಕಿಗಳೊಂದಿಗೆ ಹೋಲಿಸುವುದಿಲ್ಲ.',
-  bmH:'ಪರಿಸ್ಥಿತಿಯ ಪ್ರಕಾರ ನಿಖರತೆ ವರದಿ (ಸಿಮ್ಯುಲೇಟೆಡ್ ದೃಶ್ಯ)',bmP:'ಬಳಕೆದಾರರು: ನ್ಯಾಯಾಧೀಶರೂ ಸೇರಿ ಎಲ್ಲರೂ. ಹೆಲ್ಮೆಟ್ ಮತ್ತು ಮೂವರ ಸವಾರಿ ಪತ್ತೆಗೆ ಪ್ರಿಸಿಷನ್ ಮತ್ತು ರಿಕಾಲ್, ಮನುಷ್ಯರಿಗೆ ಕಳುಹಿಸಿದ ಘಟನೆಗಳ ಪಾಲು, ಮತ್ತು ಗಂಟೆಗೆ ಎಚ್ಚರಿಕೆಗಳು (ಅಧಿಕಾರಿಯ ಕೆಲಸದ ಹೊರೆ).',
-  bmRun:'ಬೆಂಚ್‌ಮಾರ್ಕ್ ಓಡಿಸಿ (ಪ್ರತಿ ಪರಿಸ್ಥಿತಿಗೆ 30 ಸಿಮ್ಯುಲೇಟೆಡ್ ನಿಮಿಷ)',thrL:'ಇದಕ್ಕಿಂತ ಕಡಿಮೆ ವಿಶ್ವಾಸದ ಘಟನೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ',thrP:'ಬೆಂಚ್‌ಮಾರ್ಕ್ ಫಲಿತಾಂಶಗಳು ಈ ಮಿತಿಯನ್ನು ನಿರ್ಧರಿಸುತ್ತವೆ, ಮತ್ತು ಮಿತಿ ಅಧಿಕಾರಿಗಳಿಗೆ ಎಷ್ಟು ಕೆಲಸ ತಲುಪುತ್ತದೆ ಎಂಬುದನ್ನು ನಿರ್ಧರಿಸುತ್ತದೆ. ಅದನ್ನು ಹೆಚ್ಚಿಸಿದರೆ ಅಧಿಕಾರಿಗಳಿಗೆ ಕಡಿಮೆ ತಪ್ಪು ಎಚ್ಚರಿಕೆಗಳು ಬರುತ್ತವೆ, ಆದರೆ ಹೆಚ್ಚು ನಿಜ ಉಲ್ಲಂಘನೆಗಳು ಕೈಬಿಡಲ್ಪಡುತ್ತವೆ.',
+  bmH:'ಪರಿಸ್ಥಿತಿಯ ಪ್ರಕಾರ ನಿಖರತೆ ವರದಿ (ಸಿಮ್ಯುಲೇಟೆಡ್ ದೃಶ್ಯ)',bmP:'ಹಗಲು, ರಾತ್ರಿ, ಮಳೆ ಮತ್ತು ದಟ್ಟ ಸಂಚಾರದಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಎಷ್ಟು ಸರಿ, ಮತ್ತು ಎಷ್ಟು ಎಚ್ಚರಿಕೆಗಳು ಅಧಿಕಾರಿಯನ್ನು ತಲುಪುತ್ತವೆ.',
+  bmRun:'ಬೆಂಚ್‌ಮಾರ್ಕ್ ಓಡಿಸಿ (ಪ್ರತಿ ಪರಿಸ್ಥಿತಿಗೆ 30 ಸಿಮ್ಯುಲೇಟೆಡ್ ನಿಮಿಷ)',thrL:'ಇದಕ್ಕಿಂತ ಕಡಿಮೆ ವಿಶ್ವಾಸದ ಘಟನೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ',thrP:'ಹೆಚ್ಚಿಸಿದರೆ = ಅಧಿಕಾರಿಗಳಿಗೆ ಕಡಿಮೆ ತಪ್ಪು ಎಚ್ಚರಿಕೆ, ಆದರೆ ಹೆಚ್ಚು ನಿಜ ಉಲ್ಲಂಘನೆಗಳು ತಪ್ಪುತ್ತವೆ.',
   bmV:'ಉಲ್ಲಂಘನೆಗಳು: ಸಿಮ್ಯುಲೇಟೆಡ್ ದೃಶ್ಯ (ಹೆಲ್ಮೆಟ್ ಇಲ್ಲ, ಮೂವರ ಸವಾರಿ)',bmPS:'ಪ್ಲೇಟ್ ಸ್ಥಿತಿ: ಸಿಮ್ಯುಲೇಟೆಡ್ ದೃಶ್ಯ (ಪ್ಲೇಟ್ ಇಲ್ಲ)',bmOcr:'OCR ನಿಖರತೆ: ಸಿಮ್ಯುಲೇಟೆಡ್ ದೃಶ್ಯ',bmWeak:'ದುರ್ಬಲ ಅಂಶಗಳು ಮತ್ತು ವೈಫಲ್ಯ ಪ್ರಕರಣಗಳು (ಸಿಮ್ಯುಲೇಟೆಡ್)',bmSplit:'ವಿಶ್ವಾಸದ ವಿಭಜನೆ (ಲೈವ್ ಸಿಮ್ಯುಲೇಟೆಡ್ ಕ್ಯಾಮೆರಾ)',
-  hsH:'ಜಂಕ್ಷನ್ ಮತ್ತು ಗಂಟೆಯ ಪ್ರಕಾರ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು',hsP:'ಬಳಕೆದಾರರು: ನಗರ ಯೋಜಕರು. ಪ್ರತಿ ಜಂಕ್ಷನ್‌ನಲ್ಲಿ ಗಂಟೆಗೆ ಉಲ್ಲಂಘನೆಗಳು. ದಟ್ಟಣೆಯೊಂದಿಗೆ ಸೇರಿಸಿ ನೋಡಿದರೆ, ಜಾರಿ ಎಲ್ಲಿ ಸಹಾಯ ಮಾಡುತ್ತದೆ ಮತ್ತು ಜಂಕ್ಷನ್‌ನ ವಿನ್ಯಾಸ ಅಥವಾ ಸಮಯವನ್ನು ಎಲ್ಲಿ ಸರಿಪಡಿಸಬೇಕು ಎಂಬುದು ತಿಳಿಯುತ್ತದೆ.',show:'ತೋರಿಸಿ',hsV:'ಉಲ್ಲಂಘನೆಗಳು',hsC:'ದಟ್ಟಣೆ (ಸರಾಸರಿ ಕಾಯುವಿಕೆ)',hsIns:'ಪ್ರತಿ ಜಂಕ್ಷನ್‌ನಲ್ಲಿ ಏನು ಮಾಡಬೇಕು',
+  hsH:'ಜಂಕ್ಷನ್ ಮತ್ತು ಗಂಟೆಯ ಪ್ರಕಾರ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು',hsP:'ಜಂಕ್ಷನ್ ಮತ್ತು ಗಂಟೆಯ ಪ್ರಕಾರ ಉಲ್ಲಂಘನೆಗಳು: ಜಾರಿ ಎಲ್ಲಿ ಸಹಾಯ ಮಾಡುತ್ತದೆ, ಸಿಗ್ನಲ್ ಸಮಯ ಎಲ್ಲಿ ಮೊದಲು ಸರಿಪಡಿಸಬೇಕು.',show:'ತೋರಿಸಿ',hsV:'ಉಲ್ಲಂಘನೆಗಳು',hsC:'ದಟ್ಟಣೆ (ಸರಾಸರಿ ಕಾಯುವಿಕೆ)',hsIns:'ಪ್ರತಿ ಜಂಕ್ಷನ್‌ನಲ್ಲಿ ಏನು ಮಾಡಬೇಕು',
   hsNote:'ಐದು ಬೆಂಗಳೂರು ಜಂಕ್ಷನ್‌ಗಳ ಮಾದರಿ ಡೇಟಾ; ಸಿಲ್ಕ್ ಬೋರ್ಡ್ ಸಾಲಿನಲ್ಲಿ ಈ ಅಧಿವೇಶನದಲ್ಲಿ ಲೈವ್ ಕ್ಯಾಮೆರಾ ಗುರುತಿಸಿದ ಪ್ರಕರಣಗಳೂ ಸೇರುತ್ತವೆ. ನಿಜವಾದ ಅಳವಡಿಕೆ ಇದನ್ನು ಆಡಿಟ್ ಲಾಗ್‌ನಿಂದ ತುಂಬುತ್ತದೆ.',
-  abH:'ಸಾಕ್ಷ್ಯ ಮೊದಲು ಸಂಚಾರ: ಒಂದು ಕ್ಯಾಮೆರಾ, ಮೂರು ಕೆಲಸಗಳು',abP:'<b>ಸ್ಥಾನೀಕರಣ:</b> ನಗರ-ವ್ಯಾಪಿ ಇಂಟಿಗ್ರೇಟರ್‌ಗೆ ಹಣ ಭರಿಸಲಾಗದ ಟಯರ್-2 ಮತ್ತು ಟಯರ್-3 ನಗರಗಳಿಗೆ ಜಾರಿ. ಇದು ನಗರದ ಬಳಿ ಈಗಾಗಲೇ ಇರುವ CCTV ಮೇಲೆ ಓಡುತ್ತದೆ, ಲೆಕ್ಕಪರಿಶೋಧನೆಗೆ ಒಳಪಡುತ್ತದೆ ಮತ್ತು ನಿಖರತೆಯ ಬಗ್ಗೆ ಪ್ರಾಮಾಣಿಕವಾಗಿರುತ್ತದೆ.',
+  abH:'ಸಾಕ್ಷ್ಯ ಮೊದಲು ಸಂಚಾರ: ಒಂದು ಕ್ಯಾಮೆರಾ, ಮೂರು ಕೆಲಸಗಳು',abP:'<b>ಟಯರ್-2 ಮತ್ತು ಟಯರ್-3 ನಗರಗಳಿಗೆ:</b> ನಗರದಲ್ಲಿ ಈಗಾಗಲೇ ಇರುವ CCTV ಮೇಲೆ ಓಡುತ್ತದೆ, ಪ್ರತಿ ನಿರ್ಧಾರ ಆಡಿಟ್ ಆಗುತ್ತದೆ, ನಿಖರತೆಯನ್ನು ಪ್ರಾಮಾಣಿಕವಾಗಿ ವರದಿ ಮಾಡಲಾಗುತ್ತದೆ.',
   abNot:'<b>ನಾವು ಹೇಳಿಕೊಳ್ಳುವುದಿಲ್ಲ</b> ಇದು ವಾಹನ ಕಳ್ಳತನವನ್ನು ತಡೆಯುತ್ತದೆ ಎಂದು, ಇದು ನೇರ ಸಿಗ್ನಲ್‌ಗಳನ್ನು ನಿಯಂತ್ರಿಸುತ್ತದೆ ಎಂದು, ಅಥವಾ ನಮ್ಮದೇ ಪರೀಕ್ಷಾ ಸೆಟ್‌ನಲ್ಲಿ ಅಳೆಯದ ಯಾವುದೇ ನಿಖರತೆಯನ್ನು.',
-  mA:'ಉಲ್ಲಂಘನೆ ಪತ್ತೆ + ಪರಿಶೀಲನೆ',mAp:'ಹೆಲ್ಮೆಟ್ ಇಲ್ಲದ ಸವಾರರು, ಮೂವರ ಸವಾರಿ, ತಪ್ಪು ದಿಕ್ಕು, ಕೆಂಪು ದೀಪ. ಪ್ರತಿ ವಾಹನಕ್ಕೆ ಒಂದು ಐಡಿ, ಸಾಕ್ಷ್ಯ ಪ್ಯಾಕೇಜ್, ಅನುಮೋದನೆ / ತಿರಸ್ಕಾರ, ಆಡಿಟ್ ಲಾಗ್, 15 ದಿನದ ಟೈಮರ್, ಮೇಲ್ಮನವಿ.',
-  mB:'ಪ್ಲೇಟ್ ಇಲ್ಲದ ವಾಹನದ ತಪಾಸಣೆ + ಚಾಸಿಸ್ ಪರಿಶೀಲನೆ',mBp:'ಪ್ರತಿ ವಾಹನದ ಪ್ಲೇಟ್ ಸ್ಥಿತಿ, ಅಧಿಕಾರಿ ಖಚಿತಪಡಿಸಿದ ತಪಾಸಣಾ ಕೇಂದ್ರದ ಎಚ್ಚರಿಕೆ, ಅಧಿಕಾರಿ ತಿದ್ದುಪಡಿಯೊಂದಿಗೆ ಚಾಸಿಸ್ OCR, ನಾಲ್ಕು ಫಲಿತಾಂಶಗಳ ನೋಂದಣಿ ಹುಡುಕಾಟ.',
-  mC:'ಸಿಗ್ನಲ್ ಸ್ವಯಂಚಾಲನೆ (ಸಿಮ್ಯುಲೇಶನ್)',mCp:'ಅದೇ ಕ್ಯಾಮೆರಾದಿಂದ ಲೇನ್ ಎಣಿಕೆಗಳು; ದಟ್ಟಣೆ, ಕಡಿಮೆ ದಟ್ಟಣೆ ಮತ್ತು ಘಟನೆಯ ಬೇಡಿಕೆಗಳಲ್ಲಿ ನಿಗದಿತ ಸಮಯ ಮತ್ತು ಹೊಂದಿಕೊಳ್ಳುವ ಸಮಯದ ಹೋಲಿಕೆ; ತುರ್ತು ಹಸಿರು ಕಾರಿಡಾರ್.',
-  mD:'ಬೆಂಚ್‌ಮಾರ್ಕ್ + ವಿಶ್ಲೇಷಣೆ',mDp:'ಪ್ರತಿ ಪರಿಸ್ಥಿತಿಗೆ (ಹಗಲು, ರಾತ್ರಿ, ಮಳೆ, ದಟ್ಟ) ಪ್ರಿಸಿಷನ್ ಮತ್ತು ರಿಕಾಲ್, ಪರಿಶೀಲನೆಗೆ ಕಳುಹಿಸಿದ ಪಾಲು, ಗಂಟೆಗೆ ಎಚ್ಚರಿಕೆಗಳು, ಜಂಕ್ಷನ್ ಮತ್ತು ಗಂಟೆಯ ಪ್ರಕಾರ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು.',
+  mA:'ಉಲ್ಲಂಘನೆ ಪತ್ತೆ + ಪರಿಶೀಲನೆ',mAp:'ಹೆಲ್ಮೆಟ್ ಇಲ್ಲ, ಮೂವರ ಸವಾರಿ, ತಪ್ಪು ದಿಕ್ಕು, ಕೆಂಪು ದೀಪ. ಸಾಕ್ಷ್ಯ, ಅಧಿಕಾರಿ ಅನುಮೋದನೆ, ಮೇಲ್ಮನವಿ, ಆಡಿಟ್ ಲಾಗ್.',
+  mB:'ಪ್ಲೇಟ್ ಇಲ್ಲದ ವಾಹನದ ತಪಾಸಣೆ + ಚಾಸಿಸ್ ಪರಿಶೀಲನೆ',mBp:'ಅಧಿಕಾರಿ ಖಚಿತಪಡಿಸಿದ ತಪಾಸಣಾ ಎಚ್ಚರಿಕೆ ಮತ್ತು ದಾಖಲೆಗಳೊಂದಿಗೆ ಚಾಸಿಸ್ ಸಂಖ್ಯೆ ಪರಿಶೀಲನೆ.',
+  mC:'ಸಿಗ್ನಲ್ ಸ್ವಯಂಚಾಲನೆ (ಸಿಮ್ಯುಲೇಶನ್)',mCp:'ದಟ್ಟಣೆ, ಕಡಿಮೆ ದಟ್ಟಣೆ ಮತ್ತು ಅಪಘಾತದ ಸಮಯದಲ್ಲಿ ನಿಗದಿತ ಮತ್ತು ಸ್ಮಾರ್ಟ್ ಸಮಯದ ಹೋಲಿಕೆ; ಆಂಬ್ಯುಲೆನ್ಸ್‌ಗೆ ಹಸಿರು ಕಾರಿಡಾರ್.',
+  mD:'ಬೆಂಚ್‌ಮಾರ್ಕ್ + ವಿಶ್ಲೇಷಣೆ',mDp:'ಪ್ರತಿ ಪರಿಸ್ಥಿತಿಯ ನಿಖರತೆ, ಅಧಿಕಾರಿಯ ಕೆಲಸದ ಹೊರೆ, ಜಂಕ್ಷನ್ ಮತ್ತು ಗಂಟೆಯ ಪ್ರಕಾರ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು.',
   open:'ತೆರೆಯಿರಿ',build:'<b>ನಿರ್ಮಾಣ ಕ್ರಮ:</b> A + D, ನಂತರ B, ನಂತರ C. ಸಮಯ ಕಡಿಮೆಯಾದರೆ ಕೆಳಗಿನಿಂದ ಕತ್ತರಿಸಿ; A, B ಅಥವಾ D ಅನ್ನು ಎಂದಿಗೂ ಕತ್ತರಿಸಬೇಡಿ.',
   dmH:'ಎರಡು ನಿಮಿಷದ ಡೆಮೊ',dmP:'ಪ್ರತಿ ಹಂತದಲ್ಲಿ “ಹೋಗಿ” ಅನ್ನು ಕ್ರಮವಾಗಿ ಒತ್ತಿ. ಪ್ರತಿಯೊಂದೂ ಸರಿಯಾದ ಟ್ಯಾಬ್ ತೆರೆದು ಏನು ಕ್ಲಿಕ್ ಮಾಡಬೇಕೆಂದು ಹೇಳುತ್ತದೆ.',go:'ಹೋಗಿ',
   dm1:'ಜಂಕ್ಷನ್ ಕ್ಲಿಪ್ ಓಡಿಸಿ: ವ್ಯವಸ್ಥೆ ಹೆಲ್ಮೆಟ್ ಇಲ್ಲದ ಸವಾರ ಮತ್ತು ಪ್ಲೇಟ್ ಇಲ್ಲದ ಬೈಕ್ ಅನ್ನು ಗುರುತಿಸುತ್ತದೆ.',dm2:'ಪರಿಶೀಲನೆ ಸಾಲು ತೆರೆಯಿರಿ: ಒಂದು ಪ್ರಕರಣ ಅನುಮೋದಿಸಿ, ಒಂದನ್ನು ತಿರಸ್ಕರಿಸಿ; ಟೈಮರ್ ಮತ್ತು ಆಡಿಟ್ ಲಾಗ್ ತೋರಿಸಿ.',
   dm3:'ಪ್ಲೇಟ್ ಇಲ್ಲದ ಬೈಕ್: ತಪಾಸಣಾ ಕೇಂದ್ರದ ಎಚ್ಚರಿಕೆ ಖಚಿತಪಡಿಸಿ, ಚಾಸಿಸ್ ಉಪಕರಣ ತೆರೆಯಿರಿ, ಹೊಂದಾಣಿಕೆ ಇಲ್ಲದ ಫಲಿತಾಂಶ ತೋರಿಸಿ.',dm4:'ಪರಿಸ್ಥಿತಿಯ ಪ್ರಕಾರ ನಿಖರತೆ ಕೋಷ್ಟಕವನ್ನು, ದುರ್ಬಲ ಅಂಶಗಳೂ ಸೇರಿ, ತೋರಿಸಿ.',
   dm5:'ಹಾಟ್‌ಸ್ಪಾಟ್ ಚಾರ್ಟ್ ತೋರಿಸಿ, ನಂತರ ಸಿಮ್ಯುಲೇಶನ್ ಲೇಬಲ್ ಕಾಣುವಂತೆ ನಿಗದಿತ ಮತ್ತು ಹೊಂದಿಕೊಳ್ಳುವ ಸಿಗ್ನಲ್ ಫಲಿತಾಂಶಗಳನ್ನು ತೋರಿಸಿ.',
   flH:'ಆರಂಭದಿಂದ ಕೊನೆಯವರೆಗಿನ ಹರಿವು',flLegend:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಸ್ವಯಂಚಾಲಿತ · <span class="who off">ಅಧಿಕಾರಿ</span> ವ್ಯಕ್ತಿ ಬೇಕು · <span class="who sim">ಸಿಮ್ಯುಲೇಶನ್</span> ಸಿಮ್ಯುಲೇಶನ್ ಮಾತ್ರ · <span class="who cit">ನಾಗರಿಕ</span> ನಾಗರಿಕರ ಕ್ರಮ',
-  flLoop:'<b>ಪ್ರತಿ ಫ್ರೇಮ್‌ನಲ್ಲಿ:</b> ನೋಡಿ (ಪತ್ತೆಕಾರಕ ವಾಹನ, ಸವಾರರು, ಹೆಲ್ಮೆಟ್, ಪ್ಲೇಟ್ ಹುಡುಕುತ್ತದೆ) → ಹಿಂಬಾಲಿಸಿ (ಪ್ರತಿ ವಾಹನಕ್ಕೆ ಒಂದು ಐಡಿ, ಒಮ್ಮೆ ಎಣಿಕೆ) → ನಿಯಮಗಳು (ಹೆಲ್ಮೆಟ್ ಇಲ್ಲ, ಮೂವರು ಸವಾರರು, ಹಿಂಭಾಗದ ಪ್ಲೇಟ್ ಇಲ್ಲ, ಲೇನ್ ಎಣಿಕೆ) → ಅಂಕ (ಹೆಚ್ಚಿನದು ಪರಿಶೀಲನೆಗೆ, ಕಡಿಮೆಯದನ್ನು ಅನಿಶ್ಚಿತ ಎಂದು ಗುರುತಿಸಲಾಗುತ್ತದೆ ಅಥವಾ ಕೈಬಿಡಲಾಗುತ್ತದೆ, ಮತ್ತು ವಿಭಜನೆಯನ್ನು ವರದಿ ಮಾಡಲಾಗುತ್ತದೆ).',
+  flLoop:'<b>ಪ್ರತಿ ಫ್ರೇಮ್‌ನಲ್ಲಿ:</b> ವಾಹನಗಳನ್ನು ಹುಡುಕಿ → ಪ್ರತಿಯೊಂದನ್ನೂ ಹಿಂಬಾಲಿಸಿ → ನಿಯಮ ಪರಿಶೀಲಿಸಿ → ವಿಶ್ವಾಸ ಅಂಕ (ಹೆಚ್ಚಿನದು ಅಧಿಕಾರಿಗೆ; ಕಡಿಮೆಯದನ್ನು ಗುರುತಿಸಲಾಗುತ್ತದೆ ಅಥವಾ ಕೈಬಿಡಲಾಗುತ್ತದೆ).',
   f1:'ಹರಿವು 1 · ಉಲ್ಲಂಘನೆಗಳು',f2:'ಹರಿವು 2 · ನಂಬರ್ ಪ್ಲೇಟ್ ಇಲ್ಲ',f3:'ಹರಿವು 3 · ಸಿಗ್ನಲ್‌ಗಳು',
   f1a:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಪತ್ತೆ ಮತ್ತು ಹಿಂಬಾಲನೆ; ನಿಯಮ ಸೂಚಿಸುತ್ತದೆ',f1b:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಸಾಕ್ಷ್ಯ ಉಳಿಸುವುದು: ಸಮಯ, ಸ್ಥಳ, ವಿಶ್ವಾಸ, ಮಾದರಿ ಆವೃತ್ತಿ',f1c:'<span class="who off">ಅಧಿಕಾರಿ</span> ಅನುಮೋದಿಸಿ ಅಥವಾ ತಿರಸ್ಕರಿಸಿ (ತಿರಸ್ಕರಿಸಿದವು ಮರುತರಬೇತಿ ಉದಾಹರಣೆಗಳಾಗುತ್ತವೆ)',
   f1d:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಮಾಲೀಕರಿಗೆ ನೋಟಿಸ್ + 15 ದಿನದ ಟೈಮರ್',f1e:'<span class="who cit">ನಾಗರಿಕ</span> ಮೇಲ್ಮನವಿ; ಎರಡನೇ ಅಧಿಕಾರಿ ಪರಿಶೀಲಿಸುತ್ತಾರೆ',f1f:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಆಡಿಟ್: ಯಾರು, ಯಾವಾಗ, ಯಾವ ಮಾದರಿ',
@@ -835,12 +887,12 @@ const KN={hSub:'Tech Vanguard · ಸಾಕ್ಷ್ಯ-ಮೊದಲು ಸಂಚ
   f3a:'<span class="who sys">ವ್ಯವಸ್ಥೆ</span> ಪ್ರತಿ ಲೇನ್‌ನ ವಾಹನಗಳನ್ನು ಎಣಿಸುತ್ತದೆ',f3b:'<span class="who sim">ಸಿಮ್ಯುಲೇಶನ್</span> ನಿಗದಿತ ಮತ್ತು ಹೊಂದಿಕೊಳ್ಳುವ ಸಮಯದ ಹೋಲಿಕೆ',f3c:'<span class="who sim">ಸಿಮ್ಯುಲೇಶನ್</span> ದಟ್ಟಣೆ, ಕಡಿಮೆ ದಟ್ಟಣೆ ಮತ್ತು ಘಟನೆಯ ಬೇಡಿಕೆಯನ್ನು ಮರುಪ್ಲೇ ಮಾಡುತ್ತದೆ',
   f3d:'<span class="who sim">ಸಿಮ್ಯುಲೇಶನ್</span> ಕಾಯುವ ಸಮಯ ಮತ್ತು ಸಾಲಿನ ಉದ್ದದ ಹೋಲಿಕೆ',f3e:'<span class="who sim">ಸಿಮ್ಯುಲೇಶನ್</span> ತುರ್ತು ವಾಹನಕ್ಕೆ ಹಸಿರು ಕಾರಿಡಾರ್ ಸಿಗುತ್ತದೆ',f3f:'<span class="who off">ಅಧಿಕಾರಿ</span> ಎಂಜಿನಿಯರ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ನಲ್ಲಿ ಶಿಫಾರಸನ್ನು ಓದುತ್ತಾರೆ',
   flShared:'<b>ಹಂಚಿದ ಪದರ:</b> ಆಡಿಟ್ ಲಾಗ್ · ಹಾಟ್‌ಸ್ಪಾಟ್ ವಿಶ್ಲೇಷಣೆ · ಪರಿಸ್ಥಿತಿಯ ಪ್ರಕಾರ ನಿಖರತೆ ವರದಿ · ತಿರಸ್ಕೃತ ಪ್ರಕರಣಗಳು ಮರುತರಬೇತಿಗೆ ಹೋಗುತ್ತವೆ.',
-  cfgH:'ಪ್ರತಿ ಜಂಕ್ಷನ್‌ಗೆ ಒಮ್ಮೆ ಸೆಟಪ್',cfgP:'ಕ್ಯಾಮೆರಾ ಎಡ್ಜ್ ಬಾಕ್ಸ್ ಅಥವಾ ಸರ್ವರ್‌ಗೆ ಫೀಡ್ ಕೊಡುತ್ತದೆ. ನಿರ್ವಾಹಕರು ಜಂಕ್ಷನ್ ವಿನ್ಯಾಸವನ್ನು ಒಮ್ಮೆ ಗುರುತಿಸುತ್ತಾರೆ: ಲೇನ್‌ಗಳು, ಸ್ಟಾಪ್ ಲೈನ್, ಪ್ರತಿ ಲೇನ್‌ನ ಪ್ರಯಾಣ ದಿಕ್ಕು, ಮತ್ತು ಪ್ಲೇಟ್ ಇಲ್ಲದ ಎಚ್ಚರಿಕೆಗಳಿಗೆ ಮುಂದಿನ ತಪಾಸಣಾ ಕೇಂದ್ರ.',
+  cfgH:'ಪ್ರತಿ ಜಂಕ್ಷನ್‌ಗೆ ಒಮ್ಮೆ ಸೆಟಪ್',cfgP:'ಪ್ರತಿ ಜಂಕ್ಷನ್ ಒಮ್ಮೆ ಸೆಟಪ್: ಲೇನ್‌ಗಳು, ಸ್ಟಾಪ್ ಲೈನ್ ಮತ್ತು ಮುಂದಿನ ತಪಾಸಣಾ ಕೇಂದ್ರ.',
   fhH:'ಏನಾದರೂ ತಪ್ಪಾದಾಗ',fhW:'ಏನಾಗುತ್ತದೆ',fhR:'ವ್ಯವಸ್ಥೆ ಏನು ಮಾಡುತ್ತದೆ',
   fh1a:'ಪತ್ತೆಕಾರಕ ತಪ್ಪು ಮಾಡುತ್ತದೆ',fh1b:'ಅಧಿಕಾರಿ ತಿರಸ್ಕರಿಸುತ್ತಾರೆ; ಅನುಮೋದನೆ ಇಲ್ಲದೆ ವ್ಯವಸ್ಥೆಯಿಂದ ಏನೂ ಹೊರಹೋಗುವುದಿಲ್ಲ',fh2a:'ವಾಹನ ತಪಾಸಣಾ ಕೇಂದ್ರ ತಲುಪುವುದೇ ಇಲ್ಲ',fh2b:'ಎಚ್ಚರಿಕೆಯ ಅವಧಿ ಮುಗಿಯುತ್ತದೆ; ಮುಂದೆ ಏನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ',
   fh3a:'OCR ಚಾಸಿಸ್ ಸಂಖ್ಯೆಯನ್ನು ತಪ್ಪಾಗಿ ಓದುತ್ತದೆ',fh3b:'ಹುಡುಕಾಟ ನಡೆಯುವ ಮೊದಲು ಅಧಿಕಾರಿ ಪಠ್ಯ ಸರಿಪಡಿಸುತ್ತಾರೆ',fh4a:'ನೋಂದಣಿ ದಾಖಲೆ ಲಭ್ಯವಿಲ್ಲ',fh4b:'ಉಪಕರಣ “ಪರಿಶೀಲಿಸಲಾಗದು” ಎಂದು ತೋರಿಸುತ್ತದೆ; ಅಧಿಕಾರಿ ಕೈಪಿಡಿ ಪ್ರಕ್ರಿಯೆಗೆ ಹಿಂತಿರುಗುತ್ತಾರೆ',
   fh5a:'ಪ್ಲೇಟ್ ಓದಲಾಗದು ಅಥವಾ ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿ ಇಲ್ಲ',fh5b:'ಪ್ರಕರಣ ಕೈಬಿಡದೆ ಕೈಪಿಡಿ ಪರಿಶೀಲನೆ ಸಾಲಿನಲ್ಲಿ ಕಾಯುತ್ತದೆ',fh6a:'ನೋಟಿಸ್ ಸಮಯಕ್ಕೆ ಕಳುಹಿಸಲಾಗಿಲ್ಲ',fh6b:'15 ದಿನಗಳ ಟೈಮರ್ ಪ್ರಕರಣವನ್ನು ಅವಧಿ ಮೀರಿದೆ ಎಂದು ಗುರುತಿಸುತ್ತದೆ; ತಡವಾದ ನೋಟಿಸ್ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ',
-  arH:'ವಾಸ್ತುಶಿಲ್ಪ',arP:'ಸಾಲು-ಆಧಾರಿತ ಪೈಪ್‌ಲೈನ್, ಆದ್ದರಿಂದ ನಿಧಾನ ಮಾದರಿಗಳು ವ್ಯವಸ್ಥೆಯನ್ನು ಎಂದಿಗೂ ತಡೆಯುವುದಿಲ್ಲ. ಪ್ರತಿ ಘಟಕವನ್ನು ಬದಲಾಯಿಸಬಹುದು; ಮುಖ್ಯವಾದುದು ಪೈಪ್‌ಲೈನ್ ಮತ್ತು ಆಡಿಟ್ ಜಾಡು.',
+  arH:'ವಾಸ್ತುಶಿಲ್ಪ',arP:'ಸಾಲು-ಆಧಾರಿತ ಪೈಪ್‌ಲೈನ್: ಯಾವುದೇ ಭಾಗ ಬದಲಿಸಬಹುದು, ಆಡಿಟ್ ಜಾಡು ಉಳಿಯುತ್ತದೆ.',
   ar1:'<b>ವೀಡಿಯೊ ಇನ್‌ಜೆಸ್ಟ್</b>ಫೈಲ್ / RTSP',ar2:'<b>ಪತ್ತೆಕಾರಕ + ಟ್ರ್ಯಾಕರ್</b>YOLOv8 + ByteTrack',ar3:'<b>ನಿಯಮ ಎಂಜಿನ್</b>ಉಲ್ಲಂಘನೆಗಳು, ಪ್ಲೇಟ್ ಸ್ಥಿತಿ, ಎಣಿಕೆಗಳು',ar4:'<b>ಸಾಕ್ಷ್ಯ ಸೇವೆ</b>ಕ್ಲಿಪ್‌ಗಳು + ಮೆಟಾಡೇಟಾ',ar5:'<b>API</b>ಪಾತ್ರಗಳು · ಆಡಿಟ್ · ಟೈಮರ್',ar6:'<b>ಪರಿಶೀಲನೆ UI · ಚಾಸಿಸ್ ಉಪಕರಣ</b>ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗಳು',
   ar7:'<b>ಬೆಂಚ್‌ಮಾರ್ಕ್ ರನ್ನರ್</b>ಪ್ರತಿ ಪರಿಸ್ಥಿತಿಯ ಮೆಟ್ರಿಕ್ಸ್',ar8:'<b>ಸಿಗ್ನಲ್ ಸಿಮ್ಯುಲೇಟರ್</b>SUMO, ಮ್ಯಾಕ್ಸ್-ಪ್ರೆಶರ್',ar9:'<b>ಡೇಟಾಬೇಸ್ + ಆಬ್ಜೆಕ್ಟ್ ಸ್ಟೋರೇಜ್</b>ಪ್ರಕರಣಗಳು, ಕ್ಲಿಪ್‌ಗಳು, ಆಡಿಟ್ ಲಾಗ್',ar10:'<b>ಮಾದರಿ ನೋಂದಣಿ ದಾಖಲೆ</b>ಪ್ಲೇಟ್, ಚಾಸಿಸ್, ಎಂಜಿನ್, ಮೇಕ್, ಮಾಡೆಲ್, ಬಣ್ಣ, ಕಳವಿನ ಗುರುತು',
   arStack:'ತಂತ್ರಜ್ಞಾನ: Python · FastAPI · Postgres · Celery / RQ · React · Docker Compose · GitHub Actions. ಈ ಪುಟ ಅದೇ ಹರಿವುಗಳ ಬ್ರೌಸರ್ ಸಿಮ್ಯುಲೇಶನ್.',
@@ -851,7 +903,7 @@ const KN={hSub:'Tech Vanguard · ಸಾಕ್ಷ್ಯ-ಮೊದಲು ಸಂಚ
   id2h:'ಮುಂದಿನ ಯೋಜನೆ',id2p:'<b>ತಪ್ಪು ದಿಕ್ಕಿನ ಎಚ್ಚರಿಕೆ</b> (ಮೊದಲ ವಿಸ್ತರಣೆ; ಈ ಡೆಮೊ ಕ್ಯಾಮೆರಾದಲ್ಲಿ ಈಗಾಗಲೇ ತೋರಿಸಲಾಗಿದೆ, ಅಳವಡಿಸಲು ಪ್ರತಿ ಕ್ಯಾಮೆರಾದ ಲೇನ್ ನಕ್ಷೆ ಬೇಕು) · <b>ಮಹಿಳಾ ಸುರಕ್ಷತಾ SOS</b> (ಪ್ರತ್ಯೇಕ ಮಾಡ್ಯೂಲ್, ಸದ್ಯಕ್ಕೆ ತೆಗೆದಿರಿಸಲಾಗಿದೆ; ಅದರ ಕೋಡ್ ಈ ಫೈಲ್‌ನಲ್ಲಿ ಫ್ಲ್ಯಾಗ್ ಹಿಂದೆ ಉಳಿದಿದೆ) · ಶಾಲಾ ವಲಯ ಸುರಕ್ಷತಾ ಮಾನಿಟರ್ · ಕೈಬಿಟ್ಟ / ಹಾಟ್‌ಲಿಸ್ಟ್ ವಾಹನ ನಿಗಾ · ರಸ್ತೆ ಅಪಾಯ ಮತ್ತು ಗುಂಡಿ ನಕ್ಷೆ.',
   id3h:'ಕೈಬಿಟ್ಟಿದ್ದು',id3p:'<b>ಓವರ್‌ಲೋಡ್ ವಾಹನ ಗುರುತು</b>: ವೀಡಿಯೊದಿಂದ ನಂಬಲರ್ಹವಲ್ಲ. <b>ಜಂಕ್ಷನ್‌ಗಳ ನಡುವೆ ಹಿಂಬಾಲಿಸುವಿಕೆ</b>: ಹೋಲುವ ವಾಹನಗಳು ಮತ್ತು ಕಣ್ಗಾವಲಿನ ಆತಂಕ; ತಪಾಸಣಾ ಕೇಂದ್ರದ ನಿಲುಗಡೆಯಿಂದ ಬದಲಾಯಿಸಲಾಗಿದೆ.',
   ceir:'<b>“ವಾಹನಗಳಿಗೆ CEIR” ಏಕಿಲ್ಲ?</b> ಫೋನಿನ IMEI ಸಾಧನದ ಒಳಗೆ ಇರುತ್ತದೆ ಮತ್ತು ಆಪರೇಟರ್‌ಗಳು ನಿರ್ಬಂಧವನ್ನು ಜಾರಿಗೊಳಿಸುತ್ತಾರೆ. ಪ್ಲೇಟ್ ಅನ್ನು ನಕಲಿಸಬಹುದು ಮತ್ತು ಚಾಸಿಸ್ ಸಂಖ್ಯೆ ಕ್ಯಾಮೆರಾಗೆ ಕಾಣುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಪರಿಶೀಲನೆ ಮನುಷ್ಯರ ಕೈಯಲ್ಲೇ ಉಳಿಯುತ್ತದೆ: ಮುಂದಿನ ತಪಾಸಣಾ ಕೇಂದ್ರದಲ್ಲಿ ನಿಲ್ಲಿಸಿ, ನಂತರ ಚಾಸಿಸ್ ಸಂಖ್ಯೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.',
-  foot:'Tech Vanguard ಯೋಜನೆಯ ಮಾದರಿ. ಕೋಡ್:',footDet:'ಉಲ್ಲಂಘನೆ ಪತ್ತೆ',footSig:'ಸಿಗ್ನಲ್ ಸ್ವಯಂಚಾಲನೆ',tyM:'ಮೋಟಾರ್‌ಸೈಕಲ್',tyC:'ಕಾರ್',tyA:'ಆಟೋ ರಿಕ್ಷಾ'};
+  foot:'Tech Vanguard ಯೋಜನೆಯ ಮಾದರಿ. ಕೋಡ್:',footDet:'ಉಲ್ಲಂಘನೆ ಪತ್ತೆ',footSig:'ಸಿಗ್ನಲ್ ಸ್ವಯಂಚಾಲನೆ',tyM:'ಮೋಟಾರ್‌ಸೈಕಲ್',tyC:'ಕಾರ್',tyA:'ಆಟೋ ರಿಕ್ಷಾ',moreSim:'ಈ ಸಿಮ್ಯುಲೇಶನ್ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ',techS:'ತಾಂತ್ರಿಕ ವಿವರಗಳು: ಸೆಟಪ್, ವೈಫಲ್ಯ ನಿರ್ವಹಣೆ, ವಾಸ್ತುಶಿಲ್ಪ'};
 const VT={'No Helmet':'ಹೆಲ್ಮೆಟ್ ಇಲ್ಲ','Wrong Side':'ತಪ್ಪು ದಿಕ್ಕು','Signal Jump':'ಕೆಂಪು ದೀಪ ದಾಟಿದ್ದು','Triple Riding':'ಮೂವರ ಸವಾರಿ','No Plate':'ಪ್ಲೇಟ್ ಇಲ್ಲ'};
 const RSN={'plate not readable':'ಪ್ಲೇಟ್ ಓದಲಾಗಲಿಲ್ಲ','plate not in vehicle database':'ಪ್ಲೇಟ್ ವಾಹನ ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿ ಇಲ್ಲ','no plate on vehicle':'ವಾಹನದಲ್ಲಿ ಪ್ಲೇಟ್ ಇಲ್ಲ'};
 const REPT={'Poor street lighting':'ಬೀದಿ ದೀಪ ಕಡಿಮೆ','Harassment':'ಕಿರುಕುಳ','Someone following':'ಯಾರೋ ಹಿಂಬಾಲಿಸುತ್ತಿದ್ದಾರೆ','Deserted stretch':'ನಿರ್ಜನ ರಸ್ತೆ','Unsafe bus or auto stand':'ಅಸುರಕ್ಷಿತ ಬಸ್ ಅಥವಾ ಆಟೋ ನಿಲ್ದಾಣ'};
@@ -1101,7 +1153,7 @@ function drawScene(){
   const sc={green:C.grn,yellow:C.yel,red:C.red}[S.sig.st];
   cx.fillStyle='#f4f4f0';cx.fillRect(g.mid,g.stop-3,g.rw/2,5);
   cx.strokeStyle=sc;cx.lineWidth=1.5;cx.setLineDash([6,6]);cx.beginPath();cx.moveTo(0,g.stop);cx.lineTo(W,g.stop);cx.stroke();cx.setLineDash([]);
-  cx.fillStyle=sc;cx.font='600 12px Barlow, "Noto Sans Kannada", sans-serif';cx.fillText(tr('STOP LINE · virtual trigger','ಸ್ಟಾಪ್ ಲೈನ್ · ವರ್ಚುವಲ್ ಟ್ರಿಗರ್'),8,g.stop-6);
+  cx.fillStyle=sc;cx.font='600 12px Inter, "Noto Sans Kannada", sans-serif';cx.fillText(tr('STOP LINE · virtual trigger','ಸ್ಟಾಪ್ ಲೈನ್ · ವರ್ಚುವಲ್ ಟ್ರಿಗರ್'),8,g.stop-6);
   // signal head
   const sx=g.left+g.rw+22,sy=g.stop-70;cx.fillStyle='#0a0a0a';rr(sx-11,sy,22,58,5);cx.fill();
   ['red','yellow','green'].forEach((s,i)=>{cx.beginPath();cx.arc(sx,sy+11+i*18,7,0,7);cx.fillStyle=S.sig.st===s?{red:C.red,yellow:C.yel,green:C.grn}[s]:'#333';cx.fill();});
@@ -1116,7 +1168,7 @@ function drawScene(){
   if($('#play'))[...S.vehicles].sort((a,b)=>(+(b.flags.length+b.recorded.size>0))-(+(a.flags.length+a.recorded.size>0))).forEach(drawBox);   // flagged vehicles get label space first
   // HUD
   const hud=`YOLOv8 + ByteTrack · ${S.vehicles.filter(v=>v.seen).length} ${tr('on screen','ಪರದೆಯಲ್ಲಿ')} · ${tr(CONDN[S.cond][0],CONDN[S.cond][1])}`;
-  cx.font='600 13px Barlow, "Noto Sans Kannada", sans-serif';
+  cx.font='600 13px Inter, "Noto Sans Kannada", sans-serif';
   cx.fillStyle='rgba(0,0,0,.55)';rr(8,8,cx.measureText(hud).width+16,24,5);cx.fill();cx.fillStyle=C.ink;
   cx.fillText(hud,15,25);
 }
@@ -1160,7 +1212,7 @@ function drawBox(v){
   const vtxt=lang==='kn'?(TYK[v.type]||v.type):v.type;
   const lines=narrow?[`#${v.id} ${rules}`,plateTxt]:[`#${v.id} ${vtxt} ${v.conf}`,plateTxt,rules].filter(Boolean);
   const fs=narrow?11:12,lh=narrow?13:15;
-  cx.font=`600 ${fs}px Barlow, "Noto Sans Kannada", sans-serif`;
+  cx.font=`600 ${fs}px Inter, "Noto Sans Kannada", sans-serif`;
   const tw=Math.min(W-4,Math.max(...lines.map(s=>cx.measureText(s).width))+10),th=lines.length*lh+6;
   // try right, left, above, below, then slide down; skip the label for unflagged vehicles when there is no free space
   const cand=[[x+w+4,y],[x-tw-4,y],[x,y-th-2],[x,y+h+2]];
@@ -1181,7 +1233,7 @@ function takeSnaps(){
     try{g.filter='blur(3px)';g.drawImage(cv,x*dpr,y*dpr,w*dpr,h*dpr,0,0,oc.width,oc.height);g.filter='none';
       const tx=clamp(v.x-v.wid/2-6,x,x+w),ty=clamp(v.y-v.len/2-6,y,y+h),tw=Math.min(v.wid+12,x+w-tx),th=Math.min(v.len+12,y+h-ty);
       if(tw>0&&th>0)g.drawImage(cv,tx*dpr,ty*dpr,tw*dpr,th*dpr,(tx-x)*k,(ty-y)*k,tw*k,th*k);}catch(e){}
-    g.fillStyle='rgba(0,0,0,.6)';g.fillRect(0,oc.height-18,240,18);g.fillStyle='#fff';g.font='600 12px Barlow, "Noto Sans Kannada", sans-serif';
+    g.fillStyle='rgba(0,0,0,.6)';g.fillRect(0,oc.height-18,240,18);g.fillStyle='#fff';g.font='600 12px Inter, "Noto Sans Kannada", sans-serif';
     g.fillText(`CAM-03 ${fmt(new Date()).slice(11)} ${t}`,5,oc.height-5);
     finalize(v,t,oc.toDataURL('image/jpeg',.75));}
 }
@@ -1433,11 +1485,11 @@ function drawJunction(cnv,c){
     const on=c.ph===i, col=on?(c.st==='green'?C.grn:C.yel):C.red;
     const pos=[[m+rw*.62,m-rw*.62],[m+rw*.62,m+rw*.62],[m-rw*.62,m+rw*.62],[m-rw*.62,m-rw*.62]][i];
     g.beginPath();g.arc(pos[0],pos[1],s*.025,0,7);g.fillStyle=col;g.fill();
-    g.fillStyle=SG.blocked[i]?C.red:C.ink;g.font=`600 ${Math.max(13,s*.035)}px Barlow, "Noto Sans Kannada", sans-serif`;g.textAlign='center';
+    g.fillStyle=SG.blocked[i]?C.red:C.ink;g.font=`600 ${Math.max(13,s*.035)}px Inter, "Noto Sans Kannada", sans-serif`;g.textAlign='center';
     const lp=[[m-rw*1.1,s*.08],[s*.88,m-rw*.95],[m+rw*1.1,s*.94],[s*.12,m+rw*1.05]][i];
     g.fillText(`${APn(i)} ${c.q[i]}${SG.blocked[i]?tr(' · accident',' · ಅಪಘಾತ'):''}`,lp[0],lp[1]);
   }
-  g.textAlign='center';g.font=`700 ${Math.max(14,s*.045)}px "Barlow Semi Condensed", "Noto Sans Kannada", sans-serif`;
+  g.textAlign='center';g.font=`700 ${Math.max(14,s*.045)}px Inter, "Noto Sans Kannada", sans-serif`;
   const label=c.ph===PED?tr('Pedestrians walk','ಪಾದಚಾರಿಗಳು ದಾಟಬಹುದು'):`${APn(c.ph)} ${c.st==='green'?tr('green','ಹಸಿರು'):tr('amber','ಹಳದಿ')}`;
   const tw=g.measureText(label+' · 00 s').width+16;g.fillStyle='rgba(8,10,12,.8)';g.fillRect(m-tw/2,m-14,tw,26);
   g.fillStyle=c.amb&&c.amb.ap===c.ph?C.yel:C.ink;g.fillText(`${label} · ${Math.max(0,c.rem)} s`,m,m+6);g.textAlign='start';
@@ -1520,7 +1572,7 @@ function gwDraw(){
     GWW=w;GWH=h;gwc.width=Math.round(w*d);gwc.height=Math.round(h*d);}
   const g=gwc.getContext('2d');g.setTransform(d,0,0,d,0,0);
   const p0=18,sc=(GWW-2*p0)/GL,sx=x=>p0+x*sc,ry=Math.round(GWH*.6),rh=28,narrow=GWW<640,fs=narrow?11:13;
-  const font=w=>`${w} ${fs}px Barlow, "Noto Sans Kannada", sans-serif`;
+  const font=w=>`${w} ${fs}px Inter, "Noto Sans Kannada", sans-serif`;
   g.fillStyle='#0f1a12';g.fillRect(0,0,GWW,GWH);
   // cross streets and main road
   g.fillStyle='#2a2e33';GJ.forEach(j=>g.fillRect(sx(j[2])+3,0,16,GWH));g.fillRect(0,ry-rh/2,GWW,rh);
@@ -1614,9 +1666,9 @@ function drawMap(){
   if(SO.alt&&SO.route&&SO.alt.join()!==SO.route.join())h+=`<polyline points="${pts(SO.alt)}" fill="none" stroke="#c7ccd2" stroke-width="3" stroke-dasharray="6 6" opacity=".7"/>`;
   if(SO.route)h+=`<polyline points="${pts(SO.route)}" fill="none" stroke="${C.yel}" stroke-width="5" stroke-linejoin="round"/>`;
   if(SO.dispatch)h+=`<polyline points="${pts(SO.dispatch)}" fill="none" stroke="${C.blue}" stroke-width="3" stroke-dasharray="8 6"/>`;
-  h+=HAV.map(([n,ty,z,dx,dy])=>{const x=Z[z][1]+dx,y=Z[z][2]+dy;return `<g><title>${n}</title><rect x="${x-7}" y="${y-7}" width="14" height="14" rx="2" transform="rotate(45 ${x} ${y})" fill="#f4f4f0"/><text x="${x}" y="${y+4}" font-size="10" text-anchor="middle" font-family="Barlow" font-weight="700" fill="#111">${ty[0]}</text></g>`;}).join('');
-  h+=Z.map((z,i)=>{const s=zScore(i);return `<g data-z="${i}" style="cursor:pointer"><circle cx="${z[1]}" cy="${z[2]}" r="15" fill="#1b1f24" stroke="${sCol(s)}" stroke-width="4"/><text x="${z[1]}" y="${z[2]+4}" fill="${C.ink}" font-size="12" text-anchor="middle" font-family="Barlow" font-weight="700">${s}</text><text x="${z[1]}" y="${z[2]+32}" fill="${C.mute}" font-size="14" text-anchor="middle" font-family="Barlow">${z[0]}</text></g>`;}).join('');
-  h+=SO.units.map(u=>{const[x,y]=upos(u);const hot=SO.target===u;return `<g><rect x="${x-17}" y="${y-10}" width="34" height="20" rx="5" fill="${hot?C.yel:C.blue}"/><text x="${x}" y="${y+5}" font-size="12" text-anchor="middle" font-family="Barlow" font-weight="600" fill="#0b0d10">${u.name.slice(4)}</text></g>`;}).join('');
+  h+=HAV.map(([n,ty,z,dx,dy])=>{const x=Z[z][1]+dx,y=Z[z][2]+dy;return `<g><title>${n}</title><rect x="${x-7}" y="${y-7}" width="14" height="14" rx="2" transform="rotate(45 ${x} ${y})" fill="#f4f4f0"/><text x="${x}" y="${y+4}" font-size="10" text-anchor="middle" font-family="Inter" font-weight="700" fill="#111">${ty[0]}</text></g>`;}).join('');
+  h+=Z.map((z,i)=>{const s=zScore(i);return `<g data-z="${i}" style="cursor:pointer"><circle cx="${z[1]}" cy="${z[2]}" r="15" fill="#1b1f24" stroke="${sCol(s)}" stroke-width="4"/><text x="${z[1]}" y="${z[2]+4}" fill="${C.ink}" font-size="12" text-anchor="middle" font-family="Inter" font-weight="700">${s}</text><text x="${z[1]}" y="${z[2]+32}" fill="${C.mute}" font-size="14" text-anchor="middle" font-family="Inter">${z[0]}</text></g>`;}).join('');
+  h+=SO.units.map(u=>{const[x,y]=upos(u);const hot=SO.target===u;return `<g><rect x="${x-17}" y="${y-10}" width="34" height="20" rx="5" fill="${hot?C.yel:C.blue}"/><text x="${x}" y="${y+5}" font-size="12" text-anchor="middle" font-family="Inter" font-weight="600" fill="#0b0d10">${u.name.slice(4)}</text></g>`;}).join('');
   const[ux,uy]=userPos();
   if(SO.active)h+=`<circle cx="${ux}" cy="${uy}" r="${22+8*Math.sin(SO.t*5)}" fill="none" stroke="${C.red}" stroke-width="3" opacity=".8"/>`;
   h+=`<circle cx="${ux}" cy="${uy}" r="9" fill="${SO.active?C.red:'#f4f4f0'}" stroke="#111" stroke-width="2"/>`;
@@ -1944,11 +1996,11 @@ function renderNp(){
 function drawPhoto(a){
   const c=$('#chPhoto');if(!c)return;const g=c.getContext('2d');c.width=600;c.height=200;
   const gr=g.createLinearGradient(0,0,600,200);gr.addColorStop(0,'#6b7076');gr.addColorStop(.5,'#9aa0a6');gr.addColorStop(1,'#5d6268');g.fillStyle=gr;g.fillRect(0,0,600,200);
-  if(a.photoDeleted){g.fillStyle='#111';g.fillRect(0,0,600,200);g.fillStyle='#bbb';g.font='600 22px Barlow, sans-serif';g.textAlign='center';g.fillText(tr('Photo deleted (temporary data)','ಫೋಟೋ ಅಳಿಸಲಾಗಿದೆ (ತಾತ್ಕಾಲಿಕ ಡೇಟಾ)'),300,108);return;}
+  if(a.photoDeleted){g.fillStyle='#111';g.fillRect(0,0,600,200);g.fillStyle='#bbb';g.font='600 22px Inter, sans-serif';g.textAlign='center';g.fillText(tr('Photo deleted (temporary data)','ಫೋಟೋ ಅಳಿಸಲಾಗಿದೆ (ತಾತ್ಕಾಲಿಕ ಡೇಟಾ)'),300,108);return;}
   const r=mulberry(a.ch.split('').reduce((s,ch)=>s+ch.charCodeAt(0),7));
   g.strokeStyle='rgba(40,40,40,.25)';for(let i=0;i<40;i++){g.beginPath();const x=r()*600,y=r()*200;g.moveTo(x,y);g.lineTo(x+r()*80-40,y+r()*14-7);g.stroke();}
   g.font='700 44px ui-monospace, Consolas, monospace';g.textAlign='center';g.fillStyle='rgba(255,255,255,.35)';g.fillText(a.ch,301,117);g.fillStyle='#2b2e31';g.fillText(a.ch,300,115);
-  g.font='600 14px Barlow, sans-serif';g.fillStyle='#222';g.textAlign='left';g.fillText(tr('Chassis number, stamped on frame (checkpoint photo)','ಚೌಕಟ್ಟಿನ ಮೇಲೆ ಕೆತ್ತಿದ ಚಾಸಿಸ್ ಸಂಖ್ಯೆ (ತಪಾಸಣಾ ಫೋಟೋ)'),14,186);
+  g.font='600 14px Inter, sans-serif';g.fillStyle='#222';g.textAlign='left';g.fillText(tr('Chassis number, stamped on frame (checkpoint photo)','ಚೌಕಟ್ಟಿನ ಮೇಲೆ ಕೆತ್ತಿದ ಚಾಸಿಸ್ ಸಂಖ್ಯೆ (ತಪಾಸಣಾ ಫೋಟೋ)'),14,186);
 }
 function renderCh(){
   const a=NP.alerts.find(x=>x.id===NP.sel&&['stopped','checked','closed'].includes(x.status));
